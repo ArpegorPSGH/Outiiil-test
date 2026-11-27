@@ -1,8 +1,8 @@
 {
-  "version": "3.23.1.25418",
-  "sha256": "e3a43d27fcac7f104b636e0be71d272e80e8e799e738f7549919468d98b02ec6",
-  "socle_hash": "36cee4ff59844ea4dde3890a9e8ac0bc3aa36bd59a3a383a7c3eb5e52e7116f0",
-  "source_commit": "634a3fef98de53bc0b9cfa86597410c3ba10a17b",
+  "version": "3.23.8.18125",
+  "sha256": "93e25bcc719a073066fce089ec1a094b9f74a68d282766816e252ffe8efb4036",
+  "socle_hash": "186a71e723e0e31306092d7fe32b38a83449ce7df9a016c98abde6a8a9af5570",
+  "source_commit": "46cd203d15d132797e4737f07de73d237eac8092",
   "runtime": "runtime.js",
   "css": "runtime.css",
   "images": [
@@ -37,7 +37,15 @@
     {
       "file": "documentation/utilisation.md",
       "title": "Utilisation"
+    },
+    {
+      "file": "documentation/fonctionnement.md",
+      "title": "Fonctionnement global et sp\u00e9cificit\u00e9s"
+    },
+    {
+      "file": "documentation/developpement.md",
+      "title": "D\u00e9veloppement et maintenance"
     }
   ],
-  "timestamp": 1794416208.0
+  "timestamp": 1795799978.3029206
 }
