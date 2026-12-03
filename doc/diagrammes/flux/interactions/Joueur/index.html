@@ -1,0 +1,9960 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation utilisateur, architecture et référence technique auto-générée pour Outiiil.">
+      
+      
+      
+      
+        <link rel="prev" href="../Options/">
+      
+      
+        <link rel="next" href="../Actualiser/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Joueur - Outiiil — Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/mermaid-style.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="brown" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#flux-dinteractions-joueur" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../../.." title="Outiiil — Documentation" class="md-header__button md-logo" aria-label="Outiiil — Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Outiiil — Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Joueur
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="brown" data-md-color-accent="amber"  aria-label="Passer en mode sombre"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Passer en mode sombre" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="brown" data-md-color-accent="amber"  aria-label="Passer en mode clair"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Passer en mode clair" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Outiiil — Documentation" class="md-nav__button md-logo" aria-label="Outiiil — Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Outiiil — Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../guides/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation et mise à jour du socle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../guides/utilisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utilisation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../guides/fonctionnement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fonctionnement global et spécificités
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../guides/developpement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Développement et maintenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Référence API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Référence API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Framework
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Framework
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/AccesForum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AccesForum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/ActionSecurisee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ActionSecurisee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/AttributObjet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AttributObjet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/Boite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/Dock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/DonneeValidable/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DonneeValidable
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/ErreurRestriction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ErreurRestriction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/FonctionnaliteAlliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FonctionnaliteAlliance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/GestionnaireDroits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GestionnaireDroits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/GestionnaireSections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GestionnaireSections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/GestionnaireVersions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GestionnaireVersions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/Logger/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/ObjetForum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ObjetForum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/Page/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Page
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/ParametreObjetForum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ParametreObjetForum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/Transaction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transaction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/Utils/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utils
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pages
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pages
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Attaquer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attaquer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Commerce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commerce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Construction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Construction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Description/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Ennemie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ennemie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Forum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Laboratoire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboratoire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Membres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Membres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Messagerie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Messagerie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/PageArmee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PageArmee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Profil/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Reine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Ressource/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ressource
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fonctionnalités Alliance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fonctionnalités Alliance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/fonctionnalite/Actualiser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actualiser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/fonctionnalite/AdministrerCommandes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AdministrerCommandes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/fonctionnalite/AdministrerForum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AdministrerForum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/fonctionnalite/AfficherConvois/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AfficherConvois
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/fonctionnalite/ColorerMessage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ColorerMessage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/fonctionnalite/CopierLogs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CopierLogs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/fonctionnalite/DonneesPrivees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DonneesPrivees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/fonctionnalite/GererCommandes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GererCommandes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/fonctionnalite/JoueursExterieurs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JoueursExterieurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/fonctionnalite/ModifierGrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ModifierGrade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/fonctionnalite/Recenser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recenser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objets Forum
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Objets Forum
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/objet/Commande/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commande
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/objet/Convoi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Convoi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/objet/Joueur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Joueur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/objet/Recensement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recensement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/objet/test_cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    test_cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/objet/test_restreint/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    test_restreint
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/objet/test_visible/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    test_visible
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paramètres
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Paramètres
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/AllianceRattachement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AllianceRattachement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/Constructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constructions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/DateApres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DateApres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/DateArrivee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DateArrivee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/DateCommande/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DateCommande
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/DateDepart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DateDepart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/DateRecensement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DateRecensement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/DateSouhaitee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DateSouhaitee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/Demandeur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demandeur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/Destinataire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Destinataire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/EtatCommande/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EtatCommande
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/Evolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/Expediteur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expediteur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/Grade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/IdCommande/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IdCommande
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/IdConvoi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IdConvoi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/MateriauxDemandes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MateriauxDemandes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/MateriauxEnvoyes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MateriauxEnvoyes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/MateriauxLivres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MateriauxLivres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/NourritureDemandee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NourritureDemandee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/NourritureEnvoyee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NourritureEnvoyee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/NourritureLivree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NourritureLivree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/OrdreGrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OrdreGrade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/Ouvrieres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ouvrieres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/Pseudo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pseudo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/Recherches/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recherches
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/Ressources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ressources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/Unites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/VersionExtension/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VersionExtension
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attributs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Attributs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/Activite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Activite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/ArmeeJoueur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ArmeeJoueur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/BoutonLivrer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoutonLivrer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/Colonise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Colonise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/Coordonnees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coordonnees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/DroitsFourmizzz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DroitsFourmizzz
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/EtatJoueur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EtatJoueur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/Fourmiliere/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fourmiliere
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/Id/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Id
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/Materiaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Materiaux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/MateriauxRestants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MateriauxRestants
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/NiveauxConstructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NiveauxConstructions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/NiveauxRecherches/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NiveauxRecherches
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/Nourriture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nourriture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/NourritureRestante/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NourritureRestante
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/Options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Options
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/OrdreRadar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OrdreRadar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/Rang/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rang
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/Statut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statut
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/TagAlliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TagAlliance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/Technologie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technologie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/TempsParcours/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TempsParcours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/TerrainDeChasse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TerrainDeChasse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/X/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    X
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/Y/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Y
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boîtes UI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Boîtes UI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoiteChasse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteChasse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoiteCombat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteCombat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoiteCommande/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteCommande
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoiteComptePlus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteComptePlus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoiteDocumentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteDocumentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoiteGrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteGrade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoiteMap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteMap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoiteParametre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteParametre
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoitePonte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoitePonte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoiteRadar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteRadar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoiteRapport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteRapport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoiteSignalement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteSignalement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoiteTraceur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteTraceur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classes métier
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Classes métier
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/autre/Alliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alliance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/autre/Armee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Armee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/autre/Chasse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chasse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/autre/Combat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/autre/ParametreUI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ParametreUI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/autre/ProfilUtilisateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ProfilUtilisateur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/autre/Traceur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traceur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/autre/TraceurAlliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TraceurAlliance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/autre/TraceurJoueur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TraceurJoueur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_9" id="__nav_3_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripts globaux & Socle
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scripts globaux & Socle
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/globales/browserAPI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    browserAPI.js
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/globales/runtime_init/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    runtime_init.js
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/globales/constants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    constants.js
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/globales/main/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    main.js
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/globales/background/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    background.js
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/globales/bridge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bridge.js
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagrammes de classes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Diagrammes de classes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/framework/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Framework
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/boites-autres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boîtes et Autres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pages
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pages
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Attaquer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attaquer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Commerce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commerce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Construction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Construction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Description/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Ennemie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ennemie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Forum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Laboratoire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboratoire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Membres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Membres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Messagerie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Messagerie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/PageArmee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PageArmee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Profil/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Reine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Ressource/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ressource
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objets Forum
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Objets Forum
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/objets/Commande/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commande
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/objets/Convoi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Convoi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/objets/Joueur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Joueur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/objets/Recensement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recensement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/objets/test_cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    test_cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/objets/test_restreint/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    test_restreint
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/objets/test_visible/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    test_visible
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagrammes de flux (Dynamique)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Diagrammes de flux (Dynamique)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chargement-global/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chargement global
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../action-securisee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ActionSecurisee (onActionSecurisee)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chargements de pages
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chargements de pages
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Attaquer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attaquer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Commerce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commerce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Construction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Construction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Description/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Ennemie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ennemie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Forum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Laboratoire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboratoire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Membres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Membres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Messagerie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Messagerie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/PageArmee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PageArmee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Profil/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Reine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Ressource/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ressource
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interactions & Clics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Interactions & Clics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Boite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Dock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Transaction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transaction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Alliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alliance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BoiteRadar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteRadar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BoiteSignalement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteSignalement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BoiteDocumentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteDocumentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BoitePonte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoitePonte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BoiteChasse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteChasse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BoiteCombat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteCombat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BoiteCommande/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteCommande
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BoiteParametre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteParametre
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BoiteGrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteGrade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BoutonLivrer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoutonLivrer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Options
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Joueur
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Joueur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-click-jspanido_selecthisto-ligne-840" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. click $j("span[id^=o_selectHisto]") (ligne 840)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-click-jo_maj_-await-thislireid-ligne-885" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. click $j("#o_maj_" + await this.lire('Id')) (ligne 885)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Actualiser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actualiser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ModifierGrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ModifierGrade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Recenser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recenser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GererCommandes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GererCommandes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AdministrerForum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AdministrerForum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AdministrerCommandes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AdministrerCommandes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CopierLogs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CopierLogs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PageArmee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PageArmee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Attaquer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attaquer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Commerce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commerce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Construction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Construction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Description/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Laboratoire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboratoire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Messagerie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Messagerie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Profil/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Reine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Ressource/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ressource
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-click-jspanido_selecthisto-ligne-840" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. click $j("span[id^=o_selectHisto]") (ligne 840)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-click-jo_maj_-await-thislireid-ligne-885" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. click $j("#o_maj_" + await this.lire('Id')) (ligne 885)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="flux-dinteractions-joueur">Flux d'interactions — <code>Joueur</code><a class="headerlink" href="#flux-dinteractions-joueur" title="Permanent link">&para;</a></h1>
+<p><strong>Source :</strong> <code>js/class/objet/Joueur.js</code><br />
+<strong>Profondeur maximale :</strong> <code>MAX_DEPTH = 3</code></p>
+<h2 id="1-click-jspanido_selecthisto-ligne-840">1. click $j("span[id^=o_selectHisto]") (ligne 840)<a class="headerlink" href="#1-click-jspanido_selecthisto-ligne-840" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Événement :</strong> <code>click</code> sur <code>$j("span[id^=o_selectHisto]")</code></li>
+<li><strong>Sécurisé (<code>onActionSecurisee</code>) :</strong> Non</li>
+<li><strong>Enregistré dans :</strong> <code>Joueur.getHistorique()</code></li>
+</ul>
+<pre class="mermaid"><code>flowchart TD
+    subgraph ROOTSG_3["Joueur.handler_1(e)"]
+        START_1(["Entrée : click $j('span(id^=o_selectHisto)')"])
+    C_4["$j(...).highcharts"]
+    START_1 --&gt; C_4
+    IF_5{"if (histo == 'all')"}
+    C_4 --&gt; IF_5
+    JOIN_6(( ))
+    THEN_7["branche oui"]
+    IF_5 --&gt;|oui| THEN_7
+    C_8["chart.xAxis(0).update"]
+    THEN_7 --&gt; C_8
+    C_8 --&gt; JOIN_6
+    ELSE_9["branche non"]
+    IF_5 --&gt;|non| ELSE_9
+    C_10["moment(...).subtract"]
+    ELSE_9 --&gt; C_10
+    C_11["chart.xAxis(0).update"]
+    C_10 --&gt; C_11
+    C_11 --&gt; JOIN_6
+        END_2(["Fin : handler_1"])
+        JOIN_6 --&gt; END_2
+    end</code></pre>
+<h2 id="2-click-jo_maj_-await-thislireid-ligne-885">2. click $j("#o_maj_" + await this.lire('Id')) (ligne 885)<a class="headerlink" href="#2-click-jo_maj_-await-thislireid-ligne-885" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Événement :</strong> <code>click</code> sur <code>$j("#o_maj_" + await this.lire('Id'))</code></li>
+<li><strong>Sécurisé (<code>onActionSecurisee</code>) :</strong> Non</li>
+<li><strong>Enregistré dans :</strong> <code>Joueur.getLigneRadar()</code></li>
+</ul>
+<pre class="mermaid"><code>flowchart TD
+    subgraph ROOTSG_3["Joueur.handler_2(e)"]
+        START_1(["Entrée : click $j('#o_maj_' + await this.lire('Id'))"])
+    subgraph SG_4["Joueur.lire(noms = 'tout', peutVoirDonneesRestreintes = true)"]
+        ENT_5(["Entrée Joueur.lire"])
+    subgraph SG_7["Utils.normaliser(str)"]
+        ENT_8(["Entrée Utils.normaliser"])
+    C_10["str.toLowerCase(...).normalize"]
+    ENT_8 --&gt; C_10
+    OUT_11(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_10 --&gt; OUT_11
+        RET_9(["Sortie Utils.normaliser"])
+        OUT_11 --&gt; RET_9
+    end
+    ENT_5 --&gt; ENT_8
+    IF_12{"if (typeof noms === 'string' &amp;&amp; !motsClesNormalises.inclu..."}
+    RET_9 --&gt; IF_12
+    JOIN_13(( ))
+    THEN_14["branche oui"]
+    IF_12 --&gt;|oui| THEN_14
+    subgraph SG_15["Joueur.#resoudreDonnee(nom)"]
+        ENT_16(["Entrée Joueur.#resoudreDonnee"])
+    IF_18{"if (!donnee)"}
+    ENT_16 --&gt; IF_18
+    JOIN_19(( ))
+    IF_18 --&gt;|oui| JOIN_19
+    IF_18 --&gt;|non| JOIN_19
+    OUT_20(["return donnee || null"])
+    JOIN_19 --&gt; OUT_20
+        RET_17(["Sortie Joueur.#resoudreDonnee"])
+        OUT_20 --&gt; RET_17
+    end
+    THEN_14 --&gt; ENT_16
+    IF_21{"if (!donnee)"}
+    RET_17 --&gt; IF_21
+    JOIN_22(( ))
+    THEN_23["branche oui"]
+    IF_21 --&gt;|oui| THEN_23
+    OUT_24(["return null"])
+    THEN_23 --&gt; OUT_24
+    OUT_24 --&gt; JOIN_22
+    IF_21 --&gt;|non| JOIN_22
+    C_25["await donnee.lire"]
+    JOIN_22 --&gt; C_25
+    OUT_26(["return await donnee.lire(peutVoirDonneesRestreintes)"])
+    C_25 --&gt; OUT_26
+    OUT_26 --&gt; JOIN_13
+    IF_12 --&gt;|non| JOIN_13
+    IF_27{"if (Array.isArray(noms))"}
+    JOIN_13 --&gt; IF_27
+    JOIN_28(( ))
+    IF_27 --&gt;|oui| JOIN_28
+    IF_27 --&gt;|non| JOIN_28
+    subgraph SG_29["Utils.normaliser(str)"]
+        ENT_30(["Entrée Utils.normaliser"])
+    C_32["str.toLowerCase(...).normalize"]
+    ENT_30 --&gt; C_32
+    OUT_33(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_32 --&gt; OUT_33
+        RET_31(["Sortie Utils.normaliser"])
+        OUT_33 --&gt; RET_31
+    end
+    JOIN_28 --&gt; ENT_30
+    C_34["p.constructor.getDernierNom"]
+    RET_31 --&gt; C_34
+    C_35["attribut.estCalcule"]
+    C_34 --&gt; C_35
+    C_36["attribut.constructor.getDernierNom"]
+    C_35 --&gt; C_36
+    subgraph SG_37["Joueur.#resoudreDonnee(nom)"]
+        ENT_38(["Entrée Joueur.#resoudreDonnee"])
+    IF_40{"if (!donnee)"}
+    ENT_38 --&gt; IF_40
+    JOIN_41(( ))
+    IF_40 --&gt;|oui| JOIN_41
+    IF_40 --&gt;|non| JOIN_41
+    OUT_42(["return donnee || null"])
+    JOIN_41 --&gt; OUT_42
+        RET_39(["Sortie Joueur.#resoudreDonnee"])
+        OUT_42 --&gt; RET_39
+    end
+    C_36 --&gt; ENT_38
+    LOOP_43[/"for (const ( nom, donnee ) of entrees)"/]
+    RET_39 --&gt; LOOP_43
+    TRY_44["try"]
+    LOOP_43 --&gt; TRY_44
+    C_45["await donnee.lire"]
+    TRY_44 --&gt; C_45
+    TRYJOIN_46(( ))
+    C_45 --&gt; TRYJOIN_46
+    CATCH_47["catch (erreur)"]
+    TRY_44 -.-&gt;|erreur| CATCH_47
+    IF_48{"if (error instanceof ErreurRestriction)"}
+    CATCH_47 --&gt; IF_48
+    JOIN_49(( ))
+    IF_48 --&gt;|oui| JOIN_49
+    ELSE_50["branche non"]
+    IF_48 --&gt;|non| ELSE_50
+    ERR_51(["throw error"])
+    ELSE_50 -.-&gt; ERR_51
+    ERR_51 --&gt; JOIN_49
+    JOIN_49 --&gt; TRYJOIN_46
+    TRYJOIN_46 -.-&gt;|itération suivante| LOOP_43
+    IF_52{"if (erreursRestriction.length &amp;gt; 0)"}
+    LOOP_43 --&gt; IF_52
+    JOIN_53(( ))
+    THEN_54["branche oui"]
+    IF_52 --&gt;|oui| THEN_54
+    subgraph SG_55["ErreurRestriction.constructor(message, donnees = ())"]
+        ENT_56(["Entrée ErreurRestriction.constructor"])
+    C_58["super"]
+    ENT_56 --&gt; C_58
+        RET_57(["Sortie ErreurRestriction.constructor"])
+        C_58 --&gt; RET_57
+    end
+    THEN_54 --&gt; ENT_56
+    ERR_59(["throw err"])
+    RET_57 -.-&gt; ERR_59
+    ERR_59 --&gt; JOIN_53
+    IF_52 --&gt;|non| JOIN_53
+    OUT_60(["return resultats"])
+    JOIN_53 --&gt; OUT_60
+        RET_6(["Sortie Joueur.lire"])
+        OUT_60 --&gt; RET_6
+    end
+    START_1 --&gt;|await| ENT_5
+    C_61["e.preventDefault"]
+    RET_6 --&gt; C_61
+    TRY_62["try"]
+    C_61 --&gt; TRY_62
+    subgraph SG_63["Joueur.lire(noms = 'tout', peutVoirDonneesRestreintes = true)"]
+        ENT_64(["Entrée Joueur.lire"])
+    subgraph SG_66["Utils.normaliser(str)"]
+        ENT_67(["Entrée Utils.normaliser"])
+    C_69["str.toLowerCase(...).normalize"]
+    ENT_67 --&gt; C_69
+    OUT_70(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_69 --&gt; OUT_70
+        RET_68(["Sortie Utils.normaliser"])
+        OUT_70 --&gt; RET_68
+    end
+    ENT_64 --&gt; ENT_67
+    IF_71{"if (typeof noms === 'string' &amp;&amp; !motsClesNormalises.inclu..."}
+    RET_68 --&gt; IF_71
+    JOIN_72(( ))
+    THEN_73["branche oui"]
+    IF_71 --&gt;|oui| THEN_73
+    subgraph SG_74["Joueur.#resoudreDonnee(nom)"]
+        ENT_75(["Entrée Joueur.#resoudreDonnee"])
+    IF_77{"if (!donnee)"}
+    ENT_75 --&gt; IF_77
+    JOIN_78(( ))
+    IF_77 --&gt;|oui| JOIN_78
+    IF_77 --&gt;|non| JOIN_78
+    OUT_79(["return donnee || null"])
+    JOIN_78 --&gt; OUT_79
+        RET_76(["Sortie Joueur.#resoudreDonnee"])
+        OUT_79 --&gt; RET_76
+    end
+    THEN_73 --&gt; ENT_75
+    IF_80{"if (!donnee)"}
+    RET_76 --&gt; IF_80
+    JOIN_81(( ))
+    THEN_82["branche oui"]
+    IF_80 --&gt;|oui| THEN_82
+    OUT_83(["return null"])
+    THEN_82 --&gt; OUT_83
+    OUT_83 --&gt; JOIN_81
+    IF_80 --&gt;|non| JOIN_81
+    C_84["await donnee.lire"]
+    JOIN_81 --&gt; C_84
+    OUT_85(["return await donnee.lire(peutVoirDonneesRestreintes)"])
+    C_84 --&gt; OUT_85
+    OUT_85 --&gt; JOIN_72
+    IF_71 --&gt;|non| JOIN_72
+    IF_86{"if (Array.isArray(noms))"}
+    JOIN_72 --&gt; IF_86
+    JOIN_87(( ))
+    IF_86 --&gt;|oui| JOIN_87
+    IF_86 --&gt;|non| JOIN_87
+    subgraph SG_88["Utils.normaliser(str)"]
+        ENT_89(["Entrée Utils.normaliser"])
+    C_91["str.toLowerCase(...).normalize"]
+    ENT_89 --&gt; C_91
+    OUT_92(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_91 --&gt; OUT_92
+        RET_90(["Sortie Utils.normaliser"])
+        OUT_92 --&gt; RET_90
+    end
+    JOIN_87 --&gt; ENT_89
+    C_93["p.constructor.getDernierNom"]
+    RET_90 --&gt; C_93
+    C_94["attribut.estCalcule"]
+    C_93 --&gt; C_94
+    C_95["attribut.constructor.getDernierNom"]
+    C_94 --&gt; C_95
+    subgraph SG_96["Joueur.#resoudreDonnee(nom)"]
+        ENT_97(["Entrée Joueur.#resoudreDonnee"])
+    IF_99{"if (!donnee)"}
+    ENT_97 --&gt; IF_99
+    JOIN_100(( ))
+    IF_99 --&gt;|oui| JOIN_100
+    IF_99 --&gt;|non| JOIN_100
+    OUT_101(["return donnee || null"])
+    JOIN_100 --&gt; OUT_101
+        RET_98(["Sortie Joueur.#resoudreDonnee"])
+        OUT_101 --&gt; RET_98
+    end
+    C_95 --&gt; ENT_97
+    LOOP_102[/"for (const ( nom, donnee ) of entrees)"/]
+    RET_98 --&gt; LOOP_102
+    TRY_103["try"]
+    LOOP_102 --&gt; TRY_103
+    C_104["await donnee.lire"]
+    TRY_103 --&gt; C_104
+    TRYJOIN_105(( ))
+    C_104 --&gt; TRYJOIN_105
+    CATCH_106["catch (erreur)"]
+    TRY_103 -.-&gt;|erreur| CATCH_106
+    IF_107{"if (error instanceof ErreurRestriction)"}
+    CATCH_106 --&gt; IF_107
+    JOIN_108(( ))
+    IF_107 --&gt;|oui| JOIN_108
+    ELSE_109["branche non"]
+    IF_107 --&gt;|non| ELSE_109
+    ERR_110(["throw error"])
+    ELSE_109 -.-&gt; ERR_110
+    ERR_110 --&gt; JOIN_108
+    JOIN_108 --&gt; TRYJOIN_105
+    TRYJOIN_105 -.-&gt;|itération suivante| LOOP_102
+    IF_111{"if (erreursRestriction.length &amp;gt; 0)"}
+    LOOP_102 --&gt; IF_111
+    JOIN_112(( ))
+    THEN_113["branche oui"]
+    IF_111 --&gt;|oui| THEN_113
+    subgraph SG_114["ErreurRestriction.constructor(message, donnees = ())"]
+        ENT_115(["Entrée ErreurRestriction.constructor"])
+    C_117["super"]
+    ENT_115 --&gt; C_117
+        RET_116(["Sortie ErreurRestriction.constructor"])
+        C_117 --&gt; RET_116
+    end
+    THEN_113 --&gt; ENT_115
+    ERR_118(["throw err"])
+    RET_116 -.-&gt; ERR_118
+    ERR_118 --&gt; JOIN_112
+    IF_111 --&gt;|non| JOIN_112
+    OUT_119(["return resultats"])
+    JOIN_112 --&gt; OUT_119
+        RET_65(["Sortie Joueur.lire"])
+        OUT_119 --&gt; RET_65
+    end
+    TRY_62 --&gt;|await| ENT_64
+    C_120["numeral(...).value"]
+    RET_65 --&gt; C_120
+    subgraph SG_121["Joueur.lire(noms = 'tout', peutVoirDonneesRestreintes = true)"]
+        ENT_122(["Entrée Joueur.lire"])
+    subgraph SG_124["Utils.normaliser(str)"]
+        ENT_125(["Entrée Utils.normaliser"])
+    C_127["str.toLowerCase(...).normalize"]
+    ENT_125 --&gt; C_127
+    OUT_128(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_127 --&gt; OUT_128
+        RET_126(["Sortie Utils.normaliser"])
+        OUT_128 --&gt; RET_126
+    end
+    ENT_122 --&gt; ENT_125
+    IF_129{"if (typeof noms === 'string' &amp;&amp; !motsClesNormalises.inclu..."}
+    RET_126 --&gt; IF_129
+    JOIN_130(( ))
+    THEN_131["branche oui"]
+    IF_129 --&gt;|oui| THEN_131
+    subgraph SG_132["Joueur.#resoudreDonnee(nom)"]
+        ENT_133(["Entrée Joueur.#resoudreDonnee"])
+    IF_135{"if (!donnee)"}
+    ENT_133 --&gt; IF_135
+    JOIN_136(( ))
+    IF_135 --&gt;|oui| JOIN_136
+    IF_135 --&gt;|non| JOIN_136
+    OUT_137(["return donnee || null"])
+    JOIN_136 --&gt; OUT_137
+        RET_134(["Sortie Joueur.#resoudreDonnee"])
+        OUT_137 --&gt; RET_134
+    end
+    THEN_131 --&gt; ENT_133
+    IF_138{"if (!donnee)"}
+    RET_134 --&gt; IF_138
+    JOIN_139(( ))
+    THEN_140["branche oui"]
+    IF_138 --&gt;|oui| THEN_140
+    OUT_141(["return null"])
+    THEN_140 --&gt; OUT_141
+    OUT_141 --&gt; JOIN_139
+    IF_138 --&gt;|non| JOIN_139
+    C_142["await donnee.lire"]
+    JOIN_139 --&gt; C_142
+    OUT_143(["return await donnee.lire(peutVoirDonneesRestreintes)"])
+    C_142 --&gt; OUT_143
+    OUT_143 --&gt; JOIN_130
+    IF_129 --&gt;|non| JOIN_130
+    IF_144{"if (Array.isArray(noms))"}
+    JOIN_130 --&gt; IF_144
+    JOIN_145(( ))
+    IF_144 --&gt;|oui| JOIN_145
+    IF_144 --&gt;|non| JOIN_145
+    subgraph SG_146["Utils.normaliser(str)"]
+        ENT_147(["Entrée Utils.normaliser"])
+    C_149["str.toLowerCase(...).normalize"]
+    ENT_147 --&gt; C_149
+    OUT_150(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_149 --&gt; OUT_150
+        RET_148(["Sortie Utils.normaliser"])
+        OUT_150 --&gt; RET_148
+    end
+    JOIN_145 --&gt; ENT_147
+    C_151["p.constructor.getDernierNom"]
+    RET_148 --&gt; C_151
+    C_152["attribut.estCalcule"]
+    C_151 --&gt; C_152
+    C_153["attribut.constructor.getDernierNom"]
+    C_152 --&gt; C_153
+    subgraph SG_154["Joueur.#resoudreDonnee(nom)"]
+        ENT_155(["Entrée Joueur.#resoudreDonnee"])
+    IF_157{"if (!donnee)"}
+    ENT_155 --&gt; IF_157
+    JOIN_158(( ))
+    IF_157 --&gt;|oui| JOIN_158
+    IF_157 --&gt;|non| JOIN_158
+    OUT_159(["return donnee || null"])
+    JOIN_158 --&gt; OUT_159
+        RET_156(["Sortie Joueur.#resoudreDonnee"])
+        OUT_159 --&gt; RET_156
+    end
+    C_153 --&gt; ENT_155
+    LOOP_160[/"for (const ( nom, donnee ) of entrees)"/]
+    RET_156 --&gt; LOOP_160
+    TRY_161["try"]
+    LOOP_160 --&gt; TRY_161
+    C_162["await donnee.lire"]
+    TRY_161 --&gt; C_162
+    TRYJOIN_163(( ))
+    C_162 --&gt; TRYJOIN_163
+    CATCH_164["catch (erreur)"]
+    TRY_161 -.-&gt;|erreur| CATCH_164
+    IF_165{"if (error instanceof ErreurRestriction)"}
+    CATCH_164 --&gt; IF_165
+    JOIN_166(( ))
+    IF_165 --&gt;|oui| JOIN_166
+    ELSE_167["branche non"]
+    IF_165 --&gt;|non| ELSE_167
+    ERR_168(["throw error"])
+    ELSE_167 -.-&gt; ERR_168
+    ERR_168 --&gt; JOIN_166
+    JOIN_166 --&gt; TRYJOIN_163
+    TRYJOIN_163 -.-&gt;|itération suivante| LOOP_160
+    IF_169{"if (erreursRestriction.length &amp;gt; 0)"}
+    LOOP_160 --&gt; IF_169
+    JOIN_170(( ))
+    THEN_171["branche oui"]
+    IF_169 --&gt;|oui| THEN_171
+    subgraph SG_172["ErreurRestriction.constructor(message, donnees = ())"]
+        ENT_173(["Entrée ErreurRestriction.constructor"])
+    C_175["super"]
+    ENT_173 --&gt; C_175
+        RET_174(["Sortie ErreurRestriction.constructor"])
+        C_175 --&gt; RET_174
+    end
+    THEN_171 --&gt; ENT_173
+    ERR_176(["throw err"])
+    RET_174 -.-&gt; ERR_176
+    ERR_176 --&gt; JOIN_170
+    IF_169 --&gt;|non| JOIN_170
+    OUT_177(["return resultats"])
+    JOIN_170 --&gt; OUT_177
+        RET_123(["Sortie Joueur.lire"])
+        OUT_177 --&gt; RET_123
+    end
+    C_120 --&gt;|await| ENT_122
+    C_178["$j(...).animate"]
+    RET_123 --&gt; C_178
+    C_179["this.chargerDonneesMembre"]
+    C_178 --&gt; C_179
+    IF_180{"if (await this.chargerDonneesMembre(true))"}
+    C_179 --&gt; IF_180
+    JOIN_181(( ))
+    THEN_182["branche oui"]
+    IF_180 --&gt;|oui| THEN_182
+    subgraph SG_183["Joueur.lire(noms = 'tout', peutVoirDonneesRestreintes = true)"]
+        ENT_184(["Entrée Joueur.lire"])
+    subgraph SG_186["Utils.normaliser(str)"]
+        ENT_187(["Entrée Utils.normaliser"])
+    C_189["str.toLowerCase(...).normalize"]
+    ENT_187 --&gt; C_189
+    OUT_190(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_189 --&gt; OUT_190
+        RET_188(["Sortie Utils.normaliser"])
+        OUT_190 --&gt; RET_188
+    end
+    ENT_184 --&gt; ENT_187
+    IF_191{"if (typeof noms === 'string' &amp;&amp; !motsClesNormalises.inclu..."}
+    RET_188 --&gt; IF_191
+    JOIN_192(( ))
+    THEN_193["branche oui"]
+    IF_191 --&gt;|oui| THEN_193
+    subgraph SG_194["Joueur.#resoudreDonnee(nom)"]
+        ENT_195(["Entrée Joueur.#resoudreDonnee"])
+    IF_197{"if (!donnee)"}
+    ENT_195 --&gt; IF_197
+    JOIN_198(( ))
+    IF_197 --&gt;|oui| JOIN_198
+    IF_197 --&gt;|non| JOIN_198
+    OUT_199(["return donnee || null"])
+    JOIN_198 --&gt; OUT_199
+        RET_196(["Sortie Joueur.#resoudreDonnee"])
+        OUT_199 --&gt; RET_196
+    end
+    THEN_193 --&gt; ENT_195
+    IF_200{"if (!donnee)"}
+    RET_196 --&gt; IF_200
+    JOIN_201(( ))
+    THEN_202["branche oui"]
+    IF_200 --&gt;|oui| THEN_202
+    OUT_203(["return null"])
+    THEN_202 --&gt; OUT_203
+    OUT_203 --&gt; JOIN_201
+    IF_200 --&gt;|non| JOIN_201
+    C_204["await donnee.lire"]
+    JOIN_201 --&gt; C_204
+    OUT_205(["return await donnee.lire(peutVoirDonneesRestreintes)"])
+    C_204 --&gt; OUT_205
+    OUT_205 --&gt; JOIN_192
+    IF_191 --&gt;|non| JOIN_192
+    IF_206{"if (Array.isArray(noms))"}
+    JOIN_192 --&gt; IF_206
+    JOIN_207(( ))
+    IF_206 --&gt;|oui| JOIN_207
+    IF_206 --&gt;|non| JOIN_207
+    subgraph SG_208["Utils.normaliser(str)"]
+        ENT_209(["Entrée Utils.normaliser"])
+    C_211["str.toLowerCase(...).normalize"]
+    ENT_209 --&gt; C_211
+    OUT_212(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_211 --&gt; OUT_212
+        RET_210(["Sortie Utils.normaliser"])
+        OUT_212 --&gt; RET_210
+    end
+    JOIN_207 --&gt; ENT_209
+    C_213["p.constructor.getDernierNom"]
+    RET_210 --&gt; C_213
+    C_214["attribut.estCalcule"]
+    C_213 --&gt; C_214
+    C_215["attribut.constructor.getDernierNom"]
+    C_214 --&gt; C_215
+    subgraph SG_216["Joueur.#resoudreDonnee(nom)"]
+        ENT_217(["Entrée Joueur.#resoudreDonnee"])
+    IF_219{"if (!donnee)"}
+    ENT_217 --&gt; IF_219
+    JOIN_220(( ))
+    IF_219 --&gt;|oui| JOIN_220
+    IF_219 --&gt;|non| JOIN_220
+    OUT_221(["return donnee || null"])
+    JOIN_220 --&gt; OUT_221
+        RET_218(["Sortie Joueur.#resoudreDonnee"])
+        OUT_221 --&gt; RET_218
+    end
+    C_215 --&gt; ENT_217
+    LOOP_222[/"for (const ( nom, donnee ) of entrees)"/]
+    RET_218 --&gt; LOOP_222
+    TRY_223["try"]
+    LOOP_222 --&gt; TRY_223
+    C_224["await donnee.lire"]
+    TRY_223 --&gt; C_224
+    TRYJOIN_225(( ))
+    C_224 --&gt; TRYJOIN_225
+    CATCH_226["catch (erreur)"]
+    TRY_223 -.-&gt;|erreur| CATCH_226
+    IF_227{"if (error instanceof ErreurRestriction)"}
+    CATCH_226 --&gt; IF_227
+    JOIN_228(( ))
+    IF_227 --&gt;|oui| JOIN_228
+    ELSE_229["branche non"]
+    IF_227 --&gt;|non| ELSE_229
+    ERR_230(["throw error"])
+    ELSE_229 -.-&gt; ERR_230
+    ERR_230 --&gt; JOIN_228
+    JOIN_228 --&gt; TRYJOIN_225
+    TRYJOIN_225 -.-&gt;|itération suivante| LOOP_222
+    IF_231{"if (erreursRestriction.length &amp;gt; 0)"}
+    LOOP_222 --&gt; IF_231
+    JOIN_232(( ))
+    THEN_233["branche oui"]
+    IF_231 --&gt;|oui| THEN_233
+    subgraph SG_234["ErreurRestriction.constructor(message, donnees = ())"]
+        ENT_235(["Entrée ErreurRestriction.constructor"])
+    C_237["super"]
+    ENT_235 --&gt; C_237
+        RET_236(["Sortie ErreurRestriction.constructor"])
+        C_237 --&gt; RET_236
+    end
+    THEN_233 --&gt; ENT_235
+    ERR_238(["throw err"])
+    RET_236 -.-&gt; ERR_238
+    ERR_238 --&gt; JOIN_232
+    IF_231 --&gt;|non| JOIN_232
+    OUT_239(["return resultats"])
+    JOIN_232 --&gt; OUT_239
+        RET_185(["Sortie Joueur.lire"])
+        OUT_239 --&gt; RET_185
+    end
+    THEN_182 --&gt;|await| ENT_184
+    subgraph SG_240["Joueur.lire(noms = 'tout', peutVoirDonneesRestreintes = true)"]
+        ENT_241(["Entrée Joueur.lire"])
+    subgraph SG_243["Utils.normaliser(str)"]
+        ENT_244(["Entrée Utils.normaliser"])
+    C_246["str.toLowerCase(...).normalize"]
+    ENT_244 --&gt; C_246
+    OUT_247(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_246 --&gt; OUT_247
+        RET_245(["Sortie Utils.normaliser"])
+        OUT_247 --&gt; RET_245
+    end
+    ENT_241 --&gt; ENT_244
+    IF_248{"if (typeof noms === 'string' &amp;&amp; !motsClesNormalises.inclu..."}
+    RET_245 --&gt; IF_248
+    JOIN_249(( ))
+    THEN_250["branche oui"]
+    IF_248 --&gt;|oui| THEN_250
+    subgraph SG_251["Joueur.#resoudreDonnee(nom)"]
+        ENT_252(["Entrée Joueur.#resoudreDonnee"])
+    IF_254{"if (!donnee)"}
+    ENT_252 --&gt; IF_254
+    JOIN_255(( ))
+    IF_254 --&gt;|oui| JOIN_255
+    IF_254 --&gt;|non| JOIN_255
+    OUT_256(["return donnee || null"])
+    JOIN_255 --&gt; OUT_256
+        RET_253(["Sortie Joueur.#resoudreDonnee"])
+        OUT_256 --&gt; RET_253
+    end
+    THEN_250 --&gt; ENT_252
+    IF_257{"if (!donnee)"}
+    RET_253 --&gt; IF_257
+    JOIN_258(( ))
+    THEN_259["branche oui"]
+    IF_257 --&gt;|oui| THEN_259
+    OUT_260(["return null"])
+    THEN_259 --&gt; OUT_260
+    OUT_260 --&gt; JOIN_258
+    IF_257 --&gt;|non| JOIN_258
+    C_261["await donnee.lire"]
+    JOIN_258 --&gt; C_261
+    OUT_262(["return await donnee.lire(peutVoirDonneesRestreintes)"])
+    C_261 --&gt; OUT_262
+    OUT_262 --&gt; JOIN_249
+    IF_248 --&gt;|non| JOIN_249
+    IF_263{"if (Array.isArray(noms))"}
+    JOIN_249 --&gt; IF_263
+    JOIN_264(( ))
+    IF_263 --&gt;|oui| JOIN_264
+    IF_263 --&gt;|non| JOIN_264
+    subgraph SG_265["Utils.normaliser(str)"]
+        ENT_266(["Entrée Utils.normaliser"])
+    C_268["str.toLowerCase(...).normalize"]
+    ENT_266 --&gt; C_268
+    OUT_269(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_268 --&gt; OUT_269
+        RET_267(["Sortie Utils.normaliser"])
+        OUT_269 --&gt; RET_267
+    end
+    JOIN_264 --&gt; ENT_266
+    C_270["p.constructor.getDernierNom"]
+    RET_267 --&gt; C_270
+    C_271["attribut.estCalcule"]
+    C_270 --&gt; C_271
+    C_272["attribut.constructor.getDernierNom"]
+    C_271 --&gt; C_272
+    subgraph SG_273["Joueur.#resoudreDonnee(nom)"]
+        ENT_274(["Entrée Joueur.#resoudreDonnee"])
+    IF_276{"if (!donnee)"}
+    ENT_274 --&gt; IF_276
+    JOIN_277(( ))
+    IF_276 --&gt;|oui| JOIN_277
+    IF_276 --&gt;|non| JOIN_277
+    OUT_278(["return donnee || null"])
+    JOIN_277 --&gt; OUT_278
+        RET_275(["Sortie Joueur.#resoudreDonnee"])
+        OUT_278 --&gt; RET_275
+    end
+    C_272 --&gt; ENT_274
+    LOOP_279[/"for (const ( nom, donnee ) of entrees)"/]
+    RET_275 --&gt; LOOP_279
+    TRY_280["try"]
+    LOOP_279 --&gt; TRY_280
+    C_281["await donnee.lire"]
+    TRY_280 --&gt; C_281
+    TRYJOIN_282(( ))
+    C_281 --&gt; TRYJOIN_282
+    CATCH_283["catch (erreur)"]
+    TRY_280 -.-&gt;|erreur| CATCH_283
+    IF_284{"if (error instanceof ErreurRestriction)"}
+    CATCH_283 --&gt; IF_284
+    JOIN_285(( ))
+    IF_284 --&gt;|oui| JOIN_285
+    ELSE_286["branche non"]
+    IF_284 --&gt;|non| ELSE_286
+    ERR_287(["throw error"])
+    ELSE_286 -.-&gt; ERR_287
+    ERR_287 --&gt; JOIN_285
+    JOIN_285 --&gt; TRYJOIN_282
+    TRYJOIN_282 -.-&gt;|itération suivante| LOOP_279
+    IF_288{"if (erreursRestriction.length &amp;gt; 0)"}
+    LOOP_279 --&gt; IF_288
+    JOIN_289(( ))
+    THEN_290["branche oui"]
+    IF_288 --&gt;|oui| THEN_290
+    subgraph SG_291["ErreurRestriction.constructor(message, donnees = ())"]
+        ENT_292(["Entrée ErreurRestriction.constructor"])
+    C_294["super"]
+    ENT_292 --&gt; C_294
+        RET_293(["Sortie ErreurRestriction.constructor"])
+        C_294 --&gt; RET_293
+    end
+    THEN_290 --&gt; ENT_292
+    ERR_295(["throw err"])
+    RET_293 -.-&gt; ERR_295
+    ERR_295 --&gt; JOIN_289
+    IF_288 --&gt;|non| JOIN_289
+    OUT_296(["return resultats"])
+    JOIN_289 --&gt; OUT_296
+        RET_242(["Sortie Joueur.lire"])
+        OUT_296 --&gt; RET_242
+    end
+    RET_185 --&gt;|await| ENT_241
+    subgraph SG_297["Joueur.lire(noms = 'tout', peutVoirDonneesRestreintes = true)"]
+        ENT_298(["Entrée Joueur.lire"])
+    subgraph SG_300["Utils.normaliser(str)"]
+        ENT_301(["Entrée Utils.normaliser"])
+    C_303["str.toLowerCase(...).normalize"]
+    ENT_301 --&gt; C_303
+    OUT_304(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_303 --&gt; OUT_304
+        RET_302(["Sortie Utils.normaliser"])
+        OUT_304 --&gt; RET_302
+    end
+    ENT_298 --&gt; ENT_301
+    IF_305{"if (typeof noms === 'string' &amp;&amp; !motsClesNormalises.inclu..."}
+    RET_302 --&gt; IF_305
+    JOIN_306(( ))
+    THEN_307["branche oui"]
+    IF_305 --&gt;|oui| THEN_307
+    subgraph SG_308["Joueur.#resoudreDonnee(nom)"]
+        ENT_309(["Entrée Joueur.#resoudreDonnee"])
+    IF_311{"if (!donnee)"}
+    ENT_309 --&gt; IF_311
+    JOIN_312(( ))
+    IF_311 --&gt;|oui| JOIN_312
+    IF_311 --&gt;|non| JOIN_312
+    OUT_313(["return donnee || null"])
+    JOIN_312 --&gt; OUT_313
+        RET_310(["Sortie Joueur.#resoudreDonnee"])
+        OUT_313 --&gt; RET_310
+    end
+    THEN_307 --&gt; ENT_309
+    IF_314{"if (!donnee)"}
+    RET_310 --&gt; IF_314
+    JOIN_315(( ))
+    THEN_316["branche oui"]
+    IF_314 --&gt;|oui| THEN_316
+    OUT_317(["return null"])
+    THEN_316 --&gt; OUT_317
+    OUT_317 --&gt; JOIN_315
+    IF_314 --&gt;|non| JOIN_315
+    C_318["await donnee.lire"]
+    JOIN_315 --&gt; C_318
+    OUT_319(["return await donnee.lire(peutVoirDonneesRestreintes)"])
+    C_318 --&gt; OUT_319
+    OUT_319 --&gt; JOIN_306
+    IF_305 --&gt;|non| JOIN_306
+    IF_320{"if (Array.isArray(noms))"}
+    JOIN_306 --&gt; IF_320
+    JOIN_321(( ))
+    IF_320 --&gt;|oui| JOIN_321
+    IF_320 --&gt;|non| JOIN_321
+    subgraph SG_322["Utils.normaliser(str)"]
+        ENT_323(["Entrée Utils.normaliser"])
+    C_325["str.toLowerCase(...).normalize"]
+    ENT_323 --&gt; C_325
+    OUT_326(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_325 --&gt; OUT_326
+        RET_324(["Sortie Utils.normaliser"])
+        OUT_326 --&gt; RET_324
+    end
+    JOIN_321 --&gt; ENT_323
+    C_327["p.constructor.getDernierNom"]
+    RET_324 --&gt; C_327
+    C_328["attribut.estCalcule"]
+    C_327 --&gt; C_328
+    C_329["attribut.constructor.getDernierNom"]
+    C_328 --&gt; C_329
+    subgraph SG_330["Joueur.#resoudreDonnee(nom)"]
+        ENT_331(["Entrée Joueur.#resoudreDonnee"])
+    IF_333{"if (!donnee)"}
+    ENT_331 --&gt; IF_333
+    JOIN_334(( ))
+    IF_333 --&gt;|oui| JOIN_334
+    IF_333 --&gt;|non| JOIN_334
+    OUT_335(["return donnee || null"])
+    JOIN_334 --&gt; OUT_335
+        RET_332(["Sortie Joueur.#resoudreDonnee"])
+        OUT_335 --&gt; RET_332
+    end
+    C_329 --&gt; ENT_331
+    LOOP_336[/"for (const ( nom, donnee ) of entrees)"/]
+    RET_332 --&gt; LOOP_336
+    TRY_337["try"]
+    LOOP_336 --&gt; TRY_337
+    C_338["await donnee.lire"]
+    TRY_337 --&gt; C_338
+    TRYJOIN_339(( ))
+    C_338 --&gt; TRYJOIN_339
+    CATCH_340["catch (erreur)"]
+    TRY_337 -.-&gt;|erreur| CATCH_340
+    IF_341{"if (error instanceof ErreurRestriction)"}
+    CATCH_340 --&gt; IF_341
+    JOIN_342(( ))
+    IF_341 --&gt;|oui| JOIN_342
+    ELSE_343["branche non"]
+    IF_341 --&gt;|non| ELSE_343
+    ERR_344(["throw error"])
+    ELSE_343 -.-&gt; ERR_344
+    ERR_344 --&gt; JOIN_342
+    JOIN_342 --&gt; TRYJOIN_339
+    TRYJOIN_339 -.-&gt;|itération suivante| LOOP_336
+    IF_345{"if (erreursRestriction.length &amp;gt; 0)"}
+    LOOP_336 --&gt; IF_345
+    JOIN_346(( ))
+    THEN_347["branche oui"]
+    IF_345 --&gt;|oui| THEN_347
+    subgraph SG_348["ErreurRestriction.constructor(message, donnees = ())"]
+        ENT_349(["Entrée ErreurRestriction.constructor"])
+    C_351["super"]
+    ENT_349 --&gt; C_351
+        RET_350(["Sortie ErreurRestriction.constructor"])
+        C_351 --&gt; RET_350
+    end
+    THEN_347 --&gt; ENT_349
+    ERR_352(["throw err"])
+    RET_350 -.-&gt; ERR_352
+    ERR_352 --&gt; JOIN_346
+    IF_345 --&gt;|non| JOIN_346
+    OUT_353(["return resultats"])
+    JOIN_346 --&gt; OUT_353
+        RET_299(["Sortie Joueur.lire"])
+        OUT_353 --&gt; RET_299
+    end
+    RET_242 --&gt;|await| ENT_298
+    subgraph SG_354["Joueur.lire(noms = 'tout', peutVoirDonneesRestreintes = true)"]
+        ENT_355(["Entrée Joueur.lire"])
+    subgraph SG_357["Utils.normaliser(str)"]
+        ENT_358(["Entrée Utils.normaliser"])
+    C_360["str.toLowerCase(...).normalize"]
+    ENT_358 --&gt; C_360
+    OUT_361(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_360 --&gt; OUT_361
+        RET_359(["Sortie Utils.normaliser"])
+        OUT_361 --&gt; RET_359
+    end
+    ENT_355 --&gt; ENT_358
+    IF_362{"if (typeof noms === 'string' &amp;&amp; !motsClesNormalises.inclu..."}
+    RET_359 --&gt; IF_362
+    JOIN_363(( ))
+    THEN_364["branche oui"]
+    IF_362 --&gt;|oui| THEN_364
+    subgraph SG_365["Joueur.#resoudreDonnee(nom)"]
+        ENT_366(["Entrée Joueur.#resoudreDonnee"])
+    IF_368{"if (!donnee)"}
+    ENT_366 --&gt; IF_368
+    JOIN_369(( ))
+    IF_368 --&gt;|oui| JOIN_369
+    IF_368 --&gt;|non| JOIN_369
+    OUT_370(["return donnee || null"])
+    JOIN_369 --&gt; OUT_370
+        RET_367(["Sortie Joueur.#resoudreDonnee"])
+        OUT_370 --&gt; RET_367
+    end
+    THEN_364 --&gt; ENT_366
+    IF_371{"if (!donnee)"}
+    RET_367 --&gt; IF_371
+    JOIN_372(( ))
+    THEN_373["branche oui"]
+    IF_371 --&gt;|oui| THEN_373
+    OUT_374(["return null"])
+    THEN_373 --&gt; OUT_374
+    OUT_374 --&gt; JOIN_372
+    IF_371 --&gt;|non| JOIN_372
+    C_375["await donnee.lire"]
+    JOIN_372 --&gt; C_375
+    OUT_376(["return await donnee.lire(peutVoirDonneesRestreintes)"])
+    C_375 --&gt; OUT_376
+    OUT_376 --&gt; JOIN_363
+    IF_362 --&gt;|non| JOIN_363
+    IF_377{"if (Array.isArray(noms))"}
+    JOIN_363 --&gt; IF_377
+    JOIN_378(( ))
+    IF_377 --&gt;|oui| JOIN_378
+    IF_377 --&gt;|non| JOIN_378
+    subgraph SG_379["Utils.normaliser(str)"]
+        ENT_380(["Entrée Utils.normaliser"])
+    C_382["str.toLowerCase(...).normalize"]
+    ENT_380 --&gt; C_382
+    OUT_383(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_382 --&gt; OUT_383
+        RET_381(["Sortie Utils.normaliser"])
+        OUT_383 --&gt; RET_381
+    end
+    JOIN_378 --&gt; ENT_380
+    C_384["p.constructor.getDernierNom"]
+    RET_381 --&gt; C_384
+    C_385["attribut.estCalcule"]
+    C_384 --&gt; C_385
+    C_386["attribut.constructor.getDernierNom"]
+    C_385 --&gt; C_386
+    subgraph SG_387["Joueur.#resoudreDonnee(nom)"]
+        ENT_388(["Entrée Joueur.#resoudreDonnee"])
+    IF_390{"if (!donnee)"}
+    ENT_388 --&gt; IF_390
+    JOIN_391(( ))
+    IF_390 --&gt;|oui| JOIN_391
+    IF_390 --&gt;|non| JOIN_391
+    OUT_392(["return donnee || null"])
+    JOIN_391 --&gt; OUT_392
+        RET_389(["Sortie Joueur.#resoudreDonnee"])
+        OUT_392 --&gt; RET_389
+    end
+    C_386 --&gt; ENT_388
+    LOOP_393[/"for (const ( nom, donnee ) of entrees)"/]
+    RET_389 --&gt; LOOP_393
+    TRY_394["try"]
+    LOOP_393 --&gt; TRY_394
+    C_395["await donnee.lire"]
+    TRY_394 --&gt; C_395
+    TRYJOIN_396(( ))
+    C_395 --&gt; TRYJOIN_396
+    CATCH_397["catch (erreur)"]
+    TRY_394 -.-&gt;|erreur| CATCH_397
+    IF_398{"if (error instanceof ErreurRestriction)"}
+    CATCH_397 --&gt; IF_398
+    JOIN_399(( ))
+    IF_398 --&gt;|oui| JOIN_399
+    ELSE_400["branche non"]
+    IF_398 --&gt;|non| ELSE_400
+    ERR_401(["throw error"])
+    ELSE_400 -.-&gt; ERR_401
+    ERR_401 --&gt; JOIN_399
+    JOIN_399 --&gt; TRYJOIN_396
+    TRYJOIN_396 -.-&gt;|itération suivante| LOOP_393
+    IF_402{"if (erreursRestriction.length &amp;gt; 0)"}
+    LOOP_393 --&gt; IF_402
+    JOIN_403(( ))
+    THEN_404["branche oui"]
+    IF_402 --&gt;|oui| THEN_404
+    subgraph SG_405["ErreurRestriction.constructor(message, donnees = ())"]
+        ENT_406(["Entrée ErreurRestriction.constructor"])
+    C_408["super"]
+    ENT_406 --&gt; C_408
+        RET_407(["Sortie ErreurRestriction.constructor"])
+        C_408 --&gt; RET_407
+    end
+    THEN_404 --&gt; ENT_406
+    ERR_409(["throw err"])
+    RET_407 -.-&gt; ERR_409
+    ERR_409 --&gt; JOIN_403
+    IF_402 --&gt;|non| JOIN_403
+    OUT_410(["return resultats"])
+    JOIN_403 --&gt; OUT_410
+        RET_356(["Sortie Joueur.lire"])
+        OUT_410 --&gt; RET_356
+    end
+    RET_299 --&gt;|await| ENT_355
+    subgraph SG_411["Joueur.estAttaquable()"]
+        ENT_412(["Entrée Joueur.estAttaquable"])
+    C_414["await this.lire"]
+    ENT_412 --&gt; C_414
+    C_415["await this.lire"]
+    C_414 --&gt; C_415
+    OUT_416(["return await this.lire('Terrain de Chasse') &amp;gt;=..."])
+    C_415 --&gt; OUT_416
+        RET_413(["Sortie Joueur.estAttaquable"])
+        OUT_416 --&gt; RET_413
+    end
+    RET_356 --&gt;|await| ENT_412
+    subgraph SG_417["Joueur.lire(noms = 'tout', peutVoirDonneesRestreintes = true)"]
+        ENT_418(["Entrée Joueur.lire"])
+    subgraph SG_420["Utils.normaliser(str)"]
+        ENT_421(["Entrée Utils.normaliser"])
+    C_423["str.toLowerCase(...).normalize"]
+    ENT_421 --&gt; C_423
+    OUT_424(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_423 --&gt; OUT_424
+        RET_422(["Sortie Utils.normaliser"])
+        OUT_424 --&gt; RET_422
+    end
+    ENT_418 --&gt; ENT_421
+    IF_425{"if (typeof noms === 'string' &amp;&amp; !motsClesNormalises.inclu..."}
+    RET_422 --&gt; IF_425
+    JOIN_426(( ))
+    THEN_427["branche oui"]
+    IF_425 --&gt;|oui| THEN_427
+    subgraph SG_428["Joueur.#resoudreDonnee(nom)"]
+        ENT_429(["Entrée Joueur.#resoudreDonnee"])
+    IF_431{"if (!donnee)"}
+    ENT_429 --&gt; IF_431
+    JOIN_432(( ))
+    IF_431 --&gt;|oui| JOIN_432
+    IF_431 --&gt;|non| JOIN_432
+    OUT_433(["return donnee || null"])
+    JOIN_432 --&gt; OUT_433
+        RET_430(["Sortie Joueur.#resoudreDonnee"])
+        OUT_433 --&gt; RET_430
+    end
+    THEN_427 --&gt; ENT_429
+    IF_434{"if (!donnee)"}
+    RET_430 --&gt; IF_434
+    JOIN_435(( ))
+    THEN_436["branche oui"]
+    IF_434 --&gt;|oui| THEN_436
+    OUT_437(["return null"])
+    THEN_436 --&gt; OUT_437
+    OUT_437 --&gt; JOIN_435
+    IF_434 --&gt;|non| JOIN_435
+    C_438["await donnee.lire"]
+    JOIN_435 --&gt; C_438
+    OUT_439(["return await donnee.lire(peutVoirDonneesRestreintes)"])
+    C_438 --&gt; OUT_439
+    OUT_439 --&gt; JOIN_426
+    IF_425 --&gt;|non| JOIN_426
+    IF_440{"if (Array.isArray(noms))"}
+    JOIN_426 --&gt; IF_440
+    JOIN_441(( ))
+    IF_440 --&gt;|oui| JOIN_441
+    IF_440 --&gt;|non| JOIN_441
+    subgraph SG_442["Utils.normaliser(str)"]
+        ENT_443(["Entrée Utils.normaliser"])
+    C_445["str.toLowerCase(...).normalize"]
+    ENT_443 --&gt; C_445
+    OUT_446(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_445 --&gt; OUT_446
+        RET_444(["Sortie Utils.normaliser"])
+        OUT_446 --&gt; RET_444
+    end
+    JOIN_441 --&gt; ENT_443
+    C_447["p.constructor.getDernierNom"]
+    RET_444 --&gt; C_447
+    C_448["attribut.estCalcule"]
+    C_447 --&gt; C_448
+    C_449["attribut.constructor.getDernierNom"]
+    C_448 --&gt; C_449
+    subgraph SG_450["Joueur.#resoudreDonnee(nom)"]
+        ENT_451(["Entrée Joueur.#resoudreDonnee"])
+    IF_453{"if (!donnee)"}
+    ENT_451 --&gt; IF_453
+    JOIN_454(( ))
+    IF_453 --&gt;|oui| JOIN_454
+    IF_453 --&gt;|non| JOIN_454
+    OUT_455(["return donnee || null"])
+    JOIN_454 --&gt; OUT_455
+        RET_452(["Sortie Joueur.#resoudreDonnee"])
+        OUT_455 --&gt; RET_452
+    end
+    C_449 --&gt; ENT_451
+    LOOP_456[/"for (const ( nom, donnee ) of entrees)"/]
+    RET_452 --&gt; LOOP_456
+    TRY_457["try"]
+    LOOP_456 --&gt; TRY_457
+    C_458["await donnee.lire"]
+    TRY_457 --&gt; C_458
+    TRYJOIN_459(( ))
+    C_458 --&gt; TRYJOIN_459
+    CATCH_460["catch (erreur)"]
+    TRY_457 -.-&gt;|erreur| CATCH_460
+    IF_461{"if (error instanceof ErreurRestriction)"}
+    CATCH_460 --&gt; IF_461
+    JOIN_462(( ))
+    IF_461 --&gt;|oui| JOIN_462
+    ELSE_463["branche non"]
+    IF_461 --&gt;|non| ELSE_463
+    ERR_464(["throw error"])
+    ELSE_463 -.-&gt; ERR_464
+    ERR_464 --&gt; JOIN_462
+    JOIN_462 --&gt; TRYJOIN_459
+    TRYJOIN_459 -.-&gt;|itération suivante| LOOP_456
+    IF_465{"if (erreursRestriction.length &amp;gt; 0)"}
+    LOOP_456 --&gt; IF_465
+    JOIN_466(( ))
+    THEN_467["branche oui"]
+    IF_465 --&gt;|oui| THEN_467
+    subgraph SG_468["ErreurRestriction.constructor(message, donnees = ())"]
+        ENT_469(["Entrée ErreurRestriction.constructor"])
+    C_471["super"]
+    ENT_469 --&gt; C_471
+        RET_470(["Sortie ErreurRestriction.constructor"])
+        C_471 --&gt; RET_470
+    end
+    THEN_467 --&gt; ENT_469
+    ERR_472(["throw err"])
+    RET_470 -.-&gt; ERR_472
+    ERR_472 --&gt; JOIN_466
+    IF_465 --&gt;|non| JOIN_466
+    OUT_473(["return resultats"])
+    JOIN_466 --&gt; OUT_473
+        RET_419(["Sortie Joueur.lire"])
+        OUT_473 --&gt; RET_419
+    end
+    RET_413 --&gt;|await| ENT_418
+    subgraph SG_474["Joueur.lire(noms = 'tout', peutVoirDonneesRestreintes = true)"]
+        ENT_475(["Entrée Joueur.lire"])
+    subgraph SG_477["Utils.normaliser(str)"]
+        ENT_478(["Entrée Utils.normaliser"])
+    C_480["str.toLowerCase(...).normalize"]
+    ENT_478 --&gt; C_480
+    OUT_481(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_480 --&gt; OUT_481
+        RET_479(["Sortie Utils.normaliser"])
+        OUT_481 --&gt; RET_479
+    end
+    ENT_475 --&gt; ENT_478
+    IF_482{"if (typeof noms === 'string' &amp;&amp; !motsClesNormalises.inclu..."}
+    RET_479 --&gt; IF_482
+    JOIN_483(( ))
+    THEN_484["branche oui"]
+    IF_482 --&gt;|oui| THEN_484
+    subgraph SG_485["Joueur.#resoudreDonnee(nom)"]
+        ENT_486(["Entrée Joueur.#resoudreDonnee"])
+    IF_488{"if (!donnee)"}
+    ENT_486 --&gt; IF_488
+    JOIN_489(( ))
+    IF_488 --&gt;|oui| JOIN_489
+    IF_488 --&gt;|non| JOIN_489
+    OUT_490(["return donnee || null"])
+    JOIN_489 --&gt; OUT_490
+        RET_487(["Sortie Joueur.#resoudreDonnee"])
+        OUT_490 --&gt; RET_487
+    end
+    THEN_484 --&gt; ENT_486
+    IF_491{"if (!donnee)"}
+    RET_487 --&gt; IF_491
+    JOIN_492(( ))
+    THEN_493["branche oui"]
+    IF_491 --&gt;|oui| THEN_493
+    OUT_494(["return null"])
+    THEN_493 --&gt; OUT_494
+    OUT_494 --&gt; JOIN_492
+    IF_491 --&gt;|non| JOIN_492
+    C_495["await donnee.lire"]
+    JOIN_492 --&gt; C_495
+    OUT_496(["return await donnee.lire(peutVoirDonneesRestreintes)"])
+    C_495 --&gt; OUT_496
+    OUT_496 --&gt; JOIN_483
+    IF_482 --&gt;|non| JOIN_483
+    IF_497{"if (Array.isArray(noms))"}
+    JOIN_483 --&gt; IF_497
+    JOIN_498(( ))
+    IF_497 --&gt;|oui| JOIN_498
+    IF_497 --&gt;|non| JOIN_498
+    subgraph SG_499["Utils.normaliser(str)"]
+        ENT_500(["Entrée Utils.normaliser"])
+    C_502["str.toLowerCase(...).normalize"]
+    ENT_500 --&gt; C_502
+    OUT_503(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_502 --&gt; OUT_503
+        RET_501(["Sortie Utils.normaliser"])
+        OUT_503 --&gt; RET_501
+    end
+    JOIN_498 --&gt; ENT_500
+    C_504["p.constructor.getDernierNom"]
+    RET_501 --&gt; C_504
+    C_505["attribut.estCalcule"]
+    C_504 --&gt; C_505
+    C_506["attribut.constructor.getDernierNom"]
+    C_505 --&gt; C_506
+    subgraph SG_507["Joueur.#resoudreDonnee(nom)"]
+        ENT_508(["Entrée Joueur.#resoudreDonnee"])
+    IF_510{"if (!donnee)"}
+    ENT_508 --&gt; IF_510
+    JOIN_511(( ))
+    IF_510 --&gt;|oui| JOIN_511
+    IF_510 --&gt;|non| JOIN_511
+    OUT_512(["return donnee || null"])
+    JOIN_511 --&gt; OUT_512
+        RET_509(["Sortie Joueur.#resoudreDonnee"])
+        OUT_512 --&gt; RET_509
+    end
+    C_506 --&gt; ENT_508
+    LOOP_513[/"for (const ( nom, donnee ) of entrees)"/]
+    RET_509 --&gt; LOOP_513
+    TRY_514["try"]
+    LOOP_513 --&gt; TRY_514
+    C_515["await donnee.lire"]
+    TRY_514 --&gt; C_515
+    TRYJOIN_516(( ))
+    C_515 --&gt; TRYJOIN_516
+    CATCH_517["catch (erreur)"]
+    TRY_514 -.-&gt;|erreur| CATCH_517
+    IF_518{"if (error instanceof ErreurRestriction)"}
+    CATCH_517 --&gt; IF_518
+    JOIN_519(( ))
+    IF_518 --&gt;|oui| JOIN_519
+    ELSE_520["branche non"]
+    IF_518 --&gt;|non| ELSE_520
+    ERR_521(["throw error"])
+    ELSE_520 -.-&gt; ERR_521
+    ERR_521 --&gt; JOIN_519
+    JOIN_519 --&gt; TRYJOIN_516
+    TRYJOIN_516 -.-&gt;|itération suivante| LOOP_513
+    IF_522{"if (erreursRestriction.length &amp;gt; 0)"}
+    LOOP_513 --&gt; IF_522
+    JOIN_523(( ))
+    THEN_524["branche oui"]
+    IF_522 --&gt;|oui| THEN_524
+    subgraph SG_525["ErreurRestriction.constructor(message, donnees = ())"]
+        ENT_526(["Entrée ErreurRestriction.constructor"])
+    C_528["super"]
+    ENT_526 --&gt; C_528
+        RET_527(["Sortie ErreurRestriction.constructor"])
+        C_528 --&gt; RET_527
+    end
+    THEN_524 --&gt; ENT_526
+    ERR_529(["throw err"])
+    RET_527 -.-&gt; ERR_529
+    ERR_529 --&gt; JOIN_523
+    IF_522 --&gt;|non| JOIN_523
+    OUT_530(["return resultats"])
+    JOIN_523 --&gt; OUT_530
+        RET_476(["Sortie Joueur.lire"])
+        OUT_530 --&gt; RET_476
+    end
+    RET_419 --&gt;|await| ENT_475
+    subgraph SG_531["Joueur.lire(noms = 'tout', peutVoirDonneesRestreintes = true)"]
+        ENT_532(["Entrée Joueur.lire"])
+    subgraph SG_534["Utils.normaliser(str)"]
+        ENT_535(["Entrée Utils.normaliser"])
+    C_537["str.toLowerCase(...).normalize"]
+    ENT_535 --&gt; C_537
+    OUT_538(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_537 --&gt; OUT_538
+        RET_536(["Sortie Utils.normaliser"])
+        OUT_538 --&gt; RET_536
+    end
+    ENT_532 --&gt; ENT_535
+    IF_539{"if (typeof noms === 'string' &amp;&amp; !motsClesNormalises.inclu..."}
+    RET_536 --&gt; IF_539
+    JOIN_540(( ))
+    THEN_541["branche oui"]
+    IF_539 --&gt;|oui| THEN_541
+    subgraph SG_542["Joueur.#resoudreDonnee(nom)"]
+        ENT_543(["Entrée Joueur.#resoudreDonnee"])
+    IF_545{"if (!donnee)"}
+    ENT_543 --&gt; IF_545
+    JOIN_546(( ))
+    IF_545 --&gt;|oui| JOIN_546
+    IF_545 --&gt;|non| JOIN_546
+    OUT_547(["return donnee || null"])
+    JOIN_546 --&gt; OUT_547
+        RET_544(["Sortie Joueur.#resoudreDonnee"])
+        OUT_547 --&gt; RET_544
+    end
+    THEN_541 --&gt; ENT_543
+    IF_548{"if (!donnee)"}
+    RET_544 --&gt; IF_548
+    JOIN_549(( ))
+    THEN_550["branche oui"]
+    IF_548 --&gt;|oui| THEN_550
+    OUT_551(["return null"])
+    THEN_550 --&gt; OUT_551
+    OUT_551 --&gt; JOIN_549
+    IF_548 --&gt;|non| JOIN_549
+    C_552["await donnee.lire"]
+    JOIN_549 --&gt; C_552
+    OUT_553(["return await donnee.lire(peutVoirDonneesRestreintes)"])
+    C_552 --&gt; OUT_553
+    OUT_553 --&gt; JOIN_540
+    IF_539 --&gt;|non| JOIN_540
+    IF_554{"if (Array.isArray(noms))"}
+    JOIN_540 --&gt; IF_554
+    JOIN_555(( ))
+    IF_554 --&gt;|oui| JOIN_555
+    IF_554 --&gt;|non| JOIN_555
+    subgraph SG_556["Utils.normaliser(str)"]
+        ENT_557(["Entrée Utils.normaliser"])
+    C_559["str.toLowerCase(...).normalize"]
+    ENT_557 --&gt; C_559
+    OUT_560(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_559 --&gt; OUT_560
+        RET_558(["Sortie Utils.normaliser"])
+        OUT_560 --&gt; RET_558
+    end
+    JOIN_555 --&gt; ENT_557
+    C_561["p.constructor.getDernierNom"]
+    RET_558 --&gt; C_561
+    C_562["attribut.estCalcule"]
+    C_561 --&gt; C_562
+    C_563["attribut.constructor.getDernierNom"]
+    C_562 --&gt; C_563
+    subgraph SG_564["Joueur.#resoudreDonnee(nom)"]
+        ENT_565(["Entrée Joueur.#resoudreDonnee"])
+    IF_567{"if (!donnee)"}
+    ENT_565 --&gt; IF_567
+    JOIN_568(( ))
+    IF_567 --&gt;|oui| JOIN_568
+    IF_567 --&gt;|non| JOIN_568
+    OUT_569(["return donnee || null"])
+    JOIN_568 --&gt; OUT_569
+        RET_566(["Sortie Joueur.#resoudreDonnee"])
+        OUT_569 --&gt; RET_566
+    end
+    C_563 --&gt; ENT_565
+    LOOP_570[/"for (const ( nom, donnee ) of entrees)"/]
+    RET_566 --&gt; LOOP_570
+    TRY_571["try"]
+    LOOP_570 --&gt; TRY_571
+    C_572["await donnee.lire"]
+    TRY_571 --&gt; C_572
+    TRYJOIN_573(( ))
+    C_572 --&gt; TRYJOIN_573
+    CATCH_574["catch (erreur)"]
+    TRY_571 -.-&gt;|erreur| CATCH_574
+    IF_575{"if (error instanceof ErreurRestriction)"}
+    CATCH_574 --&gt; IF_575
+    JOIN_576(( ))
+    IF_575 --&gt;|oui| JOIN_576
+    ELSE_577["branche non"]
+    IF_575 --&gt;|non| ELSE_577
+    ERR_578(["throw error"])
+    ELSE_577 -.-&gt; ERR_578
+    ERR_578 --&gt; JOIN_576
+    JOIN_576 --&gt; TRYJOIN_573
+    TRYJOIN_573 -.-&gt;|itération suivante| LOOP_570
+    IF_579{"if (erreursRestriction.length &amp;gt; 0)"}
+    LOOP_570 --&gt; IF_579
+    JOIN_580(( ))
+    THEN_581["branche oui"]
+    IF_579 --&gt;|oui| THEN_581
+    subgraph SG_582["ErreurRestriction.constructor(message, donnees = ())"]
+        ENT_583(["Entrée ErreurRestriction.constructor"])
+    C_585["super"]
+    ENT_583 --&gt; C_585
+        RET_584(["Sortie ErreurRestriction.constructor"])
+        C_585 --&gt; RET_584
+    end
+    THEN_581 --&gt; ENT_583
+    ERR_586(["throw err"])
+    RET_584 -.-&gt; ERR_586
+    ERR_586 --&gt; JOIN_580
+    IF_579 --&gt;|non| JOIN_580
+    OUT_587(["return resultats"])
+    JOIN_580 --&gt; OUT_587
+        RET_533(["Sortie Joueur.lire"])
+        OUT_587 --&gt; RET_533
+    end
+    RET_476 --&gt;|await| ENT_532
+    C_588["this.lire"]
+    RET_533 --&gt; C_588
+    IF_589{"if (oldEtat != await this.lire('Activité'))"}
+    C_588 --&gt; IF_589
+    JOIN_590(( ))
+    THEN_591["branche oui"]
+    IF_589 --&gt;|oui| THEN_591
+    subgraph SG_592["Joueur.lire(noms = 'tout', peutVoirDonneesRestreintes = true)"]
+        ENT_593(["Entrée Joueur.lire"])
+    subgraph SG_595["Utils.normaliser(str)"]
+        ENT_596(["Entrée Utils.normaliser"])
+    C_598["str.toLowerCase(...).normalize"]
+    ENT_596 --&gt; C_598
+    OUT_599(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_598 --&gt; OUT_599
+        RET_597(["Sortie Utils.normaliser"])
+        OUT_599 --&gt; RET_597
+    end
+    ENT_593 --&gt; ENT_596
+    IF_600{"if (typeof noms === 'string' &amp;&amp; !motsClesNormalises.inclu..."}
+    RET_597 --&gt; IF_600
+    JOIN_601(( ))
+    THEN_602["branche oui"]
+    IF_600 --&gt;|oui| THEN_602
+    subgraph SG_603["Joueur.#resoudreDonnee(nom)"]
+        ENT_604(["Entrée Joueur.#resoudreDonnee"])
+    IF_606{"if (!donnee)"}
+    ENT_604 --&gt; IF_606
+    JOIN_607(( ))
+    IF_606 --&gt;|oui| JOIN_607
+    IF_606 --&gt;|non| JOIN_607
+    OUT_608(["return donnee || null"])
+    JOIN_607 --&gt; OUT_608
+        RET_605(["Sortie Joueur.#resoudreDonnee"])
+        OUT_608 --&gt; RET_605
+    end
+    THEN_602 --&gt; ENT_604
+    IF_609{"if (!donnee)"}
+    RET_605 --&gt; IF_609
+    JOIN_610(( ))
+    THEN_611["branche oui"]
+    IF_609 --&gt;|oui| THEN_611
+    OUT_612(["return null"])
+    THEN_611 --&gt; OUT_612
+    OUT_612 --&gt; JOIN_610
+    IF_609 --&gt;|non| JOIN_610
+    C_613["await donnee.lire"]
+    JOIN_610 --&gt; C_613
+    OUT_614(["return await donnee.lire(peutVoirDonneesRestreintes)"])
+    C_613 --&gt; OUT_614
+    OUT_614 --&gt; JOIN_601
+    IF_600 --&gt;|non| JOIN_601
+    IF_615{"if (Array.isArray(noms))"}
+    JOIN_601 --&gt; IF_615
+    JOIN_616(( ))
+    IF_615 --&gt;|oui| JOIN_616
+    IF_615 --&gt;|non| JOIN_616
+    subgraph SG_617["Utils.normaliser(str)"]
+        ENT_618(["Entrée Utils.normaliser"])
+    C_620["str.toLowerCase(...).normalize"]
+    ENT_618 --&gt; C_620
+    OUT_621(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_620 --&gt; OUT_621
+        RET_619(["Sortie Utils.normaliser"])
+        OUT_621 --&gt; RET_619
+    end
+    JOIN_616 --&gt; ENT_618
+    C_622["p.constructor.getDernierNom"]
+    RET_619 --&gt; C_622
+    C_623["attribut.estCalcule"]
+    C_622 --&gt; C_623
+    C_624["attribut.constructor.getDernierNom"]
+    C_623 --&gt; C_624
+    subgraph SG_625["Joueur.#resoudreDonnee(nom)"]
+        ENT_626(["Entrée Joueur.#resoudreDonnee"])
+    IF_628{"if (!donnee)"}
+    ENT_626 --&gt; IF_628
+    JOIN_629(( ))
+    IF_628 --&gt;|oui| JOIN_629
+    IF_628 --&gt;|non| JOIN_629
+    OUT_630(["return donnee || null"])
+    JOIN_629 --&gt; OUT_630
+        RET_627(["Sortie Joueur.#resoudreDonnee"])
+        OUT_630 --&gt; RET_627
+    end
+    C_624 --&gt; ENT_626
+    LOOP_631[/"for (const ( nom, donnee ) of entrees)"/]
+    RET_627 --&gt; LOOP_631
+    TRY_632["try"]
+    LOOP_631 --&gt; TRY_632
+    C_633["await donnee.lire"]
+    TRY_632 --&gt; C_633
+    TRYJOIN_634(( ))
+    C_633 --&gt; TRYJOIN_634
+    CATCH_635["catch (erreur)"]
+    TRY_632 -.-&gt;|erreur| CATCH_635
+    IF_636{"if (error instanceof ErreurRestriction)"}
+    CATCH_635 --&gt; IF_636
+    JOIN_637(( ))
+    IF_636 --&gt;|oui| JOIN_637
+    ELSE_638["branche non"]
+    IF_636 --&gt;|non| ELSE_638
+    ERR_639(["throw error"])
+    ELSE_638 -.-&gt; ERR_639
+    ERR_639 --&gt; JOIN_637
+    JOIN_637 --&gt; TRYJOIN_634
+    TRYJOIN_634 -.-&gt;|itération suivante| LOOP_631
+    IF_640{"if (erreursRestriction.length &amp;gt; 0)"}
+    LOOP_631 --&gt; IF_640
+    JOIN_641(( ))
+    THEN_642["branche oui"]
+    IF_640 --&gt;|oui| THEN_642
+    subgraph SG_643["ErreurRestriction.constructor(message, donnees = ())"]
+        ENT_644(["Entrée ErreurRestriction.constructor"])
+    C_646["super"]
+    ENT_644 --&gt; C_646
+        RET_645(["Sortie ErreurRestriction.constructor"])
+        C_646 --&gt; RET_645
+    end
+    THEN_642 --&gt; ENT_644
+    ERR_647(["throw err"])
+    RET_645 -.-&gt; ERR_647
+    ERR_647 --&gt; JOIN_641
+    IF_640 --&gt;|non| JOIN_641
+    OUT_648(["return resultats"])
+    JOIN_641 --&gt; OUT_648
+        RET_594(["Sortie Joueur.lire"])
+        OUT_648 --&gt; RET_594
+    end
+    THEN_591 --&gt;|await| ENT_593
+    subgraph SG_649["Joueur.lire(noms = 'tout', peutVoirDonneesRestreintes = true)"]
+        ENT_650(["Entrée Joueur.lire"])
+    subgraph SG_652["Utils.normaliser(str)"]
+        ENT_653(["Entrée Utils.normaliser"])
+    C_655["str.toLowerCase(...).normalize"]
+    ENT_653 --&gt; C_655
+    OUT_656(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_655 --&gt; OUT_656
+        RET_654(["Sortie Utils.normaliser"])
+        OUT_656 --&gt; RET_654
+    end
+    ENT_650 --&gt; ENT_653
+    IF_657{"if (typeof noms === 'string' &amp;&amp; !motsClesNormalises.inclu..."}
+    RET_654 --&gt; IF_657
+    JOIN_658(( ))
+    THEN_659["branche oui"]
+    IF_657 --&gt;|oui| THEN_659
+    subgraph SG_660["Joueur.#resoudreDonnee(nom)"]
+        ENT_661(["Entrée Joueur.#resoudreDonnee"])
+    IF_663{"if (!donnee)"}
+    ENT_661 --&gt; IF_663
+    JOIN_664(( ))
+    IF_663 --&gt;|oui| JOIN_664
+    IF_663 --&gt;|non| JOIN_664
+    OUT_665(["return donnee || null"])
+    JOIN_664 --&gt; OUT_665
+        RET_662(["Sortie Joueur.#resoudreDonnee"])
+        OUT_665 --&gt; RET_662
+    end
+    THEN_659 --&gt; ENT_661
+    IF_666{"if (!donnee)"}
+    RET_662 --&gt; IF_666
+    JOIN_667(( ))
+    THEN_668["branche oui"]
+    IF_666 --&gt;|oui| THEN_668
+    OUT_669(["return null"])
+    THEN_668 --&gt; OUT_669
+    OUT_669 --&gt; JOIN_667
+    IF_666 --&gt;|non| JOIN_667
+    C_670["await donnee.lire"]
+    JOIN_667 --&gt; C_670
+    OUT_671(["return await donnee.lire(peutVoirDonneesRestreintes)"])
+    C_670 --&gt; OUT_671
+    OUT_671 --&gt; JOIN_658
+    IF_657 --&gt;|non| JOIN_658
+    IF_672{"if (Array.isArray(noms))"}
+    JOIN_658 --&gt; IF_672
+    JOIN_673(( ))
+    IF_672 --&gt;|oui| JOIN_673
+    IF_672 --&gt;|non| JOIN_673
+    subgraph SG_674["Utils.normaliser(str)"]
+        ENT_675(["Entrée Utils.normaliser"])
+    C_677["str.toLowerCase(...).normalize"]
+    ENT_675 --&gt; C_677
+    OUT_678(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_677 --&gt; OUT_678
+        RET_676(["Sortie Utils.normaliser"])
+        OUT_678 --&gt; RET_676
+    end
+    JOIN_673 --&gt; ENT_675
+    C_679["p.constructor.getDernierNom"]
+    RET_676 --&gt; C_679
+    C_680["attribut.estCalcule"]
+    C_679 --&gt; C_680
+    C_681["attribut.constructor.getDernierNom"]
+    C_680 --&gt; C_681
+    subgraph SG_682["Joueur.#resoudreDonnee(nom)"]
+        ENT_683(["Entrée Joueur.#resoudreDonnee"])
+    IF_685{"if (!donnee)"}
+    ENT_683 --&gt; IF_685
+    JOIN_686(( ))
+    IF_685 --&gt;|oui| JOIN_686
+    IF_685 --&gt;|non| JOIN_686
+    OUT_687(["return donnee || null"])
+    JOIN_686 --&gt; OUT_687
+        RET_684(["Sortie Joueur.#resoudreDonnee"])
+        OUT_687 --&gt; RET_684
+    end
+    C_681 --&gt; ENT_683
+    LOOP_688[/"for (const ( nom, donnee ) of entrees)"/]
+    RET_684 --&gt; LOOP_688
+    TRY_689["try"]
+    LOOP_688 --&gt; TRY_689
+    C_690["await donnee.lire"]
+    TRY_689 --&gt; C_690
+    TRYJOIN_691(( ))
+    C_690 --&gt; TRYJOIN_691
+    CATCH_692["catch (erreur)"]
+    TRY_689 -.-&gt;|erreur| CATCH_692
+    IF_693{"if (error instanceof ErreurRestriction)"}
+    CATCH_692 --&gt; IF_693
+    JOIN_694(( ))
+    IF_693 --&gt;|oui| JOIN_694
+    ELSE_695["branche non"]
+    IF_693 --&gt;|non| ELSE_695
+    ERR_696(["throw error"])
+    ELSE_695 -.-&gt; ERR_696
+    ERR_696 --&gt; JOIN_694
+    JOIN_694 --&gt; TRYJOIN_691
+    TRYJOIN_691 -.-&gt;|itération suivante| LOOP_688
+    IF_697{"if (erreursRestriction.length &amp;gt; 0)"}
+    LOOP_688 --&gt; IF_697
+    JOIN_698(( ))
+    THEN_699["branche oui"]
+    IF_697 --&gt;|oui| THEN_699
+    subgraph SG_700["ErreurRestriction.constructor(message, donnees = ())"]
+        ENT_701(["Entrée ErreurRestriction.constructor"])
+    C_703["super"]
+    ENT_701 --&gt; C_703
+        RET_702(["Sortie ErreurRestriction.constructor"])
+        C_703 --&gt; RET_702
+    end
+    THEN_699 --&gt; ENT_701
+    ERR_704(["throw err"])
+    RET_702 -.-&gt; ERR_704
+    ERR_704 --&gt; JOIN_698
+    IF_697 --&gt;|non| JOIN_698
+    OUT_705(["return resultats"])
+    JOIN_698 --&gt; OUT_705
+        RET_651(["Sortie Joueur.lire"])
+        OUT_705 --&gt; RET_651
+    end
+    RET_594 --&gt;|await| ENT_650
+    IF_706{"if (enVacances)"}
+    RET_651 --&gt; IF_706
+    JOIN_707(( ))
+    THEN_708["branche oui"]
+    IF_706 --&gt;|oui| THEN_708
+    subgraph SG_709["Joueur.lire(noms = 'tout', peutVoirDonneesRestreintes = true)"]
+        ENT_710(["Entrée Joueur.lire"])
+    subgraph SG_712["Utils.normaliser(str)"]
+        ENT_713(["Entrée Utils.normaliser"])
+    C_715["str.toLowerCase(...).normalize"]
+    ENT_713 --&gt; C_715
+    OUT_716(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_715 --&gt; OUT_716
+        RET_714(["Sortie Utils.normaliser"])
+        OUT_716 --&gt; RET_714
+    end
+    ENT_710 --&gt; ENT_713
+    IF_717{"if (typeof noms === 'string' &amp;&amp; !motsClesNormalises.inclu..."}
+    RET_714 --&gt; IF_717
+    JOIN_718(( ))
+    THEN_719["branche oui"]
+    IF_717 --&gt;|oui| THEN_719
+    subgraph SG_720["Joueur.#resoudreDonnee(nom)"]
+        ENT_721(["Entrée Joueur.#resoudreDonnee"])
+    IF_723{"if (!donnee)"}
+    ENT_721 --&gt; IF_723
+    JOIN_724(( ))
+    IF_723 --&gt;|oui| JOIN_724
+    IF_723 --&gt;|non| JOIN_724
+    OUT_725(["return donnee || null"])
+    JOIN_724 --&gt; OUT_725
+        RET_722(["Sortie Joueur.#resoudreDonnee"])
+        OUT_725 --&gt; RET_722
+    end
+    THEN_719 --&gt; ENT_721
+    IF_726{"if (!donnee)"}
+    RET_722 --&gt; IF_726
+    JOIN_727(( ))
+    THEN_728["branche oui"]
+    IF_726 --&gt;|oui| THEN_728
+    OUT_729(["return null"])
+    THEN_728 --&gt; OUT_729
+    OUT_729 --&gt; JOIN_727
+    IF_726 --&gt;|non| JOIN_727
+    C_730["await donnee.lire"]
+    JOIN_727 --&gt; C_730
+    OUT_731(["return await donnee.lire(peutVoirDonneesRestreintes)"])
+    C_730 --&gt; OUT_731
+    OUT_731 --&gt; JOIN_718
+    IF_717 --&gt;|non| JOIN_718
+    IF_732{"if (Array.isArray(noms))"}
+    JOIN_718 --&gt; IF_732
+    JOIN_733(( ))
+    IF_732 --&gt;|oui| JOIN_733
+    IF_732 --&gt;|non| JOIN_733
+    subgraph SG_734["Utils.normaliser(str)"]
+        ENT_735(["Entrée Utils.normaliser"])
+    C_737["str.toLowerCase(...).normalize"]
+    ENT_735 --&gt; C_737
+    OUT_738(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_737 --&gt; OUT_738
+        RET_736(["Sortie Utils.normaliser"])
+        OUT_738 --&gt; RET_736
+    end
+    JOIN_733 --&gt; ENT_735
+    C_739["p.constructor.getDernierNom"]
+    RET_736 --&gt; C_739
+    C_740["attribut.estCalcule"]
+    C_739 --&gt; C_740
+    C_741["attribut.constructor.getDernierNom"]
+    C_740 --&gt; C_741
+    subgraph SG_742["Joueur.#resoudreDonnee(nom)"]
+        ENT_743(["Entrée Joueur.#resoudreDonnee"])
+    IF_745{"if (!donnee)"}
+    ENT_743 --&gt; IF_745
+    JOIN_746(( ))
+    IF_745 --&gt;|oui| JOIN_746
+    IF_745 --&gt;|non| JOIN_746
+    OUT_747(["return donnee || null"])
+    JOIN_746 --&gt; OUT_747
+        RET_744(["Sortie Joueur.#resoudreDonnee"])
+        OUT_747 --&gt; RET_744
+    end
+    C_741 --&gt; ENT_743
+    LOOP_748[/"for (const ( nom, donnee ) of entrees)"/]
+    RET_744 --&gt; LOOP_748
+    TRY_749["try"]
+    LOOP_748 --&gt; TRY_749
+    C_750["await donnee.lire"]
+    TRY_749 --&gt; C_750
+    TRYJOIN_751(( ))
+    C_750 --&gt; TRYJOIN_751
+    CATCH_752["catch (erreur)"]
+    TRY_749 -.-&gt;|erreur| CATCH_752
+    IF_753{"if (error instanceof ErreurRestriction)"}
+    CATCH_752 --&gt; IF_753
+    JOIN_754(( ))
+    IF_753 --&gt;|oui| JOIN_754
+    ELSE_755["branche non"]
+    IF_753 --&gt;|non| ELSE_755
+    ERR_756(["throw error"])
+    ELSE_755 -.-&gt; ERR_756
+    ERR_756 --&gt; JOIN_754
+    JOIN_754 --&gt; TRYJOIN_751
+    TRYJOIN_751 -.-&gt;|itération suivante| LOOP_748
+    IF_757{"if (erreursRestriction.length &amp;gt; 0)"}
+    LOOP_748 --&gt; IF_757
+    JOIN_758(( ))
+    THEN_759["branche oui"]
+    IF_757 --&gt;|oui| THEN_759
+    subgraph SG_760["ErreurRestriction.constructor(message, donnees = ())"]
+        ENT_761(["Entrée ErreurRestriction.constructor"])
+    C_763["super"]
+    ENT_761 --&gt; C_763
+        RET_762(["Sortie ErreurRestriction.constructor"])
+        C_763 --&gt; RET_762
+    end
+    THEN_759 --&gt; ENT_761
+    ERR_764(["throw err"])
+    RET_762 -.-&gt; ERR_764
+    ERR_764 --&gt; JOIN_758
+    IF_757 --&gt;|non| JOIN_758
+    OUT_765(["return resultats"])
+    JOIN_758 --&gt; OUT_765
+        RET_711(["Sortie Joueur.lire"])
+        OUT_765 --&gt; RET_711
+    end
+    THEN_708 --&gt;|await| ENT_710
+    RET_711 --&gt; JOIN_707
+    ELSE_766["branche non"]
+    IF_706 --&gt;|non| ELSE_766
+    subgraph SG_767["Joueur.lire(noms = 'tout', peutVoirDonneesRestreintes = true)"]
+        ENT_768(["Entrée Joueur.lire"])
+    subgraph SG_770["Utils.normaliser(str)"]
+        ENT_771(["Entrée Utils.normaliser"])
+    C_773["str.toLowerCase(...).normalize"]
+    ENT_771 --&gt; C_773
+    OUT_774(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_773 --&gt; OUT_774
+        RET_772(["Sortie Utils.normaliser"])
+        OUT_774 --&gt; RET_772
+    end
+    ENT_768 --&gt; ENT_771
+    IF_775{"if (typeof noms === 'string' &amp;&amp; !motsClesNormalises.inclu..."}
+    RET_772 --&gt; IF_775
+    JOIN_776(( ))
+    THEN_777["branche oui"]
+    IF_775 --&gt;|oui| THEN_777
+    subgraph SG_778["Joueur.#resoudreDonnee(nom)"]
+        ENT_779(["Entrée Joueur.#resoudreDonnee"])
+    IF_781{"if (!donnee)"}
+    ENT_779 --&gt; IF_781
+    JOIN_782(( ))
+    IF_781 --&gt;|oui| JOIN_782
+    IF_781 --&gt;|non| JOIN_782
+    OUT_783(["return donnee || null"])
+    JOIN_782 --&gt; OUT_783
+        RET_780(["Sortie Joueur.#resoudreDonnee"])
+        OUT_783 --&gt; RET_780
+    end
+    THEN_777 --&gt; ENT_779
+    IF_784{"if (!donnee)"}
+    RET_780 --&gt; IF_784
+    JOIN_785(( ))
+    THEN_786["branche oui"]
+    IF_784 --&gt;|oui| THEN_786
+    OUT_787(["return null"])
+    THEN_786 --&gt; OUT_787
+    OUT_787 --&gt; JOIN_785
+    IF_784 --&gt;|non| JOIN_785
+    C_788["await donnee.lire"]
+    JOIN_785 --&gt; C_788
+    OUT_789(["return await donnee.lire(peutVoirDonneesRestreintes)"])
+    C_788 --&gt; OUT_789
+    OUT_789 --&gt; JOIN_776
+    IF_775 --&gt;|non| JOIN_776
+    IF_790{"if (Array.isArray(noms))"}
+    JOIN_776 --&gt; IF_790
+    JOIN_791(( ))
+    IF_790 --&gt;|oui| JOIN_791
+    IF_790 --&gt;|non| JOIN_791
+    subgraph SG_792["Utils.normaliser(str)"]
+        ENT_793(["Entrée Utils.normaliser"])
+    C_795["str.toLowerCase(...).normalize"]
+    ENT_793 --&gt; C_795
+    OUT_796(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_795 --&gt; OUT_796
+        RET_794(["Sortie Utils.normaliser"])
+        OUT_796 --&gt; RET_794
+    end
+    JOIN_791 --&gt; ENT_793
+    C_797["p.constructor.getDernierNom"]
+    RET_794 --&gt; C_797
+    C_798["attribut.estCalcule"]
+    C_797 --&gt; C_798
+    C_799["attribut.constructor.getDernierNom"]
+    C_798 --&gt; C_799
+    subgraph SG_800["Joueur.#resoudreDonnee(nom)"]
+        ENT_801(["Entrée Joueur.#resoudreDonnee"])
+    IF_803{"if (!donnee)"}
+    ENT_801 --&gt; IF_803
+    JOIN_804(( ))
+    IF_803 --&gt;|oui| JOIN_804
+    IF_803 --&gt;|non| JOIN_804
+    OUT_805(["return donnee || null"])
+    JOIN_804 --&gt; OUT_805
+        RET_802(["Sortie Joueur.#resoudreDonnee"])
+        OUT_805 --&gt; RET_802
+    end
+    C_799 --&gt; ENT_801
+    LOOP_806[/"for (const ( nom, donnee ) of entrees)"/]
+    RET_802 --&gt; LOOP_806
+    TRY_807["try"]
+    LOOP_806 --&gt; TRY_807
+    C_808["await donnee.lire"]
+    TRY_807 --&gt; C_808
+    TRYJOIN_809(( ))
+    C_808 --&gt; TRYJOIN_809
+    CATCH_810["catch (erreur)"]
+    TRY_807 -.-&gt;|erreur| CATCH_810
+    IF_811{"if (error instanceof ErreurRestriction)"}
+    CATCH_810 --&gt; IF_811
+    JOIN_812(( ))
+    IF_811 --&gt;|oui| JOIN_812
+    ELSE_813["branche non"]
+    IF_811 --&gt;|non| ELSE_813
+    ERR_814(["throw error"])
+    ELSE_813 -.-&gt; ERR_814
+    ERR_814 --&gt; JOIN_812
+    JOIN_812 --&gt; TRYJOIN_809
+    TRYJOIN_809 -.-&gt;|itération suivante| LOOP_806
+    IF_815{"if (erreursRestriction.length &amp;gt; 0)"}
+    LOOP_806 --&gt; IF_815
+    JOIN_816(( ))
+    THEN_817["branche oui"]
+    IF_815 --&gt;|oui| THEN_817
+    subgraph SG_818["ErreurRestriction.constructor(message, donnees = ())"]
+        ENT_819(["Entrée ErreurRestriction.constructor"])
+    C_821["super"]
+    ENT_819 --&gt; C_821
+        RET_820(["Sortie ErreurRestriction.constructor"])
+        C_821 --&gt; RET_820
+    end
+    THEN_817 --&gt; ENT_819
+    ERR_822(["throw err"])
+    RET_820 -.-&gt; ERR_822
+    ERR_822 --&gt; JOIN_816
+    IF_815 --&gt;|non| JOIN_816
+    OUT_823(["return resultats"])
+    JOIN_816 --&gt; OUT_823
+        RET_769(["Sortie Joueur.lire"])
+        OUT_823 --&gt; RET_769
+    end
+    ELSE_766 --&gt;|await| ENT_768
+    RET_769 --&gt; JOIN_707
+    JOIN_707 --&gt; JOIN_590
+    IF_589 --&gt;|non| JOIN_590
+    IF_824{"if (diff)"}
+    JOIN_590 --&gt; IF_824
+    JOIN_825(( ))
+    THEN_826["branche oui"]
+    IF_824 --&gt;|oui| THEN_826
+    subgraph SG_827["Joueur.lire(noms = 'tout', peutVoirDonneesRestreintes = true)"]
+        ENT_828(["Entrée Joueur.lire"])
+    subgraph SG_830["Utils.normaliser(str)"]
+        ENT_831(["Entrée Utils.normaliser"])
+    C_833["str.toLowerCase(...).normalize"]
+    ENT_831 --&gt; C_833
+    OUT_834(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_833 --&gt; OUT_834
+        RET_832(["Sortie Utils.normaliser"])
+        OUT_834 --&gt; RET_832
+    end
+    ENT_828 --&gt; ENT_831
+    IF_835{"if (typeof noms === 'string' &amp;&amp; !motsClesNormalises.inclu..."}
+    RET_832 --&gt; IF_835
+    JOIN_836(( ))
+    THEN_837["branche oui"]
+    IF_835 --&gt;|oui| THEN_837
+    subgraph SG_838["Joueur.#resoudreDonnee(nom)"]
+        ENT_839(["Entrée Joueur.#resoudreDonnee"])
+    IF_841{"if (!donnee)"}
+    ENT_839 --&gt; IF_841
+    JOIN_842(( ))
+    IF_841 --&gt;|oui| JOIN_842
+    IF_841 --&gt;|non| JOIN_842
+    OUT_843(["return donnee || null"])
+    JOIN_842 --&gt; OUT_843
+        RET_840(["Sortie Joueur.#resoudreDonnee"])
+        OUT_843 --&gt; RET_840
+    end
+    THEN_837 --&gt; ENT_839
+    IF_844{"if (!donnee)"}
+    RET_840 --&gt; IF_844
+    JOIN_845(( ))
+    THEN_846["branche oui"]
+    IF_844 --&gt;|oui| THEN_846
+    OUT_847(["return null"])
+    THEN_846 --&gt; OUT_847
+    OUT_847 --&gt; JOIN_845
+    IF_844 --&gt;|non| JOIN_845
+    C_848["await donnee.lire"]
+    JOIN_845 --&gt; C_848
+    OUT_849(["return await donnee.lire(peutVoirDonneesRestreintes)"])
+    C_848 --&gt; OUT_849
+    OUT_849 --&gt; JOIN_836
+    IF_835 --&gt;|non| JOIN_836
+    IF_850{"if (Array.isArray(noms))"}
+    JOIN_836 --&gt; IF_850
+    JOIN_851(( ))
+    IF_850 --&gt;|oui| JOIN_851
+    IF_850 --&gt;|non| JOIN_851
+    subgraph SG_852["Utils.normaliser(str)"]
+        ENT_853(["Entrée Utils.normaliser"])
+    C_855["str.toLowerCase(...).normalize"]
+    ENT_853 --&gt; C_855
+    OUT_856(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_855 --&gt; OUT_856
+        RET_854(["Sortie Utils.normaliser"])
+        OUT_856 --&gt; RET_854
+    end
+    JOIN_851 --&gt; ENT_853
+    C_857["p.constructor.getDernierNom"]
+    RET_854 --&gt; C_857
+    C_858["attribut.estCalcule"]
+    C_857 --&gt; C_858
+    C_859["attribut.constructor.getDernierNom"]
+    C_858 --&gt; C_859
+    subgraph SG_860["Joueur.#resoudreDonnee(nom)"]
+        ENT_861(["Entrée Joueur.#resoudreDonnee"])
+    IF_863{"if (!donnee)"}
+    ENT_861 --&gt; IF_863
+    JOIN_864(( ))
+    IF_863 --&gt;|oui| JOIN_864
+    IF_863 --&gt;|non| JOIN_864
+    OUT_865(["return donnee || null"])
+    JOIN_864 --&gt; OUT_865
+        RET_862(["Sortie Joueur.#resoudreDonnee"])
+        OUT_865 --&gt; RET_862
+    end
+    C_859 --&gt; ENT_861
+    LOOP_866[/"for (const ( nom, donnee ) of entrees)"/]
+    RET_862 --&gt; LOOP_866
+    TRY_867["try"]
+    LOOP_866 --&gt; TRY_867
+    C_868["await donnee.lire"]
+    TRY_867 --&gt; C_868
+    TRYJOIN_869(( ))
+    C_868 --&gt; TRYJOIN_869
+    CATCH_870["catch (erreur)"]
+    TRY_867 -.-&gt;|erreur| CATCH_870
+    IF_871{"if (error instanceof ErreurRestriction)"}
+    CATCH_870 --&gt; IF_871
+    JOIN_872(( ))
+    IF_871 --&gt;|oui| JOIN_872
+    ELSE_873["branche non"]
+    IF_871 --&gt;|non| ELSE_873
+    ERR_874(["throw error"])
+    ELSE_873 -.-&gt; ERR_874
+    ERR_874 --&gt; JOIN_872
+    JOIN_872 --&gt; TRYJOIN_869
+    TRYJOIN_869 -.-&gt;|itération suivante| LOOP_866
+    IF_875{"if (erreursRestriction.length &amp;gt; 0)"}
+    LOOP_866 --&gt; IF_875
+    JOIN_876(( ))
+    THEN_877["branche oui"]
+    IF_875 --&gt;|oui| THEN_877
+    subgraph SG_878["ErreurRestriction.constructor(message, donnees = ())"]
+        ENT_879(["Entrée ErreurRestriction.constructor"])
+    C_881["super"]
+    ENT_879 --&gt; C_881
+        RET_880(["Sortie ErreurRestriction.constructor"])
+        C_881 --&gt; RET_880
+    end
+    THEN_877 --&gt; ENT_879
+    ERR_882(["throw err"])
+    RET_880 -.-&gt; ERR_882
+    ERR_882 --&gt; JOIN_876
+    IF_875 --&gt;|non| JOIN_876
+    OUT_883(["return resultats"])
+    JOIN_876 --&gt; OUT_883
+        RET_829(["Sortie Joueur.lire"])
+        OUT_883 --&gt; RET_829
+    end
+    THEN_826 --&gt;|await| ENT_828
+    C_884["$j(...).html(...).effect"]
+    RET_829 --&gt; C_884
+    subgraph SG_885["Joueur.lire(noms = 'tout', peutVoirDonneesRestreintes = true)"]
+        ENT_886(["Entrée Joueur.lire"])
+    subgraph SG_888["Utils.normaliser(str)"]
+        ENT_889(["Entrée Utils.normaliser"])
+    C_891["str.toLowerCase(...).normalize"]
+    ENT_889 --&gt; C_891
+    OUT_892(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_891 --&gt; OUT_892
+        RET_890(["Sortie Utils.normaliser"])
+        OUT_892 --&gt; RET_890
+    end
+    ENT_886 --&gt; ENT_889
+    IF_893{"if (typeof noms === 'string' &amp;&amp; !motsClesNormalises.inclu..."}
+    RET_890 --&gt; IF_893
+    JOIN_894(( ))
+    THEN_895["branche oui"]
+    IF_893 --&gt;|oui| THEN_895
+    subgraph SG_896["Joueur.#resoudreDonnee(nom)"]
+        ENT_897(["Entrée Joueur.#resoudreDonnee"])
+    IF_899{"if (!donnee)"}
+    ENT_897 --&gt; IF_899
+    JOIN_900(( ))
+    IF_899 --&gt;|oui| JOIN_900
+    IF_899 --&gt;|non| JOIN_900
+    OUT_901(["return donnee || null"])
+    JOIN_900 --&gt; OUT_901
+        RET_898(["Sortie Joueur.#resoudreDonnee"])
+        OUT_901 --&gt; RET_898
+    end
+    THEN_895 --&gt; ENT_897
+    IF_902{"if (!donnee)"}
+    RET_898 --&gt; IF_902
+    JOIN_903(( ))
+    THEN_904["branche oui"]
+    IF_902 --&gt;|oui| THEN_904
+    OUT_905(["return null"])
+    THEN_904 --&gt; OUT_905
+    OUT_905 --&gt; JOIN_903
+    IF_902 --&gt;|non| JOIN_903
+    C_906["await donnee.lire"]
+    JOIN_903 --&gt; C_906
+    OUT_907(["return await donnee.lire(peutVoirDonneesRestreintes)"])
+    C_906 --&gt; OUT_907
+    OUT_907 --&gt; JOIN_894
+    IF_893 --&gt;|non| JOIN_894
+    IF_908{"if (Array.isArray(noms))"}
+    JOIN_894 --&gt; IF_908
+    JOIN_909(( ))
+    IF_908 --&gt;|oui| JOIN_909
+    IF_908 --&gt;|non| JOIN_909
+    subgraph SG_910["Utils.normaliser(str)"]
+        ENT_911(["Entrée Utils.normaliser"])
+    C_913["str.toLowerCase(...).normalize"]
+    ENT_911 --&gt; C_913
+    OUT_914(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_913 --&gt; OUT_914
+        RET_912(["Sortie Utils.normaliser"])
+        OUT_914 --&gt; RET_912
+    end
+    JOIN_909 --&gt; ENT_911
+    C_915["p.constructor.getDernierNom"]
+    RET_912 --&gt; C_915
+    C_916["attribut.estCalcule"]
+    C_915 --&gt; C_916
+    C_917["attribut.constructor.getDernierNom"]
+    C_916 --&gt; C_917
+    subgraph SG_918["Joueur.#resoudreDonnee(nom)"]
+        ENT_919(["Entrée Joueur.#resoudreDonnee"])
+    IF_921{"if (!donnee)"}
+    ENT_919 --&gt; IF_921
+    JOIN_922(( ))
+    IF_921 --&gt;|oui| JOIN_922
+    IF_921 --&gt;|non| JOIN_922
+    OUT_923(["return donnee || null"])
+    JOIN_922 --&gt; OUT_923
+        RET_920(["Sortie Joueur.#resoudreDonnee"])
+        OUT_923 --&gt; RET_920
+    end
+    C_917 --&gt; ENT_919
+    LOOP_924[/"for (const ( nom, donnee ) of entrees)"/]
+    RET_920 --&gt; LOOP_924
+    TRY_925["try"]
+    LOOP_924 --&gt; TRY_925
+    C_926["await donnee.lire"]
+    TRY_925 --&gt; C_926
+    TRYJOIN_927(( ))
+    C_926 --&gt; TRYJOIN_927
+    CATCH_928["catch (erreur)"]
+    TRY_925 -.-&gt;|erreur| CATCH_928
+    IF_929{"if (error instanceof ErreurRestriction)"}
+    CATCH_928 --&gt; IF_929
+    JOIN_930(( ))
+    IF_929 --&gt;|oui| JOIN_930
+    ELSE_931["branche non"]
+    IF_929 --&gt;|non| ELSE_931
+    ERR_932(["throw error"])
+    ELSE_931 -.-&gt; ERR_932
+    ERR_932 --&gt; JOIN_930
+    JOIN_930 --&gt; TRYJOIN_927
+    TRYJOIN_927 -.-&gt;|itération suivante| LOOP_924
+    IF_933{"if (erreursRestriction.length &amp;gt; 0)"}
+    LOOP_924 --&gt; IF_933
+    JOIN_934(( ))
+    THEN_935["branche oui"]
+    IF_933 --&gt;|oui| THEN_935
+    subgraph SG_936["ErreurRestriction.constructor(message, donnees = ())"]
+        ENT_937(["Entrée ErreurRestriction.constructor"])
+    C_939["super"]
+    ENT_937 --&gt; C_939
+        RET_938(["Sortie ErreurRestriction.constructor"])
+        C_939 --&gt; RET_938
+    end
+    THEN_935 --&gt; ENT_937
+    ERR_940(["throw err"])
+    RET_938 -.-&gt; ERR_940
+    ERR_940 --&gt; JOIN_934
+    IF_933 --&gt;|non| JOIN_934
+    OUT_941(["return resultats"])
+    JOIN_934 --&gt; OUT_941
+        RET_887(["Sortie Joueur.lire"])
+        OUT_941 --&gt; RET_887
+    end
+    C_884 --&gt;|await| ENT_886
+    subgraph SG_942["Joueur.lire(noms = 'tout', peutVoirDonneesRestreintes = true)"]
+        ENT_943(["Entrée Joueur.lire"])
+    subgraph SG_945["Utils.normaliser(str)"]
+        ENT_946(["Entrée Utils.normaliser"])
+    C_948["str.toLowerCase(...).normalize"]
+    ENT_946 --&gt; C_948
+    OUT_949(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_948 --&gt; OUT_949
+        RET_947(["Sortie Utils.normaliser"])
+        OUT_949 --&gt; RET_947
+    end
+    ENT_943 --&gt; ENT_946
+    IF_950{"if (typeof noms === 'string' &amp;&amp; !motsClesNormalises.inclu..."}
+    RET_947 --&gt; IF_950
+    JOIN_951(( ))
+    THEN_952["branche oui"]
+    IF_950 --&gt;|oui| THEN_952
+    subgraph SG_953["Joueur.#resoudreDonnee(nom)"]
+        ENT_954(["Entrée Joueur.#resoudreDonnee"])
+    IF_956{"if (!donnee)"}
+    ENT_954 --&gt; IF_956
+    JOIN_957(( ))
+    IF_956 --&gt;|oui| JOIN_957
+    IF_956 --&gt;|non| JOIN_957
+    OUT_958(["return donnee || null"])
+    JOIN_957 --&gt; OUT_958
+        RET_955(["Sortie Joueur.#resoudreDonnee"])
+        OUT_958 --&gt; RET_955
+    end
+    THEN_952 --&gt; ENT_954
+    IF_959{"if (!donnee)"}
+    RET_955 --&gt; IF_959
+    JOIN_960(( ))
+    THEN_961["branche oui"]
+    IF_959 --&gt;|oui| THEN_961
+    OUT_962(["return null"])
+    THEN_961 --&gt; OUT_962
+    OUT_962 --&gt; JOIN_960
+    IF_959 --&gt;|non| JOIN_960
+    C_963["await donnee.lire"]
+    JOIN_960 --&gt; C_963
+    OUT_964(["return await donnee.lire(peutVoirDonneesRestreintes)"])
+    C_963 --&gt; OUT_964
+    OUT_964 --&gt; JOIN_951
+    IF_950 --&gt;|non| JOIN_951
+    IF_965{"if (Array.isArray(noms))"}
+    JOIN_951 --&gt; IF_965
+    JOIN_966(( ))
+    IF_965 --&gt;|oui| JOIN_966
+    IF_965 --&gt;|non| JOIN_966
+    subgraph SG_967["Utils.normaliser(str)"]
+        ENT_968(["Entrée Utils.normaliser"])
+    C_970["str.toLowerCase(...).normalize"]
+    ENT_968 --&gt; C_970
+    OUT_971(["return str.toLowerCase() .normalize('NFD') .repla..."])
+    C_970 --&gt; OUT_971
+        RET_969(["Sortie Utils.normaliser"])
+        OUT_971 --&gt; RET_969
+    end
+    JOIN_966 --&gt; ENT_968
+    C_972["p.constructor.getDernierNom"]
+    RET_969 --&gt; C_972
+    C_973["attribut.estCalcule"]
+    C_972 --&gt; C_973
+    C_974["attribut.constructor.getDernierNom"]
+    C_973 --&gt; C_974
+    subgraph SG_975["Joueur.#resoudreDonnee(nom)"]
+        ENT_976(["Entrée Joueur.#resoudreDonnee"])
+    IF_978{"if (!donnee)"}
+    ENT_976 --&gt; IF_978
+    JOIN_979(( ))
+    IF_978 --&gt;|oui| JOIN_979
+    IF_978 --&gt;|non| JOIN_979
+    OUT_980(["return donnee || null"])
+    JOIN_979 --&gt; OUT_980
+        RET_977(["Sortie Joueur.#resoudreDonnee"])
+        OUT_980 --&gt; RET_977
+    end
+    C_974 --&gt; ENT_976
+    LOOP_981[/"for (const ( nom, donnee ) of entrees)"/]
+    RET_977 --&gt; LOOP_981
+    TRY_982["try"]
+    LOOP_981 --&gt; TRY_982
+    C_983["await donnee.lire"]
+    TRY_982 --&gt; C_983
+    TRYJOIN_984(( ))
+    C_983 --&gt; TRYJOIN_984
+    CATCH_985["catch (erreur)"]
+    TRY_982 -.-&gt;|erreur| CATCH_985
+    IF_986{"if (error instanceof ErreurRestriction)"}
+    CATCH_985 --&gt; IF_986
+    JOIN_987(( ))
+    IF_986 --&gt;|oui| JOIN_987
+    ELSE_988["branche non"]
+    IF_986 --&gt;|non| ELSE_988
+    ERR_989(["throw error"])
+    ELSE_988 -.-&gt; ERR_989
+    ERR_989 --&gt; JOIN_987
+    JOIN_987 --&gt; TRYJOIN_984
+    TRYJOIN_984 -.-&gt;|itération suivante| LOOP_981
+    IF_990{"if (erreursRestriction.length &amp;gt; 0)"}
+    LOOP_981 --&gt; IF_990
+    JOIN_991(( ))
+    THEN_992["branche oui"]
+    IF_990 --&gt;|oui| THEN_992
+    subgraph SG_993["ErreurRestriction.constructor(message, donnees = ())"]
+        ENT_994(["Entrée ErreurRestriction.constructor"])
+    C_996["super"]
+    ENT_994 --&gt; C_996
+        RET_995(["Sortie ErreurRestriction.constructor"])
+        C_996 --&gt; RET_995
+    end
+    THEN_992 --&gt; ENT_994
+    ERR_997(["throw err"])
+    RET_995 -.-&gt; ERR_997
+    ERR_997 --&gt; JOIN_991
+    IF_990 --&gt;|non| JOIN_991
+    OUT_998(["return resultats"])
+    JOIN_991 --&gt; OUT_998
+        RET_944(["Sortie Joueur.lire"])
+        OUT_998 --&gt; RET_944
+    end
+    RET_887 --&gt;|await| ENT_943
+    C_999["$j(...).html(...).effect(...).attr(...).tooltip"]
+    RET_944 --&gt; C_999
+    C_1000["$j(...).html(...).effect(...).attr(...).tooltip(...).tooltip"]
+    C_999 --&gt; C_1000
+    C_1000 --&gt; JOIN_825
+    IF_824 --&gt;|non| JOIN_825
+    C_1001["await radar.sauvegarder"]
+    JOIN_825 --&gt; C_1001
+    C_1001 --&gt; JOIN_181
+    ELSE_1002["branche non"]
+    IF_180 --&gt;|non| ELSE_1002
+    C_1003["$j.toast"]
+    ELSE_1002 --&gt; C_1003
+    C_1004["await radar.supprimeJoueur"]
+    C_1003 --&gt; C_1004
+    C_1005["await radar.sauvegarder"]
+    C_1004 --&gt; C_1005
+    C_1006["await radar.actualiser"]
+    C_1005 --&gt; C_1006
+    C_1006 --&gt; JOIN_181
+    TRYJOIN_1007(( ))
+    JOIN_181 --&gt; TRYJOIN_1007
+    CATCH_1008["catch (erreur)"]
+    TRY_62 -.-&gt;|erreur| CATCH_1008
+    C_1009["$j.toast"]
+    CATCH_1008 --&gt; C_1009
+    C_1009 --&gt; TRYJOIN_1007
+    OUT_1010(["return false"])
+    TRYJOIN_1007 --&gt; OUT_1010
+        END_2(["Fin : handler_2"])
+        OUT_1010 --&gt; END_2
+    end</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.2/dist/svg-pan-zoom.min.js"></script>
+      
+        <script src="../../../../assets/mermaid-init.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,8605 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation utilisateur, architecture et référence technique auto-générée pour Outiiil.">
+      
+      
+      
+      
+        <link rel="prev" href="../fonctionnement/">
+      
+      
+        <link rel="next" href="../../api/framework/AccesForum/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Développement et maintenance - Outiiil — Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/mermaid-style.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="brown" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#developpement-et-maintenance" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../.." title="Outiiil — Documentation" class="md-header__button md-logo" aria-label="Outiiil — Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Outiiil — Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Développement et maintenance
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="brown" data-md-color-accent="amber"  aria-label="Passer en mode sombre"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Passer en mode sombre" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="brown" data-md-color-accent="amber"  aria-label="Passer en mode clair"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Passer en mode clair" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Outiiil — Documentation" class="md-nav__button md-logo" aria-label="Outiiil — Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Outiiil — Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation et mise à jour du socle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../utilisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utilisation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fonctionnement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fonctionnement global et spécificités
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Développement et maintenance
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Développement et maintenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-regle-imperative-maintien-de-la-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Règle impérative : maintien de la documentation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0. Règle impérative : maintien de la documentation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#documentation-technique-auto-generee-api-et-diagrammes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation technique auto-générée (API et diagrammes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-ajout-de-nouveaux-elements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Ajout de nouveaux éléments
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Ajout de nouveaux éléments">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-ajouter-une-page-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Ajouter une page (Page)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-ajouter-une-fonctionnalite-locale-sans-donnees-forum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Ajouter une fonctionnalité locale (sans données forum)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-ajouter-une-fonctionnalite-dalliance-fonctionnalitealliance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Ajouter une fonctionnalité d'alliance (FonctionnaliteAlliance)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-ajouter-un-objet-objetforum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Ajouter un objet (ObjetForum)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-ajouter-un-parametre-parametreobjetforum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Ajouter un paramètre (ParametreObjetForum)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-ajouter-un-attribut-attributobjet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Ajouter un attribut (AttributObjet)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-ajouter-une-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 Ajouter une section
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-ajouter-une-boite-boite-ou-un-gestionnaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.8 Ajouter une boîte (Boite) ou un gestionnaire
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-modification-de-format-version-logique-et-liste-des-parametres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Modification de format, version logique et liste des paramètres
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Modification de format, version logique et liste des paramètres">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-modification-dun-format-de-donnees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Modification d'un format de données
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1 Modification d&#39;un format de données">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#regles-dhistorique-et-dancres-uniques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Règles d'historique et d'ancres uniques
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#migration-dun-parametre-_migrervaleurvaleurchargee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migration d'un paramètre : _migrerValeur(valeurChargee)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#migration-dun-objet-completerchargementpourversionsanterieures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migration d'un objet : completerChargementPourVersionsAnterieures()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#procedure-de-test-sur-le-forum-changement-de-format-ou-alteration-dobjets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Procédure de test sur le forum (changement de format ou altération d'objets)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-modification-dune-version-logique-version_logique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Modification d'une version logique (VERSION_LOGIQUE)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-liste-des-parametres-parametres_objet-et-acces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Liste des paramètres (PARAMETRES_OBJET) et accès
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-verification-de-robustesse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Vérification de robustesse
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-bonnes-pratiques-de-developpement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Bonnes pratiques de développement
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Bonnes pratiques de développement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-organisation-des-fichiers-jsclass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Organisation des fichiers (js/class/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-conventions-de-code-architecture-et-maintenance-technique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Conventions de code, architecture et maintenance technique
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-conventions-jsdoc-et-tags-pour-la-documentation-automatique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Conventions JSDoc et tags pour la documentation automatique
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-points-de-fragilite-connus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Points de fragilité connus
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Référence API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Référence API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Framework
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Framework
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/framework/AccesForum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AccesForum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/framework/ActionSecurisee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ActionSecurisee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/framework/AttributObjet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AttributObjet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/framework/Boite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/framework/Dock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/framework/DonneeValidable/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DonneeValidable
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/framework/ErreurRestriction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ErreurRestriction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/framework/FonctionnaliteAlliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FonctionnaliteAlliance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/framework/GestionnaireDroits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GestionnaireDroits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/framework/GestionnaireSections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GestionnaireSections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/framework/GestionnaireVersions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GestionnaireVersions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/framework/Logger/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/framework/ObjetForum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ObjetForum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/framework/Page/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Page
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/framework/ParametreObjetForum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ParametreObjetForum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/framework/Transaction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transaction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/framework/Utils/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utils
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pages
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pages
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/page/Attaquer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attaquer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/page/Chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/page/Commerce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commerce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/page/Construction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Construction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/page/Description/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/page/Ennemie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ennemie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/page/Forum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/page/Laboratoire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboratoire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/page/Membres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Membres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/page/Messagerie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Messagerie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/page/PageArmee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PageArmee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/page/Profil/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/page/Reine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/page/Ressource/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ressource
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fonctionnalités Alliance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fonctionnalités Alliance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/fonctionnalite/Actualiser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actualiser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/fonctionnalite/AdministrerCommandes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AdministrerCommandes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/fonctionnalite/AdministrerForum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AdministrerForum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/fonctionnalite/AfficherConvois/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AfficherConvois
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/fonctionnalite/ColorerMessage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ColorerMessage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/fonctionnalite/CopierLogs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CopierLogs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/fonctionnalite/DonneesPrivees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DonneesPrivees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/fonctionnalite/GererCommandes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GererCommandes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/fonctionnalite/JoueursExterieurs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JoueursExterieurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/fonctionnalite/ModifierGrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ModifierGrade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/fonctionnalite/Recenser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recenser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objets Forum
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Objets Forum
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/objet/Commande/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commande
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/objet/Convoi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Convoi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/objet/Joueur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Joueur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/objet/Recensement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recensement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/objet/test_cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    test_cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/objet/test_restreint/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    test_restreint
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/objet/test_visible/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    test_visible
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paramètres
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Paramètres
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/AllianceRattachement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AllianceRattachement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/Constructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constructions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/DateApres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DateApres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/DateArrivee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DateArrivee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/DateCommande/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DateCommande
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/DateDepart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DateDepart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/DateRecensement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DateRecensement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/DateSouhaitee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DateSouhaitee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/Demandeur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demandeur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/Destinataire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Destinataire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/EtatCommande/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EtatCommande
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/Evolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/Expediteur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expediteur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/Grade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/IdCommande/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IdCommande
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/IdConvoi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IdConvoi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/MateriauxDemandes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MateriauxDemandes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/MateriauxEnvoyes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MateriauxEnvoyes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/MateriauxLivres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MateriauxLivres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/NourritureDemandee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NourritureDemandee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/NourritureEnvoyee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NourritureEnvoyee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/NourritureLivree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NourritureLivree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/OrdreGrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OrdreGrade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/Ouvrieres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ouvrieres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/Pseudo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pseudo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/Recherches/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recherches
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/Ressources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ressources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/Unites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/parametre/VersionExtension/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VersionExtension
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attributs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Attributs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/Activite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Activite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/ArmeeJoueur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ArmeeJoueur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/BoutonLivrer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoutonLivrer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/Colonise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Colonise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/Coordonnees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coordonnees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/DroitsFourmizzz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DroitsFourmizzz
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/EtatJoueur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EtatJoueur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/Fourmiliere/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fourmiliere
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/Id/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Id
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/Materiaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Materiaux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/MateriauxRestants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MateriauxRestants
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/NiveauxConstructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NiveauxConstructions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/NiveauxRecherches/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NiveauxRecherches
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/Nourriture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nourriture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/NourritureRestante/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NourritureRestante
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/Options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Options
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/OrdreRadar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OrdreRadar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/Rang/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rang
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/Statut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statut
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/TagAlliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TagAlliance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/Technologie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technologie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/TempsParcours/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TempsParcours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/TerrainDeChasse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TerrainDeChasse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/X/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    X
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/attribut/Y/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Y
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boîtes UI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Boîtes UI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/boite/BoiteChasse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteChasse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/boite/BoiteCombat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteCombat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/boite/BoiteCommande/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteCommande
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/boite/BoiteComptePlus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteComptePlus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/boite/BoiteDocumentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteDocumentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/boite/BoiteGrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteGrade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/boite/BoiteMap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteMap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/boite/BoiteParametre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteParametre
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/boite/BoitePonte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoitePonte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/boite/BoiteRadar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteRadar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/boite/BoiteRapport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteRapport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/boite/BoiteSignalement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteSignalement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/boite/BoiteTraceur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteTraceur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classes métier
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Classes métier
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/autre/Alliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alliance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/autre/Armee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Armee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/autre/Chasse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chasse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/autre/Combat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/autre/ParametreUI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ParametreUI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/autre/ProfilUtilisateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ProfilUtilisateur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/autre/Traceur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traceur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/autre/TraceurAlliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TraceurAlliance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/autre/TraceurJoueur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TraceurJoueur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_9" id="__nav_3_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripts globaux & Socle
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scripts globaux & Socle
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/globales/browserAPI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    browserAPI.js
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/globales/runtime_init/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    runtime_init.js
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/globales/constants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    constants.js
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/globales/main/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    main.js
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/globales/background/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    background.js
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/globales/bridge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bridge.js
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagrammes de classes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Diagrammes de classes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/classes/framework/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Framework
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/classes/boites-autres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boîtes et Autres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pages
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pages
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/classes/pages/Attaquer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attaquer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/classes/pages/Chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/classes/pages/Commerce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commerce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/classes/pages/Construction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Construction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/classes/pages/Description/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/classes/pages/Ennemie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ennemie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/classes/pages/Forum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/classes/pages/Laboratoire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboratoire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/classes/pages/Membres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Membres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/classes/pages/Messagerie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Messagerie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/classes/pages/PageArmee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PageArmee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/classes/pages/Profil/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/classes/pages/Reine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/classes/pages/Ressource/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ressource
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objets Forum
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Objets Forum
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/classes/objets/Commande/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commande
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/classes/objets/Convoi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Convoi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/classes/objets/Joueur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Joueur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/classes/objets/Recensement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recensement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/classes/objets/test_cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    test_cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/classes/objets/test_restreint/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    test_restreint
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/classes/objets/test_visible/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    test_visible
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagrammes de flux (Dynamique)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Diagrammes de flux (Dynamique)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/chargement-global/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chargement global
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/action-securisee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ActionSecurisee (onActionSecurisee)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chargements de pages
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chargements de pages
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/pages/Attaquer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attaquer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/pages/Chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/pages/Commerce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commerce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/pages/Construction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Construction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/pages/Description/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/pages/Ennemie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ennemie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/pages/Forum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/pages/Laboratoire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboratoire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/pages/Membres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Membres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/pages/Messagerie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Messagerie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/pages/PageArmee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PageArmee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/pages/Profil/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/pages/Reine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/pages/Ressource/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ressource
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interactions & Clics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Interactions & Clics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/Boite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/Dock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/Transaction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transaction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/Alliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alliance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/BoiteRadar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteRadar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/BoiteSignalement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteSignalement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/BoiteDocumentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteDocumentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/BoitePonte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoitePonte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/BoiteChasse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteChasse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/BoiteCombat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteCombat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/BoiteCommande/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteCommande
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/BoiteParametre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteParametre
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/BoiteGrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteGrade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/BoutonLivrer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoutonLivrer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/Options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Options
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/Joueur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Joueur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/Actualiser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actualiser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/ModifierGrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ModifierGrade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/Recenser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recenser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/GererCommandes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GererCommandes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/AdministrerForum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AdministrerForum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/AdministrerCommandes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AdministrerCommandes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/CopierLogs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CopierLogs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/PageArmee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PageArmee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/Attaquer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attaquer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/Chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/Commerce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commerce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/Construction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Construction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/Description/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/Laboratoire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboratoire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/Messagerie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Messagerie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/Profil/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/Reine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagrammes/flux/interactions/Ressource/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ressource
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-regle-imperative-maintien-de-la-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Règle impérative : maintien de la documentation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0. Règle impérative : maintien de la documentation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#documentation-technique-auto-generee-api-et-diagrammes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation technique auto-générée (API et diagrammes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-ajout-de-nouveaux-elements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Ajout de nouveaux éléments
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Ajout de nouveaux éléments">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-ajouter-une-page-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Ajouter une page (Page)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-ajouter-une-fonctionnalite-locale-sans-donnees-forum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Ajouter une fonctionnalité locale (sans données forum)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-ajouter-une-fonctionnalite-dalliance-fonctionnalitealliance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Ajouter une fonctionnalité d'alliance (FonctionnaliteAlliance)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-ajouter-un-objet-objetforum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Ajouter un objet (ObjetForum)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-ajouter-un-parametre-parametreobjetforum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Ajouter un paramètre (ParametreObjetForum)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-ajouter-un-attribut-attributobjet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Ajouter un attribut (AttributObjet)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-ajouter-une-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 Ajouter une section
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-ajouter-une-boite-boite-ou-un-gestionnaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.8 Ajouter une boîte (Boite) ou un gestionnaire
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-modification-de-format-version-logique-et-liste-des-parametres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Modification de format, version logique et liste des paramètres
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Modification de format, version logique et liste des paramètres">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-modification-dun-format-de-donnees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Modification d'un format de données
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1 Modification d&#39;un format de données">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#regles-dhistorique-et-dancres-uniques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Règles d'historique et d'ancres uniques
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#migration-dun-parametre-_migrervaleurvaleurchargee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migration d'un paramètre : _migrerValeur(valeurChargee)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#migration-dun-objet-completerchargementpourversionsanterieures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migration d'un objet : completerChargementPourVersionsAnterieures()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#procedure-de-test-sur-le-forum-changement-de-format-ou-alteration-dobjets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Procédure de test sur le forum (changement de format ou altération d'objets)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-modification-dune-version-logique-version_logique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Modification d'une version logique (VERSION_LOGIQUE)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-liste-des-parametres-parametres_objet-et-acces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Liste des paramètres (PARAMETRES_OBJET) et accès
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-verification-de-robustesse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Vérification de robustesse
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-bonnes-pratiques-de-developpement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Bonnes pratiques de développement
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Bonnes pratiques de développement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-organisation-des-fichiers-jsclass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Organisation des fichiers (js/class/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-conventions-de-code-architecture-et-maintenance-technique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Conventions de code, architecture et maintenance technique
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-conventions-jsdoc-et-tags-pour-la-documentation-automatique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Conventions JSDoc et tags pour la documentation automatique
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-points-de-fragilite-connus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Points de fragilité connus
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="developpement-et-maintenance">Développement et maintenance<a class="headerlink" href="#developpement-et-maintenance" title="Permanent link">&para;</a></h1>
+<p>Ce document fournit les instructions et bonnes pratiques pour étendre et maintenir l'extension (ajout de pages, fonctionnalités, objets, paramètres, attributs, boîtes, gestionnaires et sections, modification de formats, gestion des versions logiques, listes de paramètres, vérifications de robustesse et conventions techniques).</p>
+<p>L'extension est destinée à être déployée et testée sur les plateformes suivantes : Windows, macOS, Linux, Android et iPhone.</p>
+<p>Pour comprendre l'architecture interne, référez-vous à <code>documentation/fonctionnement.md</code>.</p>
+<hr />
+<h2 id="0-regle-imperative-maintien-de-la-documentation">0. Règle impérative : maintien de la documentation<a class="headerlink" href="#0-regle-imperative-maintien-de-la-documentation" title="Permanent link">&para;</a></h2>
+<p>Toute évolution du code doit s'accompagner du maintien à jour de <strong>l'ensemble des fichiers du dossier <code>documentation/</code></strong> ainsi que des <strong>commentaires JSDoc dans les sources JS</strong> :
+- <strong><code>documentation/developpement.md</code></strong> : Mettre à jour dès qu'une API du framework, une convention, une procédure d'ajout, un script de build/release ou une bonne pratique évolue.
+- <strong><code>documentation/fonctionnement.md</code></strong> : Mettre à jour si l'architecture interne, les mécanismes de stockage/synchronisation ou les workflows techniques changent.
+- <strong><code>documentation/utilisation.md</code></strong> : Mettre à jour dès qu'une fonctionnalité visible par l'utilisateur est ajoutée, modifiée ou supprimée.
+- <strong><code>documentation/installation.md</code></strong> : Mettre à jour si la procédure d'installation/mise à jour, les permissions ou la compatibilité navigateur changent.
+- <strong>Commentaires JSDoc des sources (<code>js/</code>) :</strong> Créer et maintenir à jour la description et la signature JSDoc de <strong>toutes</strong> les classes, méthodes, fonctions (paramètres d'entrée inclus), propriétés (statiques et d'instance), ainsi que des variables et constantes globales ou de niveau module (voir section 4.3).</p>
+<blockquote>
+<p><strong>Rappel <code>bundle_sources.json</code> :</strong> Les guides manuels ci-dessus sont listés dans la clé <code>"docs"</code> de <code>bundle_sources.json</code>. Tout ajout ou renommage de ceux-ci doit y être reporté pour qu'il soit intégré au bundle et visible dans <code>BoiteDocumentation</code>. La documentation technique auto-générée (référence API, diagrammes de classes et diagrammes de flux) n'est <strong>pas</strong> embarquée dans <code>dist/runtime.js</code> ni dans <code>BoiteDocumentation</code>.</p>
+</blockquote>
+<h3 id="documentation-technique-auto-generee-api-et-diagrammes">Documentation technique auto-générée (API et diagrammes)<a class="headerlink" href="#documentation-technique-auto-generee-api-et-diagrammes" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Version en ligne (dernière release) :</strong> <a href="https://arpegorpsgh.github.io/Outiiil/doc/">https://arpegorpsgh.github.io/Outiiil/doc/</a><blockquote>
+<p><strong>Attention (décalage de version) :</strong> La documentation en ligne correspond à la dernière release publiée sur la branche <code>release</code>. Elle peut donc présenter un décalage par rapport à la branche <code>dev</code> ou si votre copie locale n'est pas à jour.</p>
+</blockquote>
+</li>
+<li><strong>Consultation et build en local (<code>dev</code>) :</strong></li>
+<li>Installez et vérifiez les dépendances du projet une seule fois : <code>python scripts/install_deps.py</code> (installe <code>requirements-doc.txt</code> — <code>mkdocs</code>, <code>mkdocs-material</code> — et vérifie/installe automatiquement <code>node</code>, <code>git</code> et <code>gh</code> si absents ; utilisez <code>--check</code> pour vérifier sans installer, <code>--upgrade</code> pour mettre à jour ou <code>--no-gh</code> pour ignorer <code>gh</code>).</li>
+<li>Double-cliquez sur <code>ouvrir_doc.bat</code> à la racine du dépôt (ou exécutez <code>python scripts/serve_doc.py</code>) pour générer la documentation de façon incrémentale puis l'ouvrir automatiquement dans votre navigateur.</li>
+<li>Pour générer uniquement le site sans serveur : <code>python scripts/build_docs.py</code> (options : <code>--full</code> pour forcer un rebuild complet, <code>--max-depth N</code> pour ajuster la profondeur des diagrammes de flux, <code>--clean</code> pour purger le cache, <code>--output DIR</code> pour choisir le dossier cible).</li>
+<li><strong>Pré-déploiement (<code>test_prod.py</code>) :</strong> <code>python scripts/test_prod.py [--verify]</code> compile également la documentation complète (<code>scripts/build_docs.py --full</code>) et la déploie dans <code>doc/</code> (avec <code>.nojekyll</code>) à côté de <code>dist/</code> sur le dépôt de test (ex. <code>https://&lt;owner&gt;.github.io/Outiiil-test/doc/</code>) afin de valider la documentation en conditions réelles avant toute release. Avec <code>--verify</code>, le script contrôle aussi la disponibilité et le rendu minimal de la documentation distante.</li>
+<li><strong>Déploiement en release :</strong> <code>python scripts/release.py</code> lance automatiquement un build complet (<code>scripts/build_docs.py --full</code>) et déploie le site généré dans <code>doc/</code> (avec <code>.nojekyll</code>) à côté de <code>dist/</code> sur la branche <code>release</code>. Aucun artefact généré (<code>.doc_cache/</code>, <code>.doc_build/</code>, <code>doc/</code>) n'est suivi dans Git sur <code>dev</code>.</li>
+</ul>
+<hr />
+<h2 id="1-ajout-de-nouveaux-elements">1. Ajout de nouveaux éléments<a class="headerlink" href="#1-ajout-de-nouveaux-elements" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>Prérequis commun :</strong> Tout nouveau fichier <code>.js</code> ou <code>.css</code> créé doit être ajouté à la liste correspondante (<code>"js"</code> ou <code>"css"</code>) dans <code>bundle_sources.json</code> (dans le bon ordre de chargement), sans quoi il ne sera ni chargé en mode dev ni inclus dans <code>dist/runtime.js</code> / <code>dist/runtime.css</code>.</p>
+<p><strong>Règle générale sur les propriétés statiques :</strong> De manière générale, toute propriété statique dont la valeur par défaut dans la classe mère (ou une classe ascendante) est non <code>null</code> n'est pas obligatoire dans la classe fille ; ne la surchargez que si vous souhaitez en modifier le comportement.</p>
+</blockquote>
+<h3 id="11-ajouter-une-page-page">1.1 Ajouter une page (<code>Page</code>)<a class="headerlink" href="#11-ajouter-une-page-page" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Créez une classe dans <code>js/class/page/</code> héritant directement de <code>Page</code>.</li>
+<li>Déclarez la propriété statique <code>URIs</code> (chaîne, objet <code>{ href, search }</code>, ou tableau de critères) pour identifier les URL Fourmizzz ciblées.</li>
+<li>Déclarez la liste statique unifiée <code>static FONCTIONNALITES = [...]</code> contenant, dans l'ordre souhaité d'exécution :</li>
+<li>les classes héritant de <code>FonctionnaliteAlliance</code> ;</li>
+<li>les références aux méthodes de fonctionnalités locales de la page (<code>this.maMethodeLocale</code> ou <code>MaPage.prototype.maMethodeLocale</code>).</li>
+<li>Enregistrez la classe dans l'objet global via <code>Utils.register(class MaPage extends Page { ... });</code>.</li>
+<li>Ajoutez le fichier dans <code>bundle_sources.json</code>.</li>
+</ol>
+<h3 id="12-ajouter-une-fonctionnalite-locale-sans-donnees-forum">1.2 Ajouter une fonctionnalité locale (sans données forum)<a class="headerlink" href="#12-ajouter-une-fonctionnalite-locale-sans-donnees-forum" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Implémentez la logique dans une méthode de la classe <code>Page</code> concernée.</li>
+<li>Ajoutez cette méthode à la liste statique <code>FONCTIONNALITES</code> de cette classe <code>Page</code>.</li>
+</ol>
+<h3 id="13-ajouter-une-fonctionnalite-dalliance-fonctionnalitealliance">1.3 Ajouter une fonctionnalité d'alliance (<code>FonctionnaliteAlliance</code>)<a class="headerlink" href="#13-ajouter-une-fonctionnalite-dalliance-fonctionnalitealliance" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Créez une classe dans <code>js/class/fonctionnalite/&lt;nom_page&gt;/</code> héritant directement de <code>FonctionnaliteAlliance</code>.</li>
+<li>Enregistrez-la avec <code>Utils.register(...)</code>.</li>
+<li>Configurez les propriétés statiques :</li>
+<li><code>static ABREVIATIONS_HISTORY = ['...'];</code> <em>(obligatoire)</em> : historique des abréviations de la fonctionnalité (utilisé par <code>GestionnaireDroits</code>).</li>
+<li><code>static NIVEAU_DROIT_OUTIIIL_REQUIS = 'R';</code> <em>(optionnel)</em> : niveau de droit Outiiil requis (ex. <code>'R'</code>, <code>'A'</code>, etc.).</li>
+<li><code>static NIVEAU_DROIT_FOURMIZZZ_REQUIS = "Administrer l'alliance";</code> <em>(optionnel)</em> : clé de permission Fourmizzz requise (ex. <code>"Administrer l'alliance"</code>, <code>'Administrer le forum'</code>, <code>'Voir les forums cachés'</code>, etc.). <code>verifierDroits()</code> vérifie si l'utilisateur possède l'un ou l'autre de ces droits.</li>
+<li><code>static VERIFICATION_MEMBRE_REQUIS = true;</code> <em>(optionnel)</em> : impose la vérification d'appartenance à l'alliance.</li>
+<li>Implémentez le point d'entrée de la fonctionnalité (le <code>run</code> ne doit contenir que les opérations séquentielles au chargement de la page ; le reste doit être lancé dans des fonctions <code>async</code> non <code>await</code>-ées).</li>
+<li>Ajoutez la classe à la liste statique <code>FONCTIONNALITES</code> de la classe <code>Page</code> correspondante.</li>
+<li>Ajoutez le fichier dans <code>bundle_sources.json</code>.</li>
+</ol>
+<h3 id="14-ajouter-un-objet-objetforum">1.4 Ajouter un objet (<code>ObjetForum</code>)<a class="headerlink" href="#14-ajouter-un-objet-objetforum" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Créez une classe dans <code>js/class/objet/</code> héritant directement de <code>ObjetForum</code>, enregistrée via <code>Utils.register(...)</code>.</li>
+<li>Définissez ses propriétés statiques :</li>
+<li><code>static VERSION_LOGIQUE = '1.0';</code> <em>(obligatoire)</em> : version de la logique métier de l'objet.</li>
+<li><code>static LOCATION_HISTORY = [{ section: '...', visibilite: 'restreint', lieu: 'titre' }];</code> <em>(obligatoire)</em> : historique des lieux de stockage (<code>visibilite</code> : <code>'caché'</code>, <code>'restreint'</code> ou <code>'visible'</code> ; <code>lieu</code> : <code>'titre'</code> ou <code>'message'</code>).</li>
+<li><code>static PARAMETRES_OBJET = [[Param1, Param2, ...]];</code> <em>(obligatoire)</em> : liste des listes de classes de paramètres par version de l'objet (voir section 2.3).</li>
+<li><code>static ATTRIBUTS_OBJET = [Attr1, ...];</code> <em>(optionnel, défaut <code>[]</code>)</em> : liste des classes d'attributs utilisées par l'objet.</li>
+<li><code>static classeObjetsForumContenus = SousObjet;</code> <em>(si applicable)</em> : classe des sous-objets <code>ObjetForum</code> contenus (stockés en messages dans son sujet).</li>
+<li><code>static COLONNES_DEFAUT = ['...'];</code> <em>(optionnel, par défaut toutes)</em> : colonnes affichées par défaut par <code>afficherEntete()</code> et <code>afficherCorps()</code>.</li>
+<li><code>static SEPARATEUR_PARAMETRES = '\n';</code> <em>(optionnel, défaut <code>' '</code>)</em> : séparateur purement cosmétique entre paramètres lors de la sérialisation.</li>
+<li><strong>Auteur et date :</strong> Chaque objet doit posséder des paramètres définissant son auteur et sa date, sauf s'ils sont déjà déductibles du contexte (ex. un recensement dont l'auteur est le joueur qui le contient).</li>
+<li>Ajoutez le fichier dans <code>bundle_sources.json</code>.</li>
+</ol>
+<h3 id="15-ajouter-un-parametre-parametreobjetforum">1.5 Ajouter un paramètre (<code>ParametreObjetForum</code>)<a class="headerlink" href="#15-ajouter-un-parametre-parametreobjetforum" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Créez une classe dans <code>js/class/parametre/&lt;nom_objet&gt;/</code> héritant directement de <code>ParametreObjetForum</code>, enregistrée via <code>Utils.register(...)</code>.</li>
+<li>Définissez ses propriétés statiques :</li>
+<li><code>static VERSION_LOGIQUE = '1.0';</code> <em>(obligatoire)</em> : version logique du paramètre.</li>
+<li><code>static FORMAT_HISTORY = [{ nom: 'NomDuParam', format: '(nom): (valeur) |' }];</code> <em>(obligatoire)</em> : historique des formats (chaque élément contient <code>nom</code> et <code>format</code>, qui est une chaîne contenant <code>(nom)</code> et <code>(valeur)</code>, le reste étant libre).</li>
+<li><code>static NOM_APPEL = ['...'];</code> <em>(optionnel, défaut <code>[]</code>, hérité de <code>DonneeValidable</code>)</em> : historique d'alias pour <code>objet.lire('...')</code> / <code>objet.ecrire(...)</code>.</li>
+<li><code>static NOM_AFFICHAGE = ['...'];</code> <em>(optionnel, défaut <code>[]</code>, hérité de <code>DonneeValidable</code>)</em> : historique des noms affichés en en-tête de tableau, le dernier étant l'actuel.</li>
+<li><code>static STRING_RESTRICTION = null;</code> <em>(optionnel, hérité de <code>DonneeValidable</code>)</em> : chaîne affichée si l'accès est restreint (si <code>null</code>, aucune restriction).</li>
+<li><code>static FORMAT_AFFICHAGE = FORMAT_DATE_DEFAUT;</code> <em>(optionnel, hérité de <code>DonneeValidable</code>)</em> : format d'affichage personnalisé pour les dates <code>moment</code> (par défaut <code>FORMAT_DATE_DEFAUT</code>, défini dans <code>js/constants.js</code>).</li>
+<li><code>static FORMAT_ENREGISTREMENT = null;</code> <em>(optionnel)</em> : format d'enregistrement personnalisé pour les <code>moment</code> (si <code>null</code>, <code>toISOString()</code> est utilisé).</li>
+<li><strong>Propriétés d'affichage et de typage héritées de <code>DonneeValidable</code> (optionnelles) :</strong><ul>
+<li><code>static VISIBLE_PAR_DEFAUT = true;</code> : indique si la colonne est visible par défaut dans les tableaux DataTables.</li>
+<li><code>static SORTABLE_PAR_DEFAUT = true;</code> : indique si la colonne est triable par défaut dans les tableaux.</li>
+<li><code>static TYPE_AFFICHAGE = null;</code> : type de donnée pour le tri et le rendu DataTables (ex. <code>'quantite-grade'</code>, <code>'time-unformat'</code>, <code>'moment-D MMM YYYY'</code>).</li>
+<li><code>static TYPE_LIEN = null;</code> : type de lien automatique appliqué lors de l'affichage (<code>'joueur'</code> ou <code>'alliance'</code>, sinon <code>null</code>).</li>
+<li><code>static ENUM = null;</code> : mapping (<code>Object</code> ou <code>Array</code>) utilisé par <code>formaterValeur()</code> pour traduire les valeurs ou indices en libellés lisibles.</li>
+</ul>
+</li>
+<li><strong>Valeur par défaut et types autorisés :</strong></li>
+<li>Initialisez la valeur par défaut directement dans la déclaration de la classe fille (ex. <code>valeur = 0;</code>).</li>
+<li>Un paramètre ne peut contenir que des listes, des dictionnaires ou des types primitifs (nombre, chaîne, booléen), quel que soit le niveau d'imbrication.</li>
+<li>En cas d'utilisation d'une classe personnalisée comme valeur de paramètre, celle-ci doit obligatoirement implémenter la sérialisation.</li>
+<li>Déclarez la classe de paramètre dans <code>ObjetForum.PARAMETRES_OBJET</code> et ajoutez le fichier dans <code>bundle_sources.json</code>.</li>
+</ol>
+<h3 id="16-ajouter-un-attribut-attributobjet">1.6 Ajouter un attribut (<code>AttributObjet</code>)<a class="headerlink" href="#16-ajouter-un-attribut-attributobjet" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Créez une classe dans <code>js/class/attribut/&lt;nom_objet&gt;/</code> héritant directement de <code>AttributObjet</code>, enregistrée via <code>Utils.register(...)</code>.</li>
+<li>Définissez ses propriétés statiques :</li>
+<li><code>static NOM_AFFICHAGE = ['Nom affiché'];</code> <em>(hérité de <code>DonneeValidable</code>)</em> : historique des noms d'en-tête (le dernier élément est le nom actuel).</li>
+<li><code>static NOM_APPEL = ['...'];</code> <em>(optionnel, défaut <code>[]</code>, hérité de <code>DonneeValidable</code>)</em> : historique d'alias pour <code>objet.lire('...')</code> / <code>objet.ecrire(...)</code>.</li>
+<li><code>static STRING_RESTRICTION = 'Restreint';</code> <em>(optionnel, hérité de <code>DonneeValidable</code>)</em> : chaîne affichée si l'accès est restreint.</li>
+<li><code>static EST_INCLUS_DANS_EMPREINTE = true;</code> <em>(optionnel)</em> : indique si l'attribut participe à la prise d'empreinte de <code>onActionSecurisee</code>.</li>
+<li><code>static FORMAT_AFFICHAGE = FORMAT_DATE_DEFAUT;</code>, <code>VISIBLE_PAR_DEFAUT</code>, <code>SORTABLE_PAR_DEFAUT</code>, <code>TYPE_AFFICHAGE</code>, <code>TYPE_LIEN</code>, <code>ENUM</code> <em>(optionnels, hérités de <code>DonneeValidable</code>, mêmes rôles que pour <code>ParametreObjetForum</code>)</em>.</li>
+<li><strong>Attribut statique vs calculé :</strong></li>
+<li><strong>Statique :</strong> initialisez la valeur par défaut dans <code>valeur</code>. Un attribut peut contenir n'importe quel type de données (y compris des instances de classes ou objets complexes).</li>
+<li><strong>Calculé :</strong> surchargez <code>async calculerValeur(peutVoirDonneesRestreintes)</code>. Utilisez <code>await this.objetParent.lire([...], peutVoirDonneesRestreintes)</code> pour accéder aux paramètres et attributs nécessaires au calcul. Le wrapper interne <code>#invoquerCalculSecurise</code> retourne :<ul>
+<li>la valeur calculée si tout réussit ;</li>
+<li>la chaîne de restriction (<code>'Restreint'</code> ou <code>STRING_RESTRICTION</code>) si une dépendance lève <code>ErreurRestriction</code> ;</li>
+<li><code>'&lt;i&gt;Incalculable&lt;/i&gt;'</code> si le résultat est <code>NaN</code>, <code>null</code> ou <code>undefined</code>.</li>
+</ul>
+</li>
+<li><strong>Raccourcis de lecture sur <code>ObjetForum.lire(noms)</code> :</strong> En plus des noms individuels, <code>ObjetForum.lire()</code> accepte les mots-clés suivants :</li>
+<li><code>null</code>, <code>'tout'</code> ou <code>'tous'</code> : retourne tous les paramètres (dernière version) et tous les attributs ;</li>
+<li><code>'parametres'</code> : retourne uniquement les paramètres ;</li>
+<li><code>'attributs'</code> : retourne uniquement tous les attributs ;</li>
+<li><code>'attributs_calculés'</code> : retourne uniquement les attributs calculés ;</li>
+<li><code>'attributs_non_calculés'</code> : retourne uniquement les attributs statiques (non calculés).</li>
+<li>Déclarez la classe d'attribut dans <code>ObjetForum.ATTRIBUTS_OBJET</code> et ajoutez le fichier dans <code>bundle_sources.json</code>.</li>
+</ol>
+<h3 id="17-ajouter-une-section">1.7 Ajouter une section<a class="headerlink" href="#17-ajouter-une-section" title="Permanent link">&para;</a></h3>
+<p>La déclaration d'une nouvelle section ne nécessite aucune création manuelle dans le code : il suffit de la déclarer dans <code>ObjetForum.LOCATION_HISTORY</code>.
+- Au démarrage, <code>initialiserFrameworkGlobal()</code> (<code>js/main.js</code>) collecte automatiquement toutes les sections depuis <code>LOCATION_HISTORY</code> des <code>ObjetForum</code>, et les enregistre dans <code>window.sectionsRequises</code>.
+- Sur la page Forum, <code>AdministrerForum</code> crée les sections manquantes à partir de <code>sectionsRequises</code>.
+- <code>GestionnaireSections</code> extrait ensuite les IDs depuis le DOM, vérifie/corrige les visibilités (pour les administrateurs) et synchronise les IDs entre membres.</p>
+<h3 id="18-ajouter-une-boite-boite-ou-un-gestionnaire">1.8 Ajouter une boîte (<code>Boite</code>) ou un gestionnaire<a class="headerlink" href="#18-ajouter-une-boite-boite-ou-un-gestionnaire" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Boîte (<code>Boite</code>) :</strong> Créez une classe dans <code>js/class/boite/</code> héritant directement de <code>Boite</code>, enregistrez-la avec <code>Utils.register(...)</code> et ajoutez-la dans <code>bundle_sources.json</code>.</li>
+<li><strong>Gestionnaire :</strong> Tout nouveau gestionnaire doit hériter d'<code>ObjetForum</code>, déclarer sa section dans <code>LOCATION_HISTORY</code>, être instancié dans <code>initialiserFrameworkGlobal()</code> (<code>js/main.js</code>), et être ajouté dans <code>bundle_sources.json</code>.</li>
+</ul>
+<hr />
+<h2 id="2-modification-de-format-version-logique-et-liste-des-parametres">2. Modification de format, version logique et liste des paramètres<a class="headerlink" href="#2-modification-de-format-version-logique-et-liste-des-parametres" title="Permanent link">&para;</a></h2>
+<h3 id="21-modification-dun-format-de-donnees">2.1 Modification d'un format de données<a class="headerlink" href="#21-modification-dun-format-de-donnees" title="Permanent link">&para;</a></h3>
+<h4 id="regles-dhistorique-et-dancres-uniques">Règles d'historique et d'ancres uniques<a class="headerlink" href="#regles-dhistorique-et-dancres-uniques" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Ancre de paramètre :</strong> Le premier élément de <code>ParametreObjetForum.FORMAT_HISTORY</code> sert d'ancre unique. Deux classes de paramètres ne doivent jamais partager la même ancre.</li>
+<li><strong>Ancres d'objet :</strong> Le premier élément de <code>ObjetForum.LOCATION_HISTORY</code> et le premier set de <code>ObjetForum.PARAMETRES_OBJET</code> servent d'ancres uniques. Deux classes d'objets ne doivent jamais partager les mêmes ancres.</li>
+<li><strong>Évolution :</strong></li>
+<li>Lors d'un changement de nom ou de format d'un paramètre, ajoutez un nouvel objet <code>{ nom: '...', format: '...' }</code> à la fin de <code>FORMAT_HISTORY</code> (ne modifiez jamais l'existant).</li>
+<li>Lors d'un changement de lieu d'enregistrement d'un objet, ajoutez la nouvelle entrée à la fin de <code>LOCATION_HISTORY</code>.</li>
+<li>Lors d'un changement des paramètres d'un objet, ajoutez un nouveau tableau de classes de paramètres à la fin de <code>PARAMETRES_OBJET</code>.</li>
+<li>Ne réutilisez jamais un <code>ParametreObjetForum</code> existant si sa signification change : créez-en un nouveau.</li>
+<li>Les modifications de logique générique de format (parsing/template) ne doivent être effectuées que dans <code>ParametreObjetForum</code>, jamais dans les classes filles.</li>
+</ul>
+<h4 id="migration-dun-parametre-_migrervaleurvaleurchargee">Migration d'un paramètre : <code>_migrerValeur(valeurChargee)</code><a class="headerlink" href="#migration-dun-parametre-_migrervaleurvaleurchargee" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Objectif :</strong> Convertir une valeur de paramètre chargée depuis le forum d'un ancien format ou d'une ancienne valeur vers le format et la valeur actuels attendus par la classe fille.</li>
+<li><strong>Utilisation :</strong> Cette méthode est appelée par <code>ParametreObjetForum.chargerDepuisString()</code> juste après le parsing initial de la valeur. Elle doit être surchargée dans les classes filles lorsque le format interne (type de contenant) ou la signification de la valeur du paramètre change.</li>
+<li><strong>Fonctionnement :</strong></li>
+<li>La méthode reçoit <code>valeurChargee</code>, qui est la valeur brute parsée depuis le forum (souvent une chaîne, un nombre, un booléen, ou un objet/tableau si le JSON a été parsé).</li>
+<li>La classe fille implémente la logique de conversion pour transformer <code>valeurChargee</code> en un format et une valeur compatibles avec la propriété <code>valeur</code> actuelle de l'instance.</li>
+<li>Le framework tente ensuite de valider et de caster la valeur retournée par <code>_migrerValeur</code> avec la méthode <code>checkValeur</code>.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nx">Utils</span><span class="p">.</span><span class="nx">register</span><span class="p">(</span><span class="kd">class</span><span class="w"> </span><span class="nx">MonParametreMigrable</span><span class="w"> </span><span class="k">extends</span><span class="w"> </span><span class="nx">ParametreObjetForum</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="nx">VERSION_LOGIQUE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'2.0'</span><span class="p">;</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="nx">FORMAT_HISTORY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nx">nom</span><span class="o">:</span><span class="w"> </span><span class="s1">'MonParam'</span><span class="p">,</span><span class="w"> </span><span class="nx">format</span><span class="o">:</span><span class="w"> </span><span class="s1">'(nom): (valeur) |'</span><span class="w"> </span><span class="p">}];</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="nx">valeur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">cle1</span><span class="o">:</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="nx">cle2</span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="p">};</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="k">async</span><span class="w"> </span><span class="nx">_migrerValeur</span><span class="p">(</span><span class="nx">valeurChargee</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">        </span><span class="c1">// Migration de type de contenant (primitive vers dictionnaire)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">valeurChargee</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'number'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s1">'cle1'</span><span class="o">:</span><span class="w"> </span><span class="nx">valeurChargee</span><span class="p">,</span><span class="w"> </span><span class="s1">'cle2'</span><span class="o">:</span><span class="w"> </span><span class="s1">'valeur par défaut'</span><span class="w"> </span><span class="p">};</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">        </span><span class="c1">// Migration de valeur (ex: 'a' en 0, 'b' en 1)</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">valeurChargee</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'string'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">            </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="nx">valeurChargee</span><span class="p">.</span><span class="nx">toLowerCase</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="s1">'a'</span><span class="o">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="s1">'b'</span><span class="o">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">                </span><span class="k">default</span><span class="o">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">valeurChargee</span><span class="p">;</span><span class="w"> </span><span class="c1">// Retourne la valeur telle quelle si pas de correspondance</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">            </span><span class="p">}</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">        </span><span class="c1">// Si c'est déjà un dictionnaire ou un autre type, le retourner tel quel</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nx">valeurChargee</span><span class="p">;</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="p">});</span>
+</code></pre></div>
+<h4 id="migration-dun-objet-completerchargementpourversionsanterieures">Migration d'un objet : <code>completerChargementPourVersionsAnterieures()</code><a class="headerlink" href="#migration-dun-objet-completerchargementpourversionsanterieures" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Objectif :</strong> Gérer la migration des données lors du chargement d'une version antérieure de l'objet.</li>
+<li><strong>Utilisation :</strong> Cette méthode est appelée par <code>ObjetForum.chargerDepuisString()</code> après que les paramètres de l'objet ont été chargés depuis une chaîne. Elle permet de calculer et de peupler les paramètres des versions récentes à partir des données d'une version plus ancienne.</li>
+<li><strong>Bonne pratique :</strong> Utilisez <code>this.determinerVersionChargee()</code> pour identifier la version chargée et un <code>switch</code> dans une boucle <code>while</code> pour implémenter la logique de migration spécifique à chaque version. Utilisez <code>this.ecrire()</code> pour mettre à jour les valeurs des paramètres afin de garantir que l'état <code>estModifie</code> est correctement géré.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">completerChargementPourVersionsAnterieures</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">versionActuelle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">determinerVersionChargee</span><span class="p">();</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">versionCible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="kr">constructor</span><span class="p">.</span><span class="nx">PARAMETRES_OBJET</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="c1">// Boucle tant que nous n'avons pas atteint la dernière version</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nx">versionActuelle</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">versionCible</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">versionActuelle</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="o">-</span><span class="mf">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">        </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="nx">versionActuelle</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="mf">0</span><span class="o">:</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">                </span><span class="c1">// Logique pour migrer de la v0 à la v1 via await this.ecrire(...)</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="mf">1</span><span class="o">:</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">                </span><span class="c1">// Logique pour migrer de la v1 à la v2 via await this.ecrire(...)</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">        </span><span class="nx">versionActuelle</span><span class="o">++</span><span class="p">;</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="p">}</span>
+</code></pre></div>
+<h4 id="procedure-de-test-sur-le-forum-changement-de-format-ou-alteration-dobjets">Procédure de test sur le forum (changement de format ou altération d'objets)<a class="headerlink" href="#procedure-de-test-sur-le-forum-changement-de-format-ou-alteration-dobjets" title="Permanent link">&para;</a></h4>
+<p>Lors des phases de test, dès qu'un test est susceptible d'altérer des objets sur le forum (changement de format de données, test de migration, création/modification/suppression expérimentale) :
+1. Créez une nouvelle section sur le forum dédiée aux tests, dont le nom contient celui de la section originale à tester.
+2. Enregistrez l'ID de cette nouvelle section dans l'utilitaire de configuration là où est attendu l'ID de la section de production afin qu'elle soit utilisée lors des tests sans impacter les données réelles.</p>
+<h3 id="22-modification-dune-version-logique-version_logique">2.2 Modification d'une version logique (<code>VERSION_LOGIQUE</code>)<a class="headerlink" href="#22-modification-dune-version-logique-version_logique" title="Permanent link">&para;</a></h3>
+<p>Incrémentez la propriété statique <code>VERSION_LOGIQUE</code> dès que la logique de fonctionnement change suffisamment pour ne plus être compatible avec la logique précédente :
+- <strong>Sur un <code>ObjetForum</code> :</strong> lorsque, dans des conditions identiques, les paramètres ne sont plus censés prendre la même valeur.
+- <strong>Sur un <code>ParametreObjetForum</code> :</strong> lorsque une même valeur brute est traitée différemment (changement de format interne, de type de contenant ou de sémantique).</p>
+<h3 id="23-liste-des-parametres-parametres_objet-et-acces">2.3 Liste des paramètres (<code>PARAMETRES_OBJET</code>) et accès<a class="headerlink" href="#23-liste-des-parametres-parametres_objet-et-acces" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>ObjetForum.PARAMETRES_OBJET</code> est un tableau de tableaux : chaque sous-tableau définit l'ensemble exact des <code>ParametreObjetForum</code> pour une version de structure de l'objet (<code>v0</code>, <code>v1</code>, etc.).</li>
+<li>L'ordre des paramètres dans un sous-tableau détermine l'ordre d'enregistrement sur le forum.</li>
+<li><strong>Accès obligatoire via <code>lire()</code> et <code>ecrire()</code> :</strong> Utilisez toujours <code>objet.lire(...)</code> et <code>objet.ecrire(...)</code> (qui délèguent à <code>ParametreObjetForum.lire()</code> / <code>ecrire()</code> avec gestion des verrous et validation par <code>checkValeur</code>). N'accédez jamais directement à la propriété <code>valeur</code> d'un paramètre.</li>
+</ul>
+<hr />
+<h2 id="3-verification-de-robustesse">3. Vérification de robustesse<a class="headerlink" href="#3-verification-de-robustesse" title="Permanent link">&para;</a></h2>
+<p>Pour garantir la robustesse de toute nouvelle fonctionnalité :</p>
+<ul>
+<li><strong>Imprécision temporelle :</strong> Chaque fonctionnalité manipulant des dates d'arrivée (convois, attaques, chasses) doit tolérer une imprécision d'au moins <strong>1 seconde</strong>.</li>
+<li><strong>Sécurisation des boutons d'écriture (<code>onActionSecurisee</code>) :</strong> Utilisez systématiquement le plugin jQuery <code>$(el).onActionSecurisee(evenement, this, callback)</code> pour tout bouton ou lien déclenchant des modifications sur le forum. Pour les actions complexes ne reposant pas exclusivement sur des <code>ObjetForum</code>, assurez-vous manuellement que les informations clés n'ont pas changé.</li>
+<li><em>Note :</em> L'analyse AST détecte les dépendances <code>chargerObjetsForum</code> dans la classe actuelle et sa classe parente. <code>onActionSecurisee</code> appelle déjà <code>executerTransaction</code> en interne ; il est donc inutile d'appeler <code>executerTransaction</code> dans le callback.</li>
+<li><strong>Actualisation des données :</strong></li>
+<li>Pour un <code>ObjetForum</code> : utilisez <code>objet.rafraichir()</code> (et surchargez <code>completerRafraichissement()</code> pour charger des attributs supplémentaires hors paramètres/sous-objets, sans avoir à gérer manuellement la protection des <code>donneesInitiales</code>).</li>
+<li>Fournissez en <code>options.donneesInitiales</code> uniquement les données fiables déjà connues, car elles priment automatiquement sur les chargements automatiques. Pour une mise à jour manuelle devant écraser ces valeurs initiales (ex. bouton d'actualisation), utilisez <code>ecrire(nom, val, true)</code> ou <code>chargerDonneesMembre(true)</code>.</li>
+<li>Pour <code>Joueur</code> : privilégiez le mode par défaut (export public) afin d'éviter les rafales de requêtes AJAX (pouvant être bloquées par le serveur), et ne passez <code>{ utiliserExport: false }</code> (directement ou via le 3e argument <code>optionsInstance</code> de <code>chargerObjetsForum()</code>) que lorsqu'un profil temps réel via <code>Membre.php</code> est nécessaire.</li>
+<li>Pour des données Fourmizzz classiques : envoyez des requêtes AJAX pour récupérer le contenu actualisé sans rechargement visuel de la page.</li>
+<li><strong>Création/modification/suppression couplée à Fourmizzz :</strong> Pour toute création, modification ou suppression d'objet forum consécutive à une action Fourmizzz, stockez l'opération dans le <code>localStorage</code>, attendez le rechargement pour vérifier que l'action Fourmizzz a bien eu lieu avant de l'effectuer sur le forum, et en cas d'erreur, annulez l'action Fourmizzz (via le mécanisme de rollback de <code>Transaction</code>).</li>
+<li><strong>Limites de caractères à l'enregistrement :</strong> <code>ObjetForum.enregistrerSurForum()</code> estime la taille échappée via <code>Utils.estimerTailleEchappee(contenuFinal)</code> et lève une erreur en cas de dépassement des constantes de <code>js/constants.js</code> :</li>
+<li><strong>Titre de sujet (<code>lieu === 'titre'</code>) :</strong> <code>TITLE_MAX_LENGTH</code> = <strong>255</strong> caractères échappés maximum.</li>
+<li><strong>Message (<code>lieu === 'message'</code>) :</strong> <code>MESSAGE_MAX_LENGTH</code> = <strong>65535</strong> caractères échappés maximum.</li>
+<li><strong>Transactions (<code>executerTransaction</code>) :</strong></li>
+<li>Déclarez les transactions uniquement au niveau des <code>FonctionnaliteAlliance</code> et des <code>Boite</code> appelées par ces fonctionnalités.</li>
+<li>Restreignez le périmètre de la transaction au plus près des écritures forum (ne pas englober de calculs longs ou requêtes préalables).</li>
+<li>N'incluez <strong>aucune</strong> interaction utilisateur (formulaire, confirmation, clic) à l'intérieur d'une transaction.</li>
+<li><strong>Tolérance aux écritures partielles :</strong> <code>ObjetForum.enregistrerSurForum()</code> écrit l'objet parent et ses <code>objetsForumContenus</code> séquentiellement (atomicité applicative uniquement, non garantie par le forum) ; en cas d'erreur réseau ou de déconnexion intermédiaire, l'objet parent peut être mis à jour sans ses enfants. <code>chargerDepuisString()</code> et <code>chargerObjetsForumContenus()</code> doivent donc être conçus pour rester robustes face à des données partiellement écrites sur le forum.</li>
+<li><strong>Chargement paresseux des sous-objets :</strong> Ne chargez <code>ObjetForum.objetsForumContenus</code> (<code>chargerContenus = true</code>) que lorsque nécessaire afin de réduire la latence.</li>
+</ul>
+<hr />
+<h2 id="4-bonnes-pratiques-de-developpement">4. Bonnes pratiques de développement<a class="headerlink" href="#4-bonnes-pratiques-de-developpement" title="Permanent link">&para;</a></h2>
+<h3 id="41-organisation-des-fichiers-jsclass">4.1 Organisation des fichiers (<code>js/class/</code>)<a class="headerlink" href="#41-organisation-des-fichiers-jsclass" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>framework/</code> : Classes mères du framework (<code>Page</code>, <code>FonctionnaliteAlliance</code>, <code>ObjetForum</code>, <code>ParametreObjetForum</code>, <code>AttributObjet</code>, <code>DonneeValidable</code>, <code>Boite</code>, <code>Dock</code>, <code>Transaction</code>, <code>ActionSecurisee</code>, <code>AccesForum</code>, <code>Utils</code>, <code>Logger</code>, <code>ErreurRestriction</code>) et gestionnaires (<code>GestionnaireDroits</code>, <code>GestionnaireSections</code>, <code>GestionnaireVersions</code>).</li>
+<li><code>page/</code> : Classes héritant de <code>Page</code>.</li>
+<li><code>fonctionnalite/&lt;page&gt;/</code> : Classes héritant de <code>FonctionnaliteAlliance</code>.</li>
+<li><code>objet/</code> : Classes héritant de <code>ObjetForum</code>.</li>
+<li><code>parametre/&lt;objet&gt;/</code> : Classes héritant de <code>ParametreObjetForum</code>.</li>
+<li><code>attribut/&lt;objet&gt;/</code> : Classes héritant de <code>AttributObjet</code>.</li>
+<li><code>boite/</code> : Classes héritant de <code>Boite</code>.</li>
+<li><code>autre/</code> : Autres classes utilitaires ou métier.</li>
+</ul>
+<h3 id="42-conventions-de-code-architecture-et-maintenance-technique">4.2 Conventions de code, architecture et maintenance technique<a class="headerlink" href="#42-conventions-de-code-architecture-et-maintenance-technique" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Héritage direct :</strong> Les classes de paramètres, objets, fonctionnalités, pages et boîtes doivent hériter directement de leur classe mère respective (<code>ParametreObjetForum</code>, <code>ObjetForum</code>, <code>FonctionnaliteAlliance</code>, <code>Page</code>, <code>Boite</code>).</li>
+<li><strong>Enregistrement global :</strong> Toutes les classes sans exception doivent être déclarées via <code>Utils.register(class NomClasse ...)</code>. Cela permet au <code>Logger</code> d'identifier les classes, tracer les instances et ignorer les membres privés lors de l'instrumentation/sérialisation.</li>
+<li><strong>Limitation des logs :</strong> Limitez les ajouts de logs à l'essentiel, et uniquement pour les informations qui ne sont pas déjà couvertes par les logs automatiques du framework (entrée et sortie de fonctions).</li>
+<li><strong>Visibilité privée (<code>#</code>) :</strong></li>
+<li>Dans les classes filles : passez en privé (<code>#nomMethode</code>) toutes les méthodes internes (helpers, sous-routines de calcul ou d'affichage) lorsque c'est possible.</li>
+<li>Dans les classes mères du framework : conservez les méthodes accessibles pour l'héritage et ne passez en <code>#</code> que les fonctions très mineures.</li>
+<li><strong>Accès au forum :</strong></li>
+<li>Ne créez jamais un <code>ObjetForum</code> destiné à accéder au forum en dehors d'une <code>FonctionnaliteAlliance</code>, d'un autre <code>ObjetForum</code> (via <code>objetsForumContenus</code>) ou de <code>initialiserFrameworkGlobal()</code> (pour les objets globaux).</li>
+<li>Ne manipulez jamais les sujets/messages directement avec <code>AccesForum</code> : passez toujours par les méthodes de <code>ObjetForum</code>.</li>
+<li>Ne recréez jamais sur le forum un objet supprimé (en dehors du mécanisme de rollback de <code>Transaction</code>).</li>
+<li><strong>Mise à jour des droits accumulés :</strong> Lorsqu'une fonctionnalité modifie des droits accumulés, mettez-les à jour directement au moment de l'opération plutôt que d'attendre une tâche de fond.</li>
+<li><strong>Affichage en colonnes multiples :</strong> <code>ObjetForum.afficherEntete()</code> et <code>ObjetForum.afficherCorps()</code> gèrent automatiquement les valeurs de type tableau : l'en-tête (<code>&lt;th&gt;</code>) reçoit un <code>colspan</code> égal à la taille du tableau (ou <code>1</code> si vide) et chaque élément est rendu dans son propre <code>&lt;td&gt;</code>. Les valeurs manquantes, <code>NaN</code>/<code>null</code>/<code>undefined</code> sont affichées comme des cellules vides.</li>
+<li><strong>Débogage des droits dynamiques (<code>GestionnaireDroits</code>) :</strong> Les classes <code>ParametrePseudo</code>, <code>ParametreDroit_&lt;Nom&gt;</code> et <code>ObjetForumDroits</code> étant générées dynamiquement à l'exécution, appuyez-vous sur les commentaires détaillés du constructeur de <code>GestionnaireDroits</code>.</li>
+<li><strong>Stack traces en production :</strong> <code>build_bundle.py</code> génère <code>window.__OUTIIIL_SOURCES</code> pour le remapping des frames V8 par <code>Logger.js</code>. Ne modifiez pas le format de cette table sans mettre à jour <code>Logger.js</code>.</li>
+<li><strong>Indépendance des versions socle / runtime :</strong> <code>window.__OUTIIIL_RUNTIME_VERSION</code> (embarquée dans <code>dist/runtime.js</code>) est indépendante de la version du socle dans <code>manifest.json</code> (le runtime peut être plus récent que le socle) ; <code>runtime_init.js</code> la compare à <code>availableVersion</code> (retournée par <code>CHECK_UPDATE</code>) pour décider d'un rechargement.</li>
+<li><strong>Rechargement sûr (<code>Transaction-safe reload</code>) :</strong> <code>Transaction.js</code> doit continuer à exposer <code>window.__outiiilTransactionActive</code> et à émettre <code>outiiil:transaction:end</code> à la fin effective de toutes les transactions imbriquées.</li>
+<li><strong>Normalisation du <code>SOCLE_HASH</code> :</strong> Lors du calcul du hash, les URLs, serveurs, dépôts et versions sont normalisés à vide afin qu'un changement de dépôt ou d'URL de déploiement n'invalide pas le socle installé.</li>
+<li><strong>Nettoyage des artefacts de release :</strong> <code>scripts/lib/release_common.py</code> fournit <code>cleanup_zip()</code> (supprime <code>Outiiil-vX.Y.Z.zip</code>) et <code>cleanup_test()</code> (supprime <code>Outiiil-test-*.zip</code>), appelés par <code>release.py</code>. <code>test_prod.py</code> conserve son zip pour permettre l'installation manuelle lors des tests.</li>
+<li><strong>Fallback de documentation :</strong> Si aucune source de documentation n'est disponible dans <code>BoiteDocumentation</code>, elle affiche : <em>« Aucune documentation disponible. Lancez <code>python scripts/lib/build_bundle.py</code> puis rechargez la page. »</em></li>
+</ul>
+<h3 id="43-conventions-jsdoc-et-tags-pour-la-documentation-automatique">4.3 Conventions JSDoc et tags pour la documentation automatique<a class="headerlink" href="#43-conventions-jsdoc-et-tags-pour-la-documentation-automatique" title="Permanent link">&para;</a></h3>
+<p>L'extracteur AST (<code>scripts/doc/extract_docs.js</code>) génère automatiquement la référence API, les diagrammes de classes Mermaid et les diagrammes de flux dynamiques (<code>flowchart TD</code>) à partir du code et des commentaires <strong>JSDoc moderne</strong>.</p>
+<ul>
+<li><strong>Obligation de création et de maintien :</strong></li>
+<li>Chaque <strong>classe</strong>, <strong>méthode</strong> (publique, protégée et privée <code>#</code>), <strong>fonction globale</strong>, <strong>propriété</strong> (statique et d'instance) et <strong>variable/constante déclarée au niveau global ou module</strong> créée ou modifiée doit posséder un bloc JSDoc <code>/** ... */</code> comportant une <strong>description</strong> (plus ou moins concise selon sa complexité) et sa signature complète.</li>
+<li>Les variables locales internes aux fonctions ou méthodes sont exclues de la description JSDoc (voir ci-dessous pour le typage ponctuel AST).</li>
+<li>Lors de toute modification de code (ajout/suppression/renommage de paramètre, changement de type de retour, évolution de comportement, changement de rôle d'une propriété/variable/constante), le bloc JSDoc correspondant doit être mis à jour simultanément.</li>
+<li><strong>Tags JSDoc attendus :</strong></li>
+<li><strong>Classes :</strong> description claire du rôle de la classe (plus ou moins concise selon sa complexité), <code>@class NomClasse</code>, <code>@extends ClasseMere</code>.</li>
+<li><strong>Méthodes et fonctions :</strong> description (plus ou moins concise selon la complexité), <code>@param {Type} nom - Description</code> pour chaque variable en entrée (utiliser <code>[nom]</code> ou <code>[nom=valeur]</code> pour les paramètres optionnels), <code>@returns {Type} Description</code>, <code>@throws {Type} Description</code> le cas échéant, ainsi que <code>@static</code>, <code>@async</code>, <code>@private</code>, <code>@protected</code>, <code>@override</code>.</li>
+<li><strong>Propriétés (statiques et d'instance), variables et constantes globales (ou de niveau module) :</strong> description systématique (plus ou moins concise selon leur complexité), <code>@type {Type}</code>, <code>@const</code> / <code>@global</code>, et <code>@typedef {Object} NomType</code> + <code>@property {Type} champ - Description</code> pour les structures de données complexes.</li>
+<li><strong>Interactions utilisateur (diagrammes de flux) :</strong> Ajoutez le tag <code>@sequence Libellé fonctionnel de l'action</code> juste au-dessus d'un listener UI (<code>$j(...).onActionSecurisee(...)</code>, <code>.on('click', ...)</code>, <code>.click(...)</code>, <code>.addEventListener(...)</code>) pour lui attribuer un titre explicite dans les diagrammes de flux générés.</li>
+<li><strong>Lisibilité des graphes d'appels AST :</strong> Typage explicite des paramètres (<code>@param {Commande} cmd</code>) et, uniquement lorsque nécessaire pour la résolution statique des appels de méthodes sur une variable locale, annotation inline <code>/** @type {Joueur} */</code> (sans description obligatoire sur les variables internes aux fonctions/méthodes).</li>
+</ul>
+<hr />
+<h2 id="5-points-de-fragilite-connus">5. Points de fragilité connus<a class="headerlink" href="#5-points-de-fragilite-connus" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Dépendances d'objets non déclarées :</strong> Si un <code>ObjetForum</code> est utilisé dans un autre <code>ObjetForum</code> sans être déclaré dans <code>classeObjetsForumContenus</code> et sans être détecté par <code>FonctionnaliteAlliance</code> (<code>objetsDependants</code>), la vérification de version (<code>ObjetForum.verifierVersionSuffisante()</code>) ne le couvrira pas automatiquement.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.2/dist/svg-pan-zoom.min.js"></script>
+      
+        <script src="../../assets/mermaid-init.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,9003 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation utilisateur, architecture et référence technique auto-générée pour Outiiil.">
+      
+      
+      
+      
+        <link rel="prev" href="../PageArmee/">
+      
+      
+        <link rel="next" href="../Chat/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Attaquer - Outiiil — Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/mermaid-style.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="brown" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#flux-dinteractions-attaquer" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../../.." title="Outiiil — Documentation" class="md-header__button md-logo" aria-label="Outiiil — Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Outiiil — Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Attaquer
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="brown" data-md-color-accent="amber"  aria-label="Passer en mode sombre"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Passer en mode sombre" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="brown" data-md-color-accent="amber"  aria-label="Passer en mode clair"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Passer en mode clair" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Outiiil — Documentation" class="md-nav__button md-logo" aria-label="Outiiil — Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Outiiil — Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../guides/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation et mise à jour du socle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../guides/utilisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utilisation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../guides/fonctionnement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fonctionnement global et spécificités
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../guides/developpement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Développement et maintenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Référence API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Référence API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Framework
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Framework
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/AccesForum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AccesForum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/ActionSecurisee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ActionSecurisee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/AttributObjet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AttributObjet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/Boite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/Dock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/DonneeValidable/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DonneeValidable
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/ErreurRestriction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ErreurRestriction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/FonctionnaliteAlliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FonctionnaliteAlliance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/GestionnaireDroits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GestionnaireDroits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/GestionnaireSections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GestionnaireSections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/GestionnaireVersions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GestionnaireVersions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/Logger/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/ObjetForum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ObjetForum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/Page/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Page
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/ParametreObjetForum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ParametreObjetForum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/Transaction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transaction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/framework/Utils/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utils
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pages
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pages
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Attaquer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attaquer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Commerce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commerce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Construction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Construction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Description/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Ennemie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ennemie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Forum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Laboratoire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboratoire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Membres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Membres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Messagerie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Messagerie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/PageArmee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PageArmee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Profil/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Reine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/page/Ressource/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ressource
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fonctionnalités Alliance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fonctionnalités Alliance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/fonctionnalite/Actualiser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actualiser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/fonctionnalite/AdministrerCommandes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AdministrerCommandes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/fonctionnalite/AdministrerForum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AdministrerForum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/fonctionnalite/AfficherConvois/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AfficherConvois
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/fonctionnalite/ColorerMessage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ColorerMessage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/fonctionnalite/CopierLogs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CopierLogs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/fonctionnalite/DonneesPrivees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DonneesPrivees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/fonctionnalite/GererCommandes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GererCommandes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/fonctionnalite/JoueursExterieurs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JoueursExterieurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/fonctionnalite/ModifierGrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ModifierGrade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/fonctionnalite/Recenser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recenser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objets Forum
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Objets Forum
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/objet/Commande/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commande
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/objet/Convoi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Convoi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/objet/Joueur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Joueur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/objet/Recensement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recensement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/objet/test_cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    test_cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/objet/test_restreint/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    test_restreint
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/objet/test_visible/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    test_visible
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paramètres
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Paramètres
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/AllianceRattachement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AllianceRattachement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/Constructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constructions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/DateApres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DateApres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/DateArrivee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DateArrivee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/DateCommande/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DateCommande
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/DateDepart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DateDepart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/DateRecensement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DateRecensement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/DateSouhaitee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DateSouhaitee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/Demandeur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demandeur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/Destinataire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Destinataire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/EtatCommande/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EtatCommande
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/Evolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/Expediteur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expediteur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/Grade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Grade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/IdCommande/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IdCommande
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/IdConvoi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IdConvoi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/MateriauxDemandes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MateriauxDemandes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/MateriauxEnvoyes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MateriauxEnvoyes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/MateriauxLivres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MateriauxLivres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/NourritureDemandee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NourritureDemandee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/NourritureEnvoyee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NourritureEnvoyee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/NourritureLivree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NourritureLivree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/OrdreGrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OrdreGrade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/Ouvrieres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ouvrieres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/Pseudo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pseudo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/Recherches/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recherches
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/Ressources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ressources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/Unites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/parametre/VersionExtension/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VersionExtension
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attributs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Attributs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/Activite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Activite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/ArmeeJoueur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ArmeeJoueur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/BoutonLivrer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoutonLivrer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/Colonise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Colonise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/Coordonnees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coordonnees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/DroitsFourmizzz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DroitsFourmizzz
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/EtatJoueur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EtatJoueur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/Fourmiliere/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fourmiliere
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/Id/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Id
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/Materiaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Materiaux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/MateriauxRestants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MateriauxRestants
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/NiveauxConstructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NiveauxConstructions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/NiveauxRecherches/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NiveauxRecherches
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/Nourriture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nourriture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/NourritureRestante/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NourritureRestante
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/Options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Options
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/OrdreRadar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OrdreRadar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/Rang/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rang
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/Statut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statut
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/TagAlliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TagAlliance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/Technologie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technologie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/TempsParcours/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TempsParcours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/TerrainDeChasse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TerrainDeChasse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/X/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    X
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/attribut/Y/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Y
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boîtes UI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Boîtes UI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoiteChasse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteChasse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoiteCombat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteCombat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoiteCommande/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteCommande
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoiteComptePlus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteComptePlus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoiteDocumentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteDocumentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoiteGrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteGrade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoiteMap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteMap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoiteParametre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteParametre
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoitePonte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoitePonte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoiteRadar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteRadar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoiteRapport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteRapport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoiteSignalement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteSignalement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/boite/BoiteTraceur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteTraceur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classes métier
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Classes métier
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/autre/Alliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alliance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/autre/Armee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Armee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/autre/Chasse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chasse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/autre/Combat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/autre/ParametreUI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ParametreUI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/autre/ProfilUtilisateur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ProfilUtilisateur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/autre/Traceur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traceur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/autre/TraceurAlliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TraceurAlliance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/autre/TraceurJoueur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TraceurJoueur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_9" id="__nav_3_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripts globaux & Socle
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scripts globaux & Socle
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/globales/browserAPI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    browserAPI.js
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/globales/runtime_init/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    runtime_init.js
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/globales/constants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    constants.js
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/globales/main/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    main.js
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/globales/background/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    background.js
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../api/globales/bridge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bridge.js
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagrammes de classes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Diagrammes de classes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/framework/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Framework
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/boites-autres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boîtes et Autres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pages
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pages
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Attaquer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attaquer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Commerce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commerce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Construction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Construction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Description/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Ennemie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ennemie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Forum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Laboratoire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboratoire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Membres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Membres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Messagerie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Messagerie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/PageArmee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PageArmee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Profil/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Reine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/pages/Ressource/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ressource
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objets Forum
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Objets Forum
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/objets/Commande/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commande
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/objets/Convoi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Convoi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/objets/Joueur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Joueur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/objets/Recensement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recensement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/objets/test_cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    test_cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/objets/test_restreint/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    test_restreint
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../classes/objets/test_visible/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    test_visible
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagrammes de flux (Dynamique)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Diagrammes de flux (Dynamique)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chargement-global/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chargement global
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../action-securisee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ActionSecurisee (onActionSecurisee)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chargements de pages
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chargements de pages
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Attaquer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attaquer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Commerce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commerce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Construction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Construction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Description/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Ennemie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ennemie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Forum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Laboratoire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboratoire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Membres/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Membres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Messagerie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Messagerie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/PageArmee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PageArmee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Profil/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Reine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pages/Ressource/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ressource
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interactions & Clics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Interactions & Clics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Boite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Dock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dock
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Transaction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transaction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Alliance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alliance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BoiteRadar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteRadar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BoiteSignalement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteSignalement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BoiteDocumentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteDocumentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BoitePonte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoitePonte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BoiteChasse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteChasse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BoiteCombat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteCombat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BoiteCommande/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteCommande
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BoiteParametre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteParametre
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BoiteGrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoiteGrade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BoutonLivrer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BoutonLivrer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Options
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Joueur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Joueur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Actualiser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actualiser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ModifierGrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ModifierGrade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Recenser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recenser
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GererCommandes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GererCommandes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AdministrerForum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AdministrerForum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AdministrerCommandes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AdministrerCommandes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CopierLogs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CopierLogs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PageArmee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PageArmee
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attaquer
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attaquer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-input-jinputidunite-ligne-45" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. input $j("input[id^=unite]") (ligne 45)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-click-jo_synchro-ligne-95" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. click $j("#o_synchro") (ligne 95)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-click-jo_sonder-ligne-101" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. click $j("#o_sonder") (ligne 101)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-input-spin-jo_floodtdca-ligne-157" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. input spin $j("#o_floodTDCA") (ligne 157)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-input-spin-jo_floodtdcb-ligne-162" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. input spin $j("#o_floodTDCB") (ligne 162)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-input-spin-jo_floodantisonde-ligne-167" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. input spin $j("#o_floodAntiSonde") (ligne 167)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-click-jo_lanceflood-ligne-172" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. click $j("#o_lanceFlood") (ligne 172)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-click-jo_ajouteattaque-ligne-173" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. click $j("#o_ajouteAttaque") (ligne 173)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-click-jo_supprimeattaque-ligne-174" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. click $j("#o_supprimeAttaque") (ligne 174)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-input-spin-jo_attaque-nbattaque-ligne-246" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. input spin $j("#o_attaque" + nbAttaque) (ligne 246)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-change-jinputnameo_suppattaque-ligne-249" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. change $j("input[name='o_suppAttaque']") (ligne 249)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Commerce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commerce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Construction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Construction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Description/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Laboratoire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboratoire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Messagerie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Messagerie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Profil/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Reine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Ressource/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ressource
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-input-jinputidunite-ligne-45" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. input $j("input[id^=unite]") (ligne 45)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-click-jo_synchro-ligne-95" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. click $j("#o_synchro") (ligne 95)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-click-jo_sonder-ligne-101" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. click $j("#o_sonder") (ligne 101)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-input-spin-jo_floodtdca-ligne-157" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. input spin $j("#o_floodTDCA") (ligne 157)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-input-spin-jo_floodtdcb-ligne-162" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. input spin $j("#o_floodTDCB") (ligne 162)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-input-spin-jo_floodantisonde-ligne-167" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. input spin $j("#o_floodAntiSonde") (ligne 167)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-click-jo_lanceflood-ligne-172" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. click $j("#o_lanceFlood") (ligne 172)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-click-jo_ajouteattaque-ligne-173" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. click $j("#o_ajouteAttaque") (ligne 173)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-click-jo_supprimeattaque-ligne-174" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. click $j("#o_supprimeAttaque") (ligne 174)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-input-spin-jo_attaque-nbattaque-ligne-246" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. input spin $j("#o_attaque" + nbAttaque) (ligne 246)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-change-jinputnameo_suppattaque-ligne-249" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. change $j("input[name='o_suppAttaque']") (ligne 249)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="flux-dinteractions-attaquer">Flux d'interactions — <code>Attaquer</code><a class="headerlink" href="#flux-dinteractions-attaquer" title="Permanent link">&para;</a></h1>
+<p><strong>Source :</strong> <code>js/class/page/Attaquer.js</code><br />
+<strong>Profondeur maximale :</strong> <code>MAX_DEPTH = 3</code></p>
+<h2 id="1-input-jinputidunite-ligne-45">1. input $j("input[id^=unite]") (ligne 45)<a class="headerlink" href="#1-input-jinputidunite-ligne-45" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Événement :</strong> <code>input</code> sur <code>$j("input[id^=unite]")</code></li>
+<li><strong>Sécurisé (<code>onActionSecurisee</code>) :</strong> Non</li>
+<li><strong>Enregistré dans :</strong> <code>Attaquer.chargerDonnees()</code></li>
+</ul>
+<pre class="mermaid"><code>flowchart TD
+    subgraph ROOTSG_3["Attaquer.handler_1(e)"]
+        START_1(["Entrée : input $j('input(id^=unite)')"])
+    subgraph SG_4["Attaquer.#majStatistique(armee = null)"]
+        ENT_5(["Entrée Attaquer.#majStatistique"])
+    C_7["await monProfilJoueur.lire"]
+    ENT_5 --&gt; C_7
+    subgraph SG_8["Attaquer.#extraitArmee()"]
+        ENT_9(["Entrée Attaquer.#extraitArmee"])
+    C_11["numeral(...).value"]
+    ENT_9 --&gt; C_11
+    OUT_12(["return unites"])
+    C_11 --&gt; OUT_12
+        RET_10(["Sortie Attaquer.#extraitArmee"])
+        OUT_12 --&gt; RET_10
+    end
+    C_7 --&gt; ENT_9
+    subgraph SG_13["Armee.constructor(parametres = ())"]
+        ENT_14(["Entrée Armee.constructor"])
+    C_16["new Array(15).fill"]
+    ENT_14 --&gt; C_16
+    C_17["parametres.hasOwnProperty"]
+    C_16 --&gt; C_17
+    IF_18{"if (parametres.hasOwnProperty('unite'))"}
+    C_17 --&gt; IF_18
+    JOIN_19(( ))
+    THEN_20["branche oui"]
+    IF_18 --&gt;|oui| THEN_20
+    LOOP_21[/"for (i &amp;lt; 15)"/]
+    THEN_20 --&gt; LOOP_21
+    C_22["parametres.unite.hasOwnProperty"]
+    LOOP_21 --&gt; C_22
+    IF_23{"if (parametres.unite.hasOwnProperty(NOM_UNITE(i)))"}
+    C_22 --&gt; IF_23
+    JOIN_24(( ))
+    IF_23 --&gt;|oui| JOIN_24
+    IF_23 --&gt;|non| JOIN_24
+    JOIN_24 -.-&gt;|itération suivante| LOOP_21
+    LOOP_21 --&gt; JOIN_19
+    IF_18 --&gt;|non| JOIN_19
+        RET_15(["Sortie Armee.constructor"])
+        JOIN_19 --&gt; RET_15
+    end
+    RET_10 --&gt; ENT_14
+    C_25["tmp.getBaseVie"]
+    RET_15 --&gt; C_25
+    C_26["tmp.getTotalVie"]
+    C_25 --&gt; C_26
+    C_27["tmp.getBaseAtt"]
+    C_26 --&gt; C_27
+    C_28["tmp.getTotalAtt"]
+    C_27 --&gt; C_28
+    C_29["tmp.getBaseDef"]
+    C_28 --&gt; C_29
+    C_30["tmp.getTotalDef"]
+    C_29 --&gt; C_30
+    C_31["tmp.getSommeUnite"]
+    C_30 --&gt; C_31
+    C_32["$j(...).tooltip"]
+    C_31 --&gt; C_32
+    C_33["$j(...).tooltip(...).tooltip"]
+    C_32 --&gt; C_33
+    C_34["e.stopImmediatePropagation"]
+    C_33 --&gt; C_34
+    C_35["$j(...).on"]
+    C_34 --&gt; C_35
+        RET_6(["Sortie Attaquer.#majStatistique"])
+        C_35 --&gt; RET_6
+    end
+    START_1 --&gt; ENT_5
+        END_2(["Fin : handler_1"])
+        RET_6 --&gt; END_2
+    end</code></pre>
+<h2 id="2-click-jo_synchro-ligne-95">2. click $j("#o_synchro") (ligne 95)<a class="headerlink" href="#2-click-jo_synchro-ligne-95" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Événement :</strong> <code>click</code> sur <code>$j("#o_synchro")</code></li>
+<li><strong>Sécurisé (<code>onActionSecurisee</code>) :</strong> Non</li>
+<li><strong>Enregistré dans :</strong> <code>Attaquer.ajouterOption()</code></li>
+</ul>
+<pre class="mermaid"><code>flowchart TD
+    subgraph ROOTSG_3["Attaquer.handler_2(e)"]
+        START_1(["Entrée : click $j('#o_synchro')"])
+    C_4["e.preventDefault"]
+    START_1 --&gt; C_4
+    C_5["this._cible.attenteSynchro"]
+    C_4 --&gt; C_5
+    subgraph SG_6["Attaquer.#lancerSynchro(attente)"]
+        ENT_7(["Entrée Attaquer.#lancerSynchro"])
+    subgraph SG_9["Utils.decreaseTime(time, id)"]
+        ENT_10(["Entrée Utils.decreaseTime"])
+    C_12["this.intToTime (profondeur max)"]
+    ENT_10 --&gt; C_12
+    IF_13{"if (time &amp;gt; 0)"}
+    C_12 --&gt; IF_13
+    JOIN_14(( ))
+    THEN_15["branche oui"]
+    IF_13 --&gt;|oui| THEN_15
+    C_16["Utils.decreaseTime (profondeur max)"]
+    THEN_15 --&gt; C_16
+    C_16 --&gt; JOIN_14
+    IF_13 --&gt;|non| JOIN_14
+        RET_11(["Sortie Utils.decreaseTime"])
+        JOIN_14 --&gt; RET_11
+    end
+    ENT_7 --&gt; ENT_10
+    C_17["$j(...).click"]
+    RET_11 --&gt; C_17
+        RET_8(["Sortie Attaquer.#lancerSynchro"])
+        C_17 --&gt; RET_8
+    end
+    C_5 --&gt; ENT_7
+    OUT_18(["return false"])
+    RET_8 --&gt; OUT_18
+        END_2(["Fin : handler_2"])
+        OUT_18 --&gt; END_2
+    end</code></pre>
+<h2 id="3-click-jo_sonder-ligne-101">3. click $j("#o_sonder") (ligne 101)<a class="headerlink" href="#3-click-jo_sonder-ligne-101" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Événement :</strong> <code>click</code> sur <code>$j("#o_sonder")</code></li>
+<li><strong>Sécurisé (<code>onActionSecurisee</code>) :</strong> Non</li>
+<li><strong>Enregistré dans :</strong> <code>Attaquer.ajouterOption()</code></li>
+</ul>
+<pre class="mermaid"><code>flowchart TD
+    subgraph ROOTSG_3["Attaquer.handler_3(e)"]
+        START_1(["Entrée : click $j('#o_sonder')"])
+    C_4["e.preventDefault"]
+    START_1 --&gt; C_4
+    LOOP_5[/"for (i &amp;lt; 15)"/]
+    C_4 --&gt; LOOP_5
+    IF_6{"if ($j('#unite' + i).length)"}
+    LOOP_5 --&gt; IF_6
+    JOIN_7(( ))
+    IF_6 --&gt;|oui| JOIN_7
+    IF_6 --&gt;|non| JOIN_7
+    JOIN_7 -.-&gt;|itération suivante| LOOP_5
+    C_8["this._cible.attenteSynchro"]
+    LOOP_5 --&gt; C_8
+    subgraph SG_9["Attaquer.#lancerSynchro(attente)"]
+        ENT_10(["Entrée Attaquer.#lancerSynchro"])
+    subgraph SG_12["Utils.decreaseTime(time, id)"]
+        ENT_13(["Entrée Utils.decreaseTime"])
+    C_15["this.intToTime (profondeur max)"]
+    ENT_13 --&gt; C_15
+    IF_16{"if (time &amp;gt; 0)"}
+    C_15 --&gt; IF_16
+    JOIN_17(( ))
+    THEN_18["branche oui"]
+    IF_16 --&gt;|oui| THEN_18
+    C_19["Utils.decreaseTime (profondeur max)"]
+    THEN_18 --&gt; C_19
+    C_19 --&gt; JOIN_17
+    IF_16 --&gt;|non| JOIN_17
+        RET_14(["Sortie Utils.decreaseTime"])
+        JOIN_17 --&gt; RET_14
+    end
+    ENT_10 --&gt; ENT_13
+    C_20["$j(...).click"]
+    RET_14 --&gt; C_20
+        RET_11(["Sortie Attaquer.#lancerSynchro"])
+        C_20 --&gt; RET_11
+    end
+    C_8 --&gt; ENT_10
+    OUT_21(["return false"])
+    RET_11 --&gt; OUT_21
+        END_2(["Fin : handler_3"])
+        OUT_21 --&gt; END_2
+    end</code></pre>
+<h2 id="4-input-spin-jo_floodtdca-ligne-157">4. input spin $j("#o_floodTDCA") (ligne 157)<a class="headerlink" href="#4-input-spin-jo_floodtdca-ligne-157" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Événement :</strong> <code>input spin</code> sur <code>$j("#o_floodTDCA")</code></li>
+<li><strong>Sécurisé (<code>onActionSecurisee</code>) :</strong> Non</li>
+<li><strong>Enregistré dans :</strong> <code>Attaquer.formulaireFlood()</code></li>
+</ul>
+<pre class="mermaid"><code>flowchart TD
+    subgraph ROOTSG_3["Attaquer.handler_4(e)"]
+        START_1(["Entrée : input spin $j('#o_floodTDCA')"])
+    C_4["$j(...).spinner"]
+    START_1 --&gt; C_4
+    C_5["$j(...).spinner"]
+    C_4 --&gt; C_5
+    C_6["$j(...).spinner"]
+    C_5 --&gt; C_6
+    C_7["$j(...).spinner"]
+    C_6 --&gt; C_7
+    subgraph SG_8["Attaquer.#preparerFlood(tdcAtt, tdcCible, bRecup = false)"]
+        ENT_9(["Entrée Attaquer.#preparerFlood"])
+    IF_11{"if (tdcCible &amp;gt;= (tdcAtt * 0.5) &amp;&amp; tdcCible &amp;lt;= (tdcA..."}
+    ENT_9 --&gt; IF_11
+    JOIN_12(( ))
+    THEN_13["branche oui"]
+    IF_11 --&gt;|oui| THEN_13
+    C_14["$j(...).spinner"]
+    THEN_13 --&gt; C_14
+    IF_15{"if (bRecup || methode == '0')"}
+    C_14 --&gt; IF_15
+    JOIN_16(( ))
+    THEN_17["branche oui"]
+    IF_15 --&gt;|oui| THEN_17
+    LOOP_18[/"for (i &amp;lt; this._nbAttaque)"/]
+    THEN_17 --&gt; LOOP_18
+    IF_19{"if ($j('#o_attaque' + i).length)"}
+    LOOP_18 --&gt; IF_19
+    JOIN_20(( ))
+    THEN_21["branche oui"]
+    IF_19 --&gt;|oui| THEN_21
+    C_22["$j(...).spinner"]
+    THEN_21 --&gt; C_22
+    C_22 --&gt; JOIN_20
+    IF_19 --&gt;|non| JOIN_20
+    JOIN_20 -.-&gt;|itération suivante| LOOP_18
+    LOOP_18 --&gt; JOIN_16
+    IF_15 --&gt;|non| JOIN_16
+    C_23["$j(...).spinner"]
+    JOIN_16 --&gt; C_23
+    C_24["this._armee.simulerFlood"]
+    C_23 --&gt; C_24
+    IF_25{"if (simulation(0))"}
+    C_24 --&gt; IF_25
+    JOIN_26(( ))
+    IF_25 --&gt;|oui| JOIN_26
+    IF_25 --&gt;|non| JOIN_26
+    LOOP_27[/"for (i &amp;lt; simulation.length)"/]
+    JOIN_26 --&gt; LOOP_27
+    IF_28{"if (!$j('#o_attaque' + i).length)"}
+    LOOP_27 --&gt; IF_28
+    JOIN_29(( ))
+    THEN_30["branche oui"]
+    IF_28 --&gt;|oui| THEN_30
+    subgraph SG_31["Attaquer.#ajouterAttaque()"]
+        ENT_32(["Entrée Attaquer.#ajouterAttaque"])
+    IF_34{"if (nbAttaque &amp;gt;= this._nbAttaque)"}
+    ENT_32 --&gt; IF_34
+    JOIN_35(( ))
+    THEN_36["branche oui"]
+    IF_34 --&gt;|oui| THEN_36
+    C_37["$j.toast"]
+    THEN_36 --&gt; C_37
+    C_37 --&gt; JOIN_35
+    ELSE_38["branche non"]
+    IF_34 --&gt;|non| ELSE_38
+    C_39["await this._cible.lire (profondeur max)"]
+    ELSE_38 --&gt; C_39
+    C_40["$j(...).spinner"]
+    C_39 --&gt; C_40
+    IF_41{"if (methode == '2' || methode == '3')"}
+    C_40 --&gt; IF_41
+    JOIN_42(( ))
+    THEN_43["branche oui"]
+    IF_41 --&gt;|oui| THEN_43
+    C_44["$j(...).spinner"]
+    THEN_43 --&gt; C_44
+    C_45["$j(...).spinner"]
+    C_44 --&gt; C_45
+    C_46["await this.#preparerFlood (profondeur max)"]
+    C_45 --&gt; C_46
+    C_46 --&gt; JOIN_42
+    IF_41 --&gt;|non| JOIN_42
+    JOIN_42 --&gt; JOIN_35
+        RET_33(["Sortie Attaquer.#ajouterAttaque"])
+        JOIN_35 --&gt; RET_33
+    end
+    THEN_30 --&gt;|await| ENT_32
+    RET_33 --&gt; JOIN_29
+    IF_28 --&gt;|non| JOIN_29
+    C_47["$j(...).spinner"]
+    JOIN_29 --&gt; C_47
+    IF_48{"if (tdcCible &amp;gt;= (tdcAtt * 0.5))"}
+    C_47 --&gt; IF_48
+    JOIN_49(( ))
+    IF_48 --&gt;|oui| JOIN_49
+    IF_48 --&gt;|non| JOIN_49
+    JOIN_49 -.-&gt;|itération suivante| LOOP_27
+    LOOP_50[/"for (i &amp;lt; $j('#o_simulationFlood tr').length - 3)"/]
+    LOOP_27 --&gt; LOOP_50
+    subgraph SG_51["Attaquer.#supprimerAttaque()"]
+        ENT_52(["Entrée Attaquer.#supprimerAttaque"])
+    IF_54{"if (nbAttaque == 1)"}
+    ENT_52 --&gt; IF_54
+    JOIN_55(( ))
+    THEN_56["branche oui"]
+    IF_54 --&gt;|oui| THEN_56
+    C_57["$j.toast"]
+    THEN_56 --&gt; C_57
+    C_57 --&gt; JOIN_55
+    IF_54 --&gt;|non| JOIN_55
+        RET_53(["Sortie Attaquer.#supprimerAttaque"])
+        JOIN_55 --&gt; RET_53
+    end
+    LOOP_50 --&gt; ENT_52
+    RET_53 -.-&gt;|itération suivante| LOOP_50
+    LOOP_50 --&gt; JOIN_12
+    IF_11 --&gt;|non| JOIN_12
+        RET_10(["Sortie Attaquer.#preparerFlood"])
+        JOIN_12 --&gt; RET_10
+    end
+    C_7 --&gt;|await| ENT_9
+        END_2(["Fin : handler_4"])
+        RET_10 --&gt; END_2
+    end</code></pre>
+<h2 id="5-input-spin-jo_floodtdcb-ligne-162">5. input spin $j("#o_floodTDCB") (ligne 162)<a class="headerlink" href="#5-input-spin-jo_floodtdcb-ligne-162" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Événement :</strong> <code>input spin</code> sur <code>$j("#o_floodTDCB")</code></li>
+<li><strong>Sécurisé (<code>onActionSecurisee</code>) :</strong> Non</li>
+<li><strong>Enregistré dans :</strong> <code>Attaquer.formulaireFlood()</code></li>
+</ul>
+<pre class="mermaid"><code>flowchart TD
+    subgraph ROOTSG_3["Attaquer.handler_5(e)"]
+        START_1(["Entrée : input spin $j('#o_floodTDCB')"])
+    C_4["$j(...).spinner"]
+    START_1 --&gt; C_4
+    C_5["$j(...).spinner"]
+    C_4 --&gt; C_5
+    C_6["$j(...).spinner"]
+    C_5 --&gt; C_6
+    C_7["$j(...).spinner"]
+    C_6 --&gt; C_7
+    subgraph SG_8["Attaquer.#preparerFlood(tdcAtt, tdcCible, bRecup = false)"]
+        ENT_9(["Entrée Attaquer.#preparerFlood"])
+    IF_11{"if (tdcCible &amp;gt;= (tdcAtt * 0.5) &amp;&amp; tdcCible &amp;lt;= (tdcA..."}
+    ENT_9 --&gt; IF_11
+    JOIN_12(( ))
+    THEN_13["branche oui"]
+    IF_11 --&gt;|oui| THEN_13
+    C_14["$j(...).spinner"]
+    THEN_13 --&gt; C_14
+    IF_15{"if (bRecup || methode == '0')"}
+    C_14 --&gt; IF_15
+    JOIN_16(( ))
+    THEN_17["branche oui"]
+    IF_15 --&gt;|oui| THEN_17
+    LOOP_18[/"for (i &amp;lt; this._nbAttaque)"/]
+    THEN_17 --&gt; LOOP_18
+    IF_19{"if ($j('#o_attaque' + i).length)"}
+    LOOP_18 --&gt; IF_19
+    JOIN_20(( ))
+    THEN_21["branche oui"]
+    IF_19 --&gt;|oui| THEN_21
+    C_22["$j(...).spinner"]
+    THEN_21 --&gt; C_22
+    C_22 --&gt; JOIN_20
+    IF_19 --&gt;|non| JOIN_20
+    JOIN_20 -.-&gt;|itération suivante| LOOP_18
+    LOOP_18 --&gt; JOIN_16
+    IF_15 --&gt;|non| JOIN_16
+    C_23["$j(...).spinner"]
+    JOIN_16 --&gt; C_23
+    C_24["this._armee.simulerFlood"]
+    C_23 --&gt; C_24
+    IF_25{"if (simulation(0))"}
+    C_24 --&gt; IF_25
+    JOIN_26(( ))
+    IF_25 --&gt;|oui| JOIN_26
+    IF_25 --&gt;|non| JOIN_26
+    LOOP_27[/"for (i &amp;lt; simulation.length)"/]
+    JOIN_26 --&gt; LOOP_27
+    IF_28{"if (!$j('#o_attaque' + i).length)"}
+    LOOP_27 --&gt; IF_28
+    JOIN_29(( ))
+    THEN_30["branche oui"]
+    IF_28 --&gt;|oui| THEN_30
+    subgraph SG_31["Attaquer.#ajouterAttaque()"]
+        ENT_32(["Entrée Attaquer.#ajouterAttaque"])
+    IF_34{"if (nbAttaque &amp;gt;= this._nbAttaque)"}
+    ENT_32 --&gt; IF_34
+    JOIN_35(( ))
+    THEN_36["branche oui"]
+    IF_34 --&gt;|oui| THEN_36
+    C_37["$j.toast"]
+    THEN_36 --&gt; C_37
+    C_37 --&gt; JOIN_35
+    ELSE_38["branche non"]
+    IF_34 --&gt;|non| ELSE_38
+    C_39["await this._cible.lire (profondeur max)"]
+    ELSE_38 --&gt; C_39
+    C_40["$j(...).spinner"]
+    C_39 --&gt; C_40
+    IF_41{"if (methode == '2' || methode == '3')"}
+    C_40 --&gt; IF_41
+    JOIN_42(( ))
+    THEN_43["branche oui"]
+    IF_41 --&gt;|oui| THEN_43
+    C_44["$j(...).spinner"]
+    THEN_43 --&gt; C_44
+    C_45["$j(...).spinner"]
+    C_44 --&gt; C_45
+    C_46["await this.#preparerFlood (profondeur max)"]
+    C_45 --&gt; C_46
+    C_46 --&gt; JOIN_42
+    IF_41 --&gt;|non| JOIN_42
+    JOIN_42 --&gt; JOIN_35
+        RET_33(["Sortie Attaquer.#ajouterAttaque"])
+        JOIN_35 --&gt; RET_33
+    end
+    THEN_30 --&gt;|await| ENT_32
+    RET_33 --&gt; JOIN_29
+    IF_28 --&gt;|non| JOIN_29
+    C_47["$j(...).spinner"]
+    JOIN_29 --&gt; C_47
+    IF_48{"if (tdcCible &amp;gt;= (tdcAtt * 0.5))"}
+    C_47 --&gt; IF_48
+    JOIN_49(( ))
+    IF_48 --&gt;|oui| JOIN_49
+    IF_48 --&gt;|non| JOIN_49
+    JOIN_49 -.-&gt;|itération suivante| LOOP_27
+    LOOP_50[/"for (i &amp;lt; $j('#o_simulationFlood tr').length - 3)"/]
+    LOOP_27 --&gt; LOOP_50
+    subgraph SG_51["Attaquer.#supprimerAttaque()"]
+        ENT_52(["Entrée Attaquer.#supprimerAttaque"])
+    IF_54{"if (nbAttaque == 1)"}
+    ENT_52 --&gt; IF_54
+    JOIN_55(( ))
+    THEN_56["branche oui"]
+    IF_54 --&gt;|oui| THEN_56
+    C_57["$j.toast"]
+    THEN_56 --&gt; C_57
+    C_57 --&gt; JOIN_55
+    IF_54 --&gt;|non| JOIN_55
+        RET_53(["Sortie Attaquer.#supprimerAttaque"])
+        JOIN_55 --&gt; RET_53
+    end
+    LOOP_50 --&gt; ENT_52
+    RET_53 -.-&gt;|itération suivante| LOOP_50
+    LOOP_50 --&gt; JOIN_12
+    IF_11 --&gt;|non| JOIN_12
+        RET_10(["Sortie Attaquer.#preparerFlood"])
+        JOIN_12 --&gt; RET_10
+    end
+    C_7 --&gt;|await| ENT_9
+        END_2(["Fin : handler_5"])
+        RET_10 --&gt; END_2
+    end</code></pre>
+<h2 id="6-input-spin-jo_floodantisonde-ligne-167">6. input spin $j("#o_floodAntiSonde") (ligne 167)<a class="headerlink" href="#6-input-spin-jo_floodantisonde-ligne-167" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Événement :</strong> <code>input spin</code> sur <code>$j("#o_floodAntiSonde")</code></li>
+<li><strong>Sécurisé (<code>onActionSecurisee</code>) :</strong> Non</li>
+<li><strong>Enregistré dans :</strong> <code>Attaquer.formulaireFlood()</code></li>
+</ul>
+<pre class="mermaid"><code>flowchart TD
+    subgraph ROOTSG_3["Attaquer.handler_6(e)"]
+        START_1(["Entrée : input spin $j('#o_floodAntiSonde')"])
+    C_4["$j(...).spinner"]
+    START_1 --&gt; C_4
+    C_5["$j(...).spinner"]
+    C_4 --&gt; C_5
+    C_6["$j(...).spinner"]
+    C_5 --&gt; C_6
+    C_7["$j(...).spinner"]
+    C_6 --&gt; C_7
+    subgraph SG_8["Attaquer.#preparerFlood(tdcAtt, tdcCible, bRecup = false)"]
+        ENT_9(["Entrée Attaquer.#preparerFlood"])
+    IF_11{"if (tdcCible &amp;gt;= (tdcAtt * 0.5) &amp;&amp; tdcCible &amp;lt;= (tdcA..."}
+    ENT_9 --&gt; IF_11
+    JOIN_12(( ))
+    THEN_13["branche oui"]
+    IF_11 --&gt;|oui| THEN_13
+    C_14["$j(...).spinner"]
+    THEN_13 --&gt; C_14
+    IF_15{"if (bRecup || methode == '0')"}
+    C_14 --&gt; IF_15
+    JOIN_16(( ))
+    THEN_17["branche oui"]
+    IF_15 --&gt;|oui| THEN_17
+    LOOP_18[/"for (i &amp;lt; this._nbAttaque)"/]
+    THEN_17 --&gt; LOOP_18
+    IF_19{"if ($j('#o_attaque' + i).length)"}
+    LOOP_18 --&gt; IF_19
+    JOIN_20(( ))
+    THEN_21["branche oui"]
+    IF_19 --&gt;|oui| THEN_21
+    C_22["$j(...).spinner"]
+    THEN_21 --&gt; C_22
+    C_22 --&gt; JOIN_20
+    IF_19 --&gt;|non| JOIN_20
+    JOIN_20 -.-&gt;|itération suivante| LOOP_18
+    LOOP_18 --&gt; JOIN_16
+    IF_15 --&gt;|non| JOIN_16
+    C_23["$j(...).spinner"]
+    JOIN_16 --&gt; C_23
+    C_24["this._armee.simulerFlood"]
+    C_23 --&gt; C_24
+    IF_25{"if (simulation(0))"}
+    C_24 --&gt; IF_25
+    JOIN_26(( ))
+    IF_25 --&gt;|oui| JOIN_26
+    IF_25 --&gt;|non| JOIN_26
+    LOOP_27[/"for (i &amp;lt; simulation.length)"/]
+    JOIN_26 --&gt; LOOP_27
+    IF_28{"if (!$j('#o_attaque' + i).length)"}
+    LOOP_27 --&gt; IF_28
+    JOIN_29(( ))
+    THEN_30["branche oui"]
+    IF_28 --&gt;|oui| THEN_30
+    subgraph SG_31["Attaquer.#ajouterAttaque()"]
+        ENT_32(["Entrée Attaquer.#ajouterAttaque"])
+    IF_34{"if (nbAttaque &amp;gt;= this._nbAttaque)"}
+    ENT_32 --&gt; IF_34
+    JOIN_35(( ))
+    THEN_36["branche oui"]
+    IF_34 --&gt;|oui| THEN_36
+    C_37["$j.toast"]
+    THEN_36 --&gt; C_37
+    C_37 --&gt; JOIN_35
+    ELSE_38["branche non"]
+    IF_34 --&gt;|non| ELSE_38
+    C_39["await this._cible.lire (profondeur max)"]
+    ELSE_38 --&gt; C_39
+    C_40["$j(...).spinner"]
+    C_39 --&gt; C_40
+    IF_41{"if (methode == '2' || methode == '3')"}
+    C_40 --&gt; IF_41
+    JOIN_42(( ))
+    THEN_43["branche oui"]
+    IF_41 --&gt;|oui| THEN_43
+    C_44["$j(...).spinner"]
+    THEN_43 --&gt; C_44
+    C_45["$j(...).spinner"]
+    C_44 --&gt; C_45
+    C_46["await this.#preparerFlood (profondeur max)"]
+    C_45 --&gt; C_46
+    C_46 --&gt; JOIN_42
+    IF_41 --&gt;|non| JOIN_42
+    JOIN_42 --&gt; JOIN_35
+        RET_33(["Sortie Attaquer.#ajouterAttaque"])
+        JOIN_35 --&gt; RET_33
+    end
+    THEN_30 --&gt;|await| ENT_32
+    RET_33 --&gt; JOIN_29
+    IF_28 --&gt;|non| JOIN_29
+    C_47["$j(...).spinner"]
+    JOIN_29 --&gt; C_47
+    IF_48{"if (tdcCible &amp;gt;= (tdcAtt * 0.5))"}
+    C_47 --&gt; IF_48
+    JOIN_49(( ))
+    IF_48 --&gt;|oui| JOIN_49
+    IF_48 --&gt;|non| JOIN_49
+    JOIN_49 -.-&gt;|itération suivante| LOOP_27
+    LOOP_50[/"for (i &amp;lt; $j('#o_simulationFlood tr').length - 3)"/]
+    LOOP_27 --&gt; LOOP_50
+    subgraph SG_51["Attaquer.#supprimerAttaque()"]
+        ENT_52(["Entrée Attaquer.#supprimerAttaque"])
+    IF_54{"if (nbAttaque == 1)"}
+    ENT_52 --&gt; IF_54
+    JOIN_55(( ))
+    THEN_56["branche oui"]
+    IF_54 --&gt;|oui| THEN_56
+    C_57["$j.toast"]
+    THEN_56 --&gt; C_57
+    C_57 --&gt; JOIN_55
+    IF_54 --&gt;|non| JOIN_55
+        RET_53(["Sortie Attaquer.#supprimerAttaque"])
+        JOIN_55 --&gt; RET_53
+    end
+    LOOP_50 --&gt; ENT_52
+    RET_53 -.-&gt;|itération suivante| LOOP_50
+    LOOP_50 --&gt; JOIN_12
+    IF_11 --&gt;|non| JOIN_12
+        RET_10(["Sortie Attaquer.#preparerFlood"])
+        JOIN_12 --&gt; RET_10
+    end
+    C_7 --&gt;|await| ENT_9
+        END_2(["Fin : handler_6"])
+        RET_10 --&gt; END_2
+    end</code></pre>
+<h2 id="7-click-jo_lanceflood-ligne-172">7. click $j("#o_lanceFlood") (ligne 172)<a class="headerlink" href="#7-click-jo_lanceflood-ligne-172" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Événement :</strong> <code>click</code> sur <code>$j("#o_lanceFlood")</code></li>
+<li><strong>Sécurisé (<code>onActionSecurisee</code>) :</strong> Non</li>
+<li><strong>Enregistré dans :</strong> <code>Attaquer.formulaireFlood()</code></li>
+</ul>
+<pre class="mermaid"><code>flowchart TD
+    subgraph ROOTSG_3["Attaquer.handler_7(e)"]
+        START_1(["Entrée : click $j('#o_lanceFlood')"])
+    C_4["await this._cible.lire"]
+    START_1 --&gt; C_4
+    C_5["this._armee.envoyerFlood"]
+    C_4 --&gt; C_5
+        END_2(["Fin : handler_7"])
+        C_5 --&gt; END_2
+    end</code></pre>
+<h2 id="8-click-jo_ajouteattaque-ligne-173">8. click $j("#o_ajouteAttaque") (ligne 173)<a class="headerlink" href="#8-click-jo_ajouteattaque-ligne-173" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Événement :</strong> <code>click</code> sur <code>$j("#o_ajouteAttaque")</code></li>
+<li><strong>Sécurisé (<code>onActionSecurisee</code>) :</strong> Non</li>
+<li><strong>Enregistré dans :</strong> <code>Attaquer.formulaireFlood()</code></li>
+</ul>
+<pre class="mermaid"><code>flowchart TD
+    subgraph ROOTSG_3["Attaquer.handler_8(e)"]
+        START_1(["Entrée : click $j('#o_ajouteAttaque')"])
+    subgraph SG_4["Attaquer.#ajouterAttaque()"]
+        ENT_5(["Entrée Attaquer.#ajouterAttaque"])
+    IF_7{"if (nbAttaque &amp;gt;= this._nbAttaque)"}
+    ENT_5 --&gt; IF_7
+    JOIN_8(( ))
+    THEN_9["branche oui"]
+    IF_7 --&gt;|oui| THEN_9
+    C_10["$j.toast"]
+    THEN_9 --&gt; C_10
+    C_10 --&gt; JOIN_8
+    ELSE_11["branche non"]
+    IF_7 --&gt;|non| ELSE_11
+    subgraph SG_12["Joueur.lire(noms = 'tout', peutVoirDonneesRestreintes = true)"]
+        ENT_13(["Entrée Joueur.lire"])
+    C_15["Utils.normaliser (profondeur max)"]
+    ENT_13 --&gt; C_15
+    IF_16{"if (typeof noms === 'string' &amp;&amp; !motsClesNormalises.inclu..."}
+    C_15 --&gt; IF_16
+    JOIN_17(( ))
+    THEN_18["branche oui"]
+    IF_16 --&gt;|oui| THEN_18
+    C_19["this.#resoudreDonnee (profondeur max)"]
+    THEN_18 --&gt; C_19
+    IF_20{"if (!donnee)"}
+    C_19 --&gt; IF_20
+    JOIN_21(( ))
+    THEN_22["branche oui"]
+    IF_20 --&gt;|oui| THEN_22
+    OUT_23(["return null"])
+    THEN_22 --&gt; OUT_23
+    OUT_23 --&gt; JOIN_21
+    IF_20 --&gt;|non| JOIN_21
+    C_24["await donnee.lire"]
+    JOIN_21 --&gt; C_24
+    OUT_25(["return await donnee.lire(peutVoirDonneesRestreintes)"])
+    C_24 --&gt; OUT_25
+    OUT_25 --&gt; JOIN_17
+    IF_16 --&gt;|non| JOIN_17
+    IF_26{"if (Array.isArray(noms))"}
+    JOIN_17 --&gt; IF_26
+    JOIN_27(( ))
+    IF_26 --&gt;|oui| JOIN_27
+    IF_26 --&gt;|non| JOIN_27
+    C_28["Utils.normaliser (profondeur max)"]
+    JOIN_27 --&gt; C_28
+    C_29["p.constructor.getDernierNom"]
+    C_28 --&gt; C_29
+    C_30["attribut.estCalcule"]
+    C_29 --&gt; C_30
+    C_31["attribut.constructor.getDernierNom"]
+    C_30 --&gt; C_31
+    C_32["this.#resoudreDonnee (profondeur max)"]
+    C_31 --&gt; C_32
+    LOOP_33[/"for (const ( nom, donnee ) of entrees)"/]
+    C_32 --&gt; LOOP_33
+    TRY_34["try"]
+    LOOP_33 --&gt; TRY_34
+    C_35["await donnee.lire"]
+    TRY_34 --&gt; C_35
+    TRYJOIN_36(( ))
+    C_35 --&gt; TRYJOIN_36
+    CATCH_37["catch (erreur)"]
+    TRY_34 -.-&gt;|erreur| CATCH_37
+    IF_38{"if (error instanceof ErreurRestriction)"}
+    CATCH_37 --&gt; IF_38
+    JOIN_39(( ))
+    IF_38 --&gt;|oui| JOIN_39
+    ELSE_40["branche non"]
+    IF_38 --&gt;|non| ELSE_40
+    ERR_41(["throw error"])
+    ELSE_40 -.-&gt; ERR_41
+    ERR_41 --&gt; JOIN_39
+    JOIN_39 --&gt; TRYJOIN_36
+    TRYJOIN_36 -.-&gt;|itération suivante| LOOP_33
+    IF_42{"if (erreursRestriction.length &amp;gt; 0)"}
+    LOOP_33 --&gt; IF_42
+    JOIN_43(( ))
+    THEN_44["branche oui"]
+    IF_42 --&gt;|oui| THEN_44
+    C_45["new ErreurRestriction() (profondeur max)"]
+    THEN_44 --&gt; C_45
+    ERR_46(["throw err"])
+    C_45 -.-&gt; ERR_46
+    ERR_46 --&gt; JOIN_43
+    IF_42 --&gt;|non| JOIN_43
+    OUT_47(["return resultats"])
+    JOIN_43 --&gt; OUT_47
+        RET_14(["Sortie Joueur.lire"])
+        OUT_47 --&gt; RET_14
+    end
+    ELSE_11 --&gt;|await| ENT_13
+    C_48["$j(...).spinner"]
+    RET_14 --&gt; C_48
+    IF_49{"if (methode == '2' || methode == '3')"}
+    C_48 --&gt; IF_49
+    JOIN_50(( ))
+    THEN_51["branche oui"]
+    IF_49 --&gt;|oui| THEN_51
+    C_52["$j(...).spinner"]
+    THEN_51 --&gt; C_52
+    C_53["$j(...).spinner"]
+    C_52 --&gt; C_53
+    subgraph SG_54["Attaquer.#preparerFlood(tdcAtt, tdcCible, bRecup = false)"]
+        ENT_55(["Entrée Attaquer.#preparerFlood"])
+    IF_57{"if (tdcCible &amp;gt;= (tdcAtt * 0.5) &amp;&amp; tdcCible &amp;lt;= (tdcA..."}
+    ENT_55 --&gt; IF_57
+    JOIN_58(( ))
+    THEN_59["branche oui"]
+    IF_57 --&gt;|oui| THEN_59
+    C_60["$j(...).spinner"]
+    THEN_59 --&gt; C_60
+    IF_61{"if (bRecup || methode == '0')"}
+    C_60 --&gt; IF_61
+    JOIN_62(( ))
+    THEN_63["branche oui"]
+    IF_61 --&gt;|oui| THEN_63
+    LOOP_64[/"for (i &amp;lt; this._nbAttaque)"/]
+    THEN_63 --&gt; LOOP_64
+    IF_65{"if ($j('#o_attaque' + i).length)"}
+    LOOP_64 --&gt; IF_65
+    JOIN_66(( ))
+    THEN_67["branche oui"]
+    IF_65 --&gt;|oui| THEN_67
+    C_68["$j(...).spinner"]
+    THEN_67 --&gt; C_68
+    C_68 --&gt; JOIN_66
+    IF_65 --&gt;|non| JOIN_66
+    JOIN_66 -.-&gt;|itération suivante| LOOP_64
+    LOOP_64 --&gt; JOIN_62
+    IF_61 --&gt;|non| JOIN_62
+    C_69["$j(...).spinner"]
+    JOIN_62 --&gt; C_69
+    C_70["this._armee.simulerFlood"]
+    C_69 --&gt; C_70
+    IF_71{"if (simulation(0))"}
+    C_70 --&gt; IF_71
+    JOIN_72(( ))
+    IF_71 --&gt;|oui| JOIN_72
+    IF_71 --&gt;|non| JOIN_72
+    LOOP_73[/"for (i &amp;lt; simulation.length)"/]
+    JOIN_72 --&gt; LOOP_73
+    IF_74{"if (!$j('#o_attaque' + i).length)"}
+    LOOP_73 --&gt; IF_74
+    JOIN_75(( ))
+    THEN_76["branche oui"]
+    IF_74 --&gt;|oui| THEN_76
+    C_77["await this.#ajouterAttaque (profondeur max)"]
+    THEN_76 --&gt; C_77
+    C_77 --&gt; JOIN_75
+    IF_74 --&gt;|non| JOIN_75
+    C_78["$j(...).spinner"]
+    JOIN_75 --&gt; C_78
+    IF_79{"if (tdcCible &amp;gt;= (tdcAtt * 0.5))"}
+    C_78 --&gt; IF_79
+    JOIN_80(( ))
+    IF_79 --&gt;|oui| JOIN_80
+    IF_79 --&gt;|non| JOIN_80
+    JOIN_80 -.-&gt;|itération suivante| LOOP_73
+    LOOP_81[/"for (i &amp;lt; $j('#o_simulationFlood tr').length - 3)"/]
+    LOOP_73 --&gt; LOOP_81
+    C_82["this.#supprimerAttaque (profondeur max)"]
+    LOOP_81 --&gt; C_82
+    C_82 -.-&gt;|itération suivante| LOOP_81
+    LOOP_81 --&gt; JOIN_58
+    IF_57 --&gt;|non| JOIN_58
+        RET_56(["Sortie Attaquer.#preparerFlood"])
+        JOIN_58 --&gt; RET_56
+    end
+    C_53 --&gt;|await| ENT_55
+    RET_56 --&gt; JOIN_50
+    IF_49 --&gt;|non| JOIN_50
+    JOIN_50 --&gt; JOIN_8
+        RET_6(["Sortie Attaquer.#ajouterAttaque"])
+        JOIN_8 --&gt; RET_6
+    end
+    START_1 --&gt;|await| ENT_5
+        END_2(["Fin : handler_8"])
+        RET_6 --&gt; END_2
+    end</code></pre>
+<h2 id="9-click-jo_supprimeattaque-ligne-174">9. click $j("#o_supprimeAttaque") (ligne 174)<a class="headerlink" href="#9-click-jo_supprimeattaque-ligne-174" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Événement :</strong> <code>click</code> sur <code>$j("#o_supprimeAttaque")</code></li>
+<li><strong>Sécurisé (<code>onActionSecurisee</code>) :</strong> Non</li>
+<li><strong>Enregistré dans :</strong> <code>Attaquer.formulaireFlood()</code></li>
+</ul>
+<pre class="mermaid"><code>flowchart TD
+    subgraph ROOTSG_3["Attaquer.handler_9(e)"]
+        START_1(["Entrée : click $j('#o_supprimeAttaque')"])
+    subgraph SG_4["Attaquer.#supprimerAttaque()"]
+        ENT_5(["Entrée Attaquer.#supprimerAttaque"])
+    IF_7{"if (nbAttaque == 1)"}
+    ENT_5 --&gt; IF_7
+    JOIN_8(( ))
+    THEN_9["branche oui"]
+    IF_7 --&gt;|oui| THEN_9
+    C_10["$j.toast"]
+    THEN_9 --&gt; C_10
+    C_10 --&gt; JOIN_8
+    IF_7 --&gt;|non| JOIN_8
+        RET_6(["Sortie Attaquer.#supprimerAttaque"])
+        JOIN_8 --&gt; RET_6
+    end
+    START_1 --&gt; ENT_5
+        END_2(["Fin : handler_9"])
+        RET_6 --&gt; END_2
+    end</code></pre>
+<h2 id="10-input-spin-jo_attaque-nbattaque-ligne-246">10. input spin $j("#o_attaque" + nbAttaque) (ligne 246)<a class="headerlink" href="#10-input-spin-jo_attaque-nbattaque-ligne-246" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Événement :</strong> <code>input spin</code> sur <code>$j("#o_attaque" + nbAttaque)</code></li>
+<li><strong>Sécurisé (<code>onActionSecurisee</code>) :</strong> Non</li>
+<li><strong>Enregistré dans :</strong> <code>Attaquer.#ajouterAttaque()</code></li>
+</ul>
+<pre class="mermaid"><code>flowchart TD
+    subgraph ROOTSG_3["Attaquer.handler_10(e)"]
+        START_1(["Entrée : input spin $j('#o_attaque' + nbAttaque)"])
+    C_4["$j(...).spinner"]
+    START_1 --&gt; C_4
+    C_5["$j(...).spinner"]
+    C_4 --&gt; C_5
+    subgraph SG_6["Attaquer.#preparerFlood(tdcAtt, tdcCible, bRecup = false)"]
+        ENT_7(["Entrée Attaquer.#preparerFlood"])
+    IF_9{"if (tdcCible &amp;gt;= (tdcAtt * 0.5) &amp;&amp; tdcCible &amp;lt;= (tdcA..."}
+    ENT_7 --&gt; IF_9
+    JOIN_10(( ))
+    THEN_11["branche oui"]
+    IF_9 --&gt;|oui| THEN_11
+    C_12["$j(...).spinner"]
+    THEN_11 --&gt; C_12
+    IF_13{"if (bRecup || methode == '0')"}
+    C_12 --&gt; IF_13
+    JOIN_14(( ))
+    THEN_15["branche oui"]
+    IF_13 --&gt;|oui| THEN_15
+    LOOP_16[/"for (i &amp;lt; this._nbAttaque)"/]
+    THEN_15 --&gt; LOOP_16
+    IF_17{"if ($j('#o_attaque' + i).length)"}
+    LOOP_16 --&gt; IF_17
+    JOIN_18(( ))
+    THEN_19["branche oui"]
+    IF_17 --&gt;|oui| THEN_19
+    C_20["$j(...).spinner"]
+    THEN_19 --&gt; C_20
+    C_20 --&gt; JOIN_18
+    IF_17 --&gt;|non| JOIN_18
+    JOIN_18 -.-&gt;|itération suivante| LOOP_16
+    LOOP_16 --&gt; JOIN_14
+    IF_13 --&gt;|non| JOIN_14
+    C_21["$j(...).spinner"]
+    JOIN_14 --&gt; C_21
+    C_22["this._armee.simulerFlood"]
+    C_21 --&gt; C_22
+    IF_23{"if (simulation(0))"}
+    C_22 --&gt; IF_23
+    JOIN_24(( ))
+    IF_23 --&gt;|oui| JOIN_24
+    IF_23 --&gt;|non| JOIN_24
+    LOOP_25[/"for (i &amp;lt; simulation.length)"/]
+    JOIN_24 --&gt; LOOP_25
+    IF_26{"if (!$j('#o_attaque' + i).length)"}
+    LOOP_25 --&gt; IF_26
+    JOIN_27(( ))
+    THEN_28["branche oui"]
+    IF_26 --&gt;|oui| THEN_28
+    subgraph SG_29["Attaquer.#ajouterAttaque()"]
+        ENT_30(["Entrée Attaquer.#ajouterAttaque"])
+    IF_32{"if (nbAttaque &amp;gt;= this._nbAttaque)"}
+    ENT_30 --&gt; IF_32
+    JOIN_33(( ))
+    THEN_34["branche oui"]
+    IF_32 --&gt;|oui| THEN_34
+    C_35["$j.toast"]
+    THEN_34 --&gt; C_35
+    C_35 --&gt; JOIN_33
+    ELSE_36["branche non"]
+    IF_32 --&gt;|non| ELSE_36
+    C_37["await this._cible.lire (profondeur max)"]
+    ELSE_36 --&gt; C_37
+    C_38["$j(...).spinner"]
+    C_37 --&gt; C_38
+    IF_39{"if (methode == '2' || methode == '3')"}
+    C_38 --&gt; IF_39
+    JOIN_40(( ))
+    THEN_41["branche oui"]
+    IF_39 --&gt;|oui| THEN_41
+    C_42["$j(...).spinner"]
+    THEN_41 --&gt; C_42
+    C_43["$j(...).spinner"]
+    C_42 --&gt; C_43
+    C_44["await this.#preparerFlood (profondeur max)"]
+    C_43 --&gt; C_44
+    C_44 --&gt; JOIN_40
+    IF_39 --&gt;|non| JOIN_40
+    JOIN_40 --&gt; JOIN_33
+        RET_31(["Sortie Attaquer.#ajouterAttaque"])
+        JOIN_33 --&gt; RET_31
+    end
+    THEN_28 --&gt;|await| ENT_30
+    RET_31 --&gt; JOIN_27
+    IF_26 --&gt;|non| JOIN_27
+    C_45["$j(...).spinner"]
+    JOIN_27 --&gt; C_45
+    IF_46{"if (tdcCible &amp;gt;= (tdcAtt * 0.5))"}
+    C_45 --&gt; IF_46
+    JOIN_47(( ))
+    IF_46 --&gt;|oui| JOIN_47
+    IF_46 --&gt;|non| JOIN_47
+    JOIN_47 -.-&gt;|itération suivante| LOOP_25
+    LOOP_48[/"for (i &amp;lt; $j('#o_simulationFlood tr').length - 3)"/]
+    LOOP_25 --&gt; LOOP_48
+    subgraph SG_49["Attaquer.#supprimerAttaque()"]
+        ENT_50(["Entrée Attaquer.#supprimerAttaque"])
+    IF_52{"if (nbAttaque == 1)"}
+    ENT_50 --&gt; IF_52
+    JOIN_53(( ))
+    THEN_54["branche oui"]
+    IF_52 --&gt;|oui| THEN_54
+    C_55["$j.toast"]
+    THEN_54 --&gt; C_55
+    C_55 --&gt; JOIN_53
+    IF_52 --&gt;|non| JOIN_53
+        RET_51(["Sortie Attaquer.#supprimerAttaque"])
+        JOIN_53 --&gt; RET_51
+    end
+    LOOP_48 --&gt; ENT_50
+    RET_51 -.-&gt;|itération suivante| LOOP_48
+    LOOP_48 --&gt; JOIN_10
+    IF_9 --&gt;|non| JOIN_10
+        RET_8(["Sortie Attaquer.#preparerFlood"])
+        JOIN_10 --&gt; RET_8
+    end
+    C_5 --&gt;|await| ENT_7
+        END_2(["Fin : handler_10"])
+        RET_8 --&gt; END_2
+    end</code></pre>
+<h2 id="11-change-jinputnameo_suppattaque-ligne-249">11. change $j("input[name='o_suppAttaque']") (ligne 249)<a class="headerlink" href="#11-change-jinputnameo_suppattaque-ligne-249" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Événement :</strong> <code>change</code> sur <code>$j("input[name='o_suppAttaque']")</code></li>
+<li><strong>Sécurisé (<code>onActionSecurisee</code>) :</strong> Non</li>
+<li><strong>Enregistré dans :</strong> <code>Attaquer.#ajouterAttaque()</code></li>
+</ul>
+<pre class="mermaid"><code>flowchart TD
+    subgraph ROOTSG_3["Attaquer.handler_11(e)"]
+        START_1(["Entrée : change $j('input(name='o_suppAttaque')')"])
+    C_4["$j(...).not"]
+    START_1 --&gt; C_4
+    C_5["$j(...).spinner"]
+    C_4 --&gt; C_5
+    C_6["$j(...).spinner"]
+    C_5 --&gt; C_6
+    subgraph SG_7["Attaquer.#preparerFlood(tdcAtt, tdcCible, bRecup = false)"]
+        ENT_8(["Entrée Attaquer.#preparerFlood"])
+    IF_10{"if (tdcCible &amp;gt;= (tdcAtt * 0.5) &amp;&amp; tdcCible &amp;lt;= (tdcA..."}
+    ENT_8 --&gt; IF_10
+    JOIN_11(( ))
+    THEN_12["branche oui"]
+    IF_10 --&gt;|oui| THEN_12
+    C_13["$j(...).spinner"]
+    THEN_12 --&gt; C_13
+    IF_14{"if (bRecup || methode == '0')"}
+    C_13 --&gt; IF_14
+    JOIN_15(( ))
+    THEN_16["branche oui"]
+    IF_14 --&gt;|oui| THEN_16
+    LOOP_17[/"for (i &amp;lt; this._nbAttaque)"/]
+    THEN_16 --&gt; LOOP_17
+    IF_18{"if ($j('#o_attaque' + i).length)"}
+    LOOP_17 --&gt; IF_18
+    JOIN_19(( ))
+    THEN_20["branche oui"]
+    IF_18 --&gt;|oui| THEN_20
+    C_21["$j(...).spinner"]
+    THEN_20 --&gt; C_21
+    C_21 --&gt; JOIN_19
+    IF_18 --&gt;|non| JOIN_19
+    JOIN_19 -.-&gt;|itération suivante| LOOP_17
+    LOOP_17 --&gt; JOIN_15
+    IF_14 --&gt;|non| JOIN_15
+    C_22["$j(...).spinner"]
+    JOIN_15 --&gt; C_22
+    C_23["this._armee.simulerFlood"]
+    C_22 --&gt; C_23
+    IF_24{"if (simulation(0))"}
+    C_23 --&gt; IF_24
+    JOIN_25(( ))
+    IF_24 --&gt;|oui| JOIN_25
+    IF_24 --&gt;|non| JOIN_25
+    LOOP_26[/"for (i &amp;lt; simulation.length)"/]
+    JOIN_25 --&gt; LOOP_26
+    IF_27{"if (!$j('#o_attaque' + i).length)"}
+    LOOP_26 --&gt; IF_27
+    JOIN_28(( ))
+    THEN_29["branche oui"]
+    IF_27 --&gt;|oui| THEN_29
+    subgraph SG_30["Attaquer.#ajouterAttaque()"]
+        ENT_31(["Entrée Attaquer.#ajouterAttaque"])
+    IF_33{"if (nbAttaque &amp;gt;= this._nbAttaque)"}
+    ENT_31 --&gt; IF_33
+    JOIN_34(( ))
+    THEN_35["branche oui"]
+    IF_33 --&gt;|oui| THEN_35
+    C_36["$j.toast"]
+    THEN_35 --&gt; C_36
+    C_36 --&gt; JOIN_34
+    ELSE_37["branche non"]
+    IF_33 --&gt;|non| ELSE_37
+    C_38["await this._cible.lire (profondeur max)"]
+    ELSE_37 --&gt; C_38
+    C_39["$j(...).spinner"]
+    C_38 --&gt; C_39
+    IF_40{"if (methode == '2' || methode == '3')"}
+    C_39 --&gt; IF_40
+    JOIN_41(( ))
+    THEN_42["branche oui"]
+    IF_40 --&gt;|oui| THEN_42
+    C_43["$j(...).spinner"]
+    THEN_42 --&gt; C_43
+    C_44["$j(...).spinner"]
+    C_43 --&gt; C_44
+    C_45["await this.#preparerFlood (profondeur max)"]
+    C_44 --&gt; C_45
+    C_45 --&gt; JOIN_41
+    IF_40 --&gt;|non| JOIN_41
+    JOIN_41 --&gt; JOIN_34
+        RET_32(["Sortie Attaquer.#ajouterAttaque"])
+        JOIN_34 --&gt; RET_32
+    end
+    THEN_29 --&gt;|await| ENT_31
+    RET_32 --&gt; JOIN_28
+    IF_27 --&gt;|non| JOIN_28
+    C_46["$j(...).spinner"]
+    JOIN_28 --&gt; C_46
+    IF_47{"if (tdcCible &amp;gt;= (tdcAtt * 0.5))"}
+    C_46 --&gt; IF_47
+    JOIN_48(( ))
+    IF_47 --&gt;|oui| JOIN_48
+    IF_47 --&gt;|non| JOIN_48
+    JOIN_48 -.-&gt;|itération suivante| LOOP_26
+    LOOP_49[/"for (i &amp;lt; $j('#o_simulationFlood tr').length - 3)"/]
+    LOOP_26 --&gt; LOOP_49
+    subgraph SG_50["Attaquer.#supprimerAttaque()"]
+        ENT_51(["Entrée Attaquer.#supprimerAttaque"])
+    IF_53{"if (nbAttaque == 1)"}
+    ENT_51 --&gt; IF_53
+    JOIN_54(( ))
+    THEN_55["branche oui"]
+    IF_53 --&gt;|oui| THEN_55
+    C_56["$j.toast"]
+    THEN_55 --&gt; C_56
+    C_56 --&gt; JOIN_54
+    IF_53 --&gt;|non| JOIN_54
+        RET_52(["Sortie Attaquer.#supprimerAttaque"])
+        JOIN_54 --&gt; RET_52
+    end
+    LOOP_49 --&gt; ENT_51
+    RET_52 -.-&gt;|itération suivante| LOOP_49
+    LOOP_49 --&gt; JOIN_11
+    IF_10 --&gt;|non| JOIN_11
+        RET_9(["Sortie Attaquer.#preparerFlood"])
+        JOIN_11 --&gt; RET_9
+    end
+    C_6 --&gt;|await| ENT_8
+        END_2(["Fin : handler_11"])
+        RET_9 --&gt; END_2
+    end</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.2/dist/svg-pan-zoom.min.js"></script>
+      
+        <script src="../../../../assets/mermaid-init.js"></script>
+      
+    
+  </body>
+</html>
