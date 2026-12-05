@@ -5090,6 +5090,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#checkurlreachableurl-timeoutms-4000" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        checkUrlReachable(url, timeoutMs = 4000)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#checkandregisterruntimeforcereregister-false" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8170,6 +8181,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#checkurlreachableurl-timeoutms-4000" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        checkUrlReachable(url, timeoutMs = 4000)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#checkandregisterruntimeforcereregister-false" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8816,117 +8838,152 @@
 <p><code>async</code> — <em>ligne 265</em></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">handleRuntimeMessage</span><span class="p">(</span><span class="nx">message</span><span class="p">,</span><span class="w"> </span><span class="nx">sender</span><span class="p">)</span>
 </code></pre></div>
+<h3 id="checkurlreachableurl-timeoutms-4000"><code>checkUrlReachable(url, timeoutMs = 4000)</code><a class="headerlink" href="#checkurlreachableurl-timeoutms-4000" title="Permanent link">&para;</a></h3>
+<p><code>async</code> — <em>ligne 351</em></p>
+<p>Vérifie de façon générique qu'une URL est joignable, sans ouvrir d'onglet.
+Utilise une requête HEAD en mode <code>no-cors</code> (pas de préflight, réponse opaque)
+avec un délai maximal : le fetch rejette si l'hôte est injoignable (ex. serveur
+local arrêté), et résout sinon. Fonctionne pour n'importe quelle URL http(s)
+couverte par les <code>host_permissions</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">checkUrlReachable</span><span class="p">(</span><span class="nx">url</span><span class="p">,</span><span class="w"> </span><span class="nx">timeoutMs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4000</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>Paramètres :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Nom</th>
+<th>Type</th>
+<th>Optionnel</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>url</code></td>
+<td><code>string</code></td>
+<td>Non</td>
+<td>URL absolue à tester.</td>
+</tr>
+<tr>
+<td><code>timeoutMs</code></td>
+<td><code>number</code></td>
+<td>Oui (<code>4000</code>)</td>
+<td>Délai maximal en millisecondes.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Retour :</strong> <code>Promise&lt;boolean&gt;</code> — <code>true</code> si l'URL répond, <code>false</code> sinon.</p>
 <h3 id="checkandregisterruntimeforcereregister-false"><code>checkAndRegisterRuntime(forceReRegister = false)</code><a class="headerlink" href="#checkandregisterruntimeforcereregister-false" title="Permanent link">&para;</a></h3>
-<p><code>async</code> — <em>ligne 632</em></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">checkAndRegisterRuntime</span><span class="p">(</span><span class="nx">forceReRegister</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span>
+<p><code>async</code> — <em>ligne 673</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">checkAndRegisterRuntime</span><span class="p">(</span><span class="nx">forceReRegister</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="registerdevruntimeforcereregister"><code>registerDevRuntime(forceReRegister)</code><a class="headerlink" href="#registerdevruntimeforcereregister" title="Permanent link">&para;</a></h3>
-<p><code>async</code> — <em>ligne 659</em></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">registerDevRuntime</span><span class="p">(</span><span class="nx">forceReRegister</span><span class="p">)</span>
+<p><code>async</code> — <em>ligne 700</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">registerDevRuntime</span><span class="p">(</span><span class="nx">forceReRegister</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="fetchwithdiagurl-label"><code>fetchWithDiag(url, label)</code><a class="headerlink" href="#fetchwithdiagurl-label" title="Permanent link">&para;</a></h3>
-<p><code>async</code> — <em>ligne 697</em></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">fetchWithDiag</span><span class="p">(</span><span class="nx">url</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="p">)</span>
+<p><code>async</code> — <em>ligne 738</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">fetchWithDiag</span><span class="p">(</span><span class="nx">url</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="notifytabsstatus-payload"><code>notifyTabs(status, payload)</code><a class="headerlink" href="#notifytabsstatus-payload" title="Permanent link">&para;</a></h3>
-<p><code>async</code> — <em>ligne 709</em></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">notifyTabs</span><span class="p">(</span><span class="nx">status</span><span class="p">,</span><span class="w"> </span><span class="nx">payload</span><span class="p">)</span>
+<p><code>async</code> — <em>ligne 750</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">notifyTabs</span><span class="p">(</span><span class="nx">status</span><span class="p">,</span><span class="w"> </span><span class="nx">payload</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="checkanddownloadruntime"><code>checkAndDownloadRuntime()</code><a class="headerlink" href="#checkanddownloadruntime" title="Permanent link">&para;</a></h3>
-<p><code>async</code> — <em>ligne 741</em></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">checkAndDownloadRuntime</span><span class="p">()</span>
+<p><code>async</code> — <em>ligne 782</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">checkAndDownloadRuntime</span><span class="p">()</span>
 </code></pre></div>
 <h3 id="requestuserscriptspermission"><code>requestUserScriptsPermission()</code><a class="headerlink" href="#requestuserscriptspermission" title="Permanent link">&para;</a></h3>
-<p><code>async</code> — <em>ligne 963</em></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">requestUserScriptsPermission</span><span class="p">()</span>
+<p><code>async</code> — <em>ligne 1004</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">requestUserScriptsPermission</span><span class="p">()</span>
 </code></pre></div>
 <h3 id="registerorupdateuserscriptjscode-csscode-version-forcereregister-false"><code>registerOrUpdateUserScript(jsCode, cssCode, version, forceReRegister = false)</code><a class="headerlink" href="#registerorupdateuserscriptjscode-csscode-version-forcereregister-false" title="Permanent link">&para;</a></h3>
-<p><code>async</code> — <em>ligne 978</em></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">registerOrUpdateUserScript</span><span class="p">(</span><span class="nx">jsCode</span><span class="p">,</span><span class="w"> </span><span class="nx">cssCode</span><span class="p">,</span><span class="w"> </span><span class="nx">version</span><span class="p">,</span><span class="w"> </span><span class="nx">forceReRegister</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span>
+<p><code>async</code> — <em>ligne 1019</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">registerOrUpdateUserScript</span><span class="p">(</span><span class="nx">jsCode</span><span class="p">,</span><span class="w"> </span><span class="nx">cssCode</span><span class="p">,</span><span class="w"> </span><span class="nx">version</span><span class="p">,</span><span class="w"> </span><span class="nx">forceReRegister</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="isuserscriptregistered"><code>isUserScriptRegistered()</code><a class="headerlink" href="#isuserscriptregistered" title="Permanent link">&para;</a></h3>
-<p><code>async</code> — <em>ligne 1045</em></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">isUserScriptRegistered</span><span class="p">()</span>
+<p><code>async</code> — <em>ligne 1086</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">isUserScriptRegistered</span><span class="p">()</span>
 </code></pre></div>
 <h3 id="getdeployedrepoinfo"><code>getDeployedRepoInfo()</code><a class="headerlink" href="#getdeployedrepoinfo" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nx">getDeployedRepoInfo</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nx">getDeployedRepoInfo</span><span class="p">()</span>
 </code></pre></div>
 <h3 id="findcompatiblecommittargetsoclehash"><code>findCompatibleCommit(targetSocleHash)</code><a class="headerlink" href="#findcompatiblecommittargetsoclehash" title="Permanent link">&para;</a></h3>
-<p><code>async</code> — <em>ligne 1068</em></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">findCompatibleCommit</span><span class="p">(</span><span class="nx">targetSocleHash</span><span class="p">)</span>
+<p><code>async</code> — <em>ligne 1109</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">findCompatibleCommit</span><span class="p">(</span><span class="nx">targetSocleHash</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="getlatestsocledownloadurlversionhint"><code>getLatestSocleDownloadUrl(versionHint)</code><a class="headerlink" href="#getlatestsocledownloadurlversionhint" title="Permanent link">&para;</a></h3>
-<p><code>async</code> — <em>ligne 1110</em></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">getLatestSocleDownloadUrl</span><span class="p">(</span><span class="nx">versionHint</span><span class="p">)</span>
+<p><code>async</code> — <em>ligne 1151</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">getLatestSocleDownloadUrl</span><span class="p">(</span><span class="nx">versionHint</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="downloadimagesimagelist-version-baseurl-base_update_url"><code>downloadImages(imageList, version, baseUrl = BASE_UPDATE_URL)</code><a class="headerlink" href="#downloadimagesimagelist-version-baseurl-base_update_url" title="Permanent link">&para;</a></h3>
-<p><code>async</code> — <em>ligne 1136</em></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">downloadImages</span><span class="p">(</span><span class="nx">imageList</span><span class="p">,</span><span class="w"> </span><span class="nx">version</span><span class="p">,</span><span class="w"> </span><span class="nx">baseUrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">BASE_UPDATE_URL</span><span class="p">)</span>
+<p><code>async</code> — <em>ligne 1177</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">downloadImages</span><span class="p">(</span><span class="nx">imageList</span><span class="p">,</span><span class="w"> </span><span class="nx">version</span><span class="p">,</span><span class="w"> </span><span class="nx">baseUrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">BASE_UPDATE_URL</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="getstoragekey"><code>getStorage(key)</code><a class="headerlink" href="#getstoragekey" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="nx">getStorage</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="nx">getStorage</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="compareversionsv1-v2"><code>compareVersions(v1, v2)</code><a class="headerlink" href="#compareversionsv1-v2" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="nx">compareVersions</span><span class="p">(</span><span class="nx">v1</span><span class="p">,</span><span class="w"> </span><span class="nx">v2</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="nx">compareVersions</span><span class="p">(</span><span class="nx">v1</span><span class="p">,</span><span class="w"> </span><span class="nx">v2</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="sha256bytes"><code>sha256(bytes)</code><a class="headerlink" href="#sha256bytes" title="Permanent link">&para;</a></h3>
-<p><code>async</code> — <em>ligne 1208</em></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">sha256</span><span class="p">(</span><span class="nx">bytes</span><span class="p">)</span>
+<p><code>async</code> — <em>ligne 1249</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">sha256</span><span class="p">(</span><span class="nx">bytes</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="openexportdb"><code>openExportDb()</code><a class="headerlink" href="#openexportdb" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="nx">openExportDb</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="nx">openExportDb</span><span class="p">()</span>
 </code></pre></div>
 <h3 id="loadexportfromdbbaseurl-type"><code>loadExportFromDb(baseUrl, type)</code><a class="headerlink" href="#loadexportfromdbbaseurl-type" title="Permanent link">&para;</a></h3>
-<p><code>async</code> — <em>ligne 1253</em></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">loadExportFromDb</span><span class="p">(</span><span class="nx">baseUrl</span><span class="p">,</span><span class="w"> </span><span class="nx">type</span><span class="p">)</span>
+<p><code>async</code> — <em>ligne 1294</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">loadExportFromDb</span><span class="p">(</span><span class="nx">baseUrl</span><span class="p">,</span><span class="w"> </span><span class="nx">type</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="saveexporttodbbaseurl-type-version-data"><code>saveExportToDb(baseUrl, type, version, data)</code><a class="headerlink" href="#saveexporttodbbaseurl-type-version-data" title="Permanent link">&para;</a></h3>
-<p><code>async</code> — <em>ligne 1274</em></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">saveExportToDb</span><span class="p">(</span><span class="nx">baseUrl</span><span class="p">,</span><span class="w"> </span><span class="nx">type</span><span class="p">,</span><span class="w"> </span><span class="nx">version</span><span class="p">,</span><span class="w"> </span><span class="nx">data</span><span class="p">)</span>
+<p><code>async</code> — <em>ligne 1315</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">saveExportToDb</span><span class="p">(</span><span class="nx">baseUrl</span><span class="p">,</span><span class="w"> </span><span class="nx">type</span><span class="p">,</span><span class="w"> </span><span class="nx">version</span><span class="p">,</span><span class="w"> </span><span class="nx">data</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="getexportbaseurlfromsendersender-explicitbaseurl"><code>getExportBaseUrlFromSender(sender, explicitBaseUrl)</code><a class="headerlink" href="#getexportbaseurlfromsendersender-explicitbaseurl" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="nx">getExportBaseUrlFromSender</span><span class="p">(</span><span class="nx">sender</span><span class="p">,</span><span class="w"> </span><span class="nx">explicitBaseUrl</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="nx">getExportBaseUrlFromSender</span><span class="p">(</span><span class="nx">sender</span><span class="p">,</span><span class="w"> </span><span class="nx">explicitBaseUrl</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="buildexportindextype-data"><code>buildExportIndex(type, data)</code><a class="headerlink" href="#buildexportindextype-data" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="nx">buildExportIndex</span><span class="p">(</span><span class="nx">type</span><span class="p">,</span><span class="w"> </span><span class="nx">data</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="nx">buildExportIndex</span><span class="p">(</span><span class="nx">type</span><span class="p">,</span><span class="w"> </span><span class="nx">data</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="getorcreateserverexportcachebaseurl"><code>getOrCreateServerExportCache(baseUrl)</code><a class="headerlink" href="#getorcreateserverexportcachebaseurl" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="nx">getOrCreateServerExportCache</span><span class="p">(</span><span class="nx">baseUrl</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="nx">getOrCreateServerExportCache</span><span class="p">(</span><span class="nx">baseUrl</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="hydratetypecachefromdbbaseurl-type"><code>hydrateTypeCacheFromDb(baseUrl, type)</code><a class="headerlink" href="#hydratetypecachefromdbbaseurl-type" title="Permanent link">&para;</a></h3>
-<p><code>async</code> — <em>ligne 1342</em></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">hydrateTypeCacheFromDb</span><span class="p">(</span><span class="nx">baseUrl</span><span class="p">,</span><span class="w"> </span><span class="nx">type</span><span class="p">)</span>
+<p><code>async</code> — <em>ligne 1383</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">hydrateTypeCacheFromDb</span><span class="p">(</span><span class="nx">baseUrl</span><span class="p">,</span><span class="w"> </span><span class="nx">type</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="fetchexportjsonurl-timeoutms"><code>fetchExportJson(url, timeoutMs)</code><a class="headerlink" href="#fetchexportjsonurl-timeoutms" title="Permanent link">&para;</a></h3>
-<p><code>async</code> — <em>ligne 1368</em></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">fetchExportJson</span><span class="p">(</span><span class="nx">url</span><span class="p">,</span><span class="w"> </span><span class="nx">timeoutMs</span><span class="p">)</span>
+<p><code>async</code> — <em>ligne 1409</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">fetchExportJson</span><span class="p">(</span><span class="nx">url</span><span class="p">,</span><span class="w"> </span><span class="nx">timeoutMs</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="fetchexporttypebaseurl-type-expectedversion"><code>fetchExportType(baseUrl, type, expectedVersion)</code><a class="headerlink" href="#fetchexporttypebaseurl-type-expectedversion" title="Permanent link">&para;</a></h3>
-<p><code>async</code> — <em>ligne 1383</em></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">fetchExportType</span><span class="p">(</span><span class="nx">baseUrl</span><span class="p">,</span><span class="w"> </span><span class="nx">type</span><span class="p">,</span><span class="w"> </span><span class="nx">expectedVersion</span><span class="p">)</span>
+<p><code>async</code> — <em>ligne 1424</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">fetchExportType</span><span class="p">(</span><span class="nx">baseUrl</span><span class="p">,</span><span class="w"> </span><span class="nx">type</span><span class="p">,</span><span class="w"> </span><span class="nx">expectedVersion</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="checkandupdateexportsbaseurl"><code>checkAndUpdateExports(baseUrl)</code><a class="headerlink" href="#checkandupdateexportsbaseurl" title="Permanent link">&para;</a></h3>
-<p><code>async</code> — <em>ligne 1417</em></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">checkAndUpdateExports</span><span class="p">(</span><span class="nx">baseUrl</span><span class="p">)</span>
+<p><code>async</code> — <em>ligne 1458</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">checkAndUpdateExports</span><span class="p">(</span><span class="nx">baseUrl</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="getlatestexportbaseurl-type"><code>getLatestExport(baseUrl, type)</code><a class="headerlink" href="#getlatestexportbaseurl-type" title="Permanent link">&para;</a></h3>
-<p><code>async</code> — <em>ligne 1459</em></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">getLatestExport</span><span class="p">(</span><span class="nx">baseUrl</span><span class="p">,</span><span class="w"> </span><span class="nx">type</span><span class="p">)</span>
+<p><code>async</code> — <em>ligne 1500</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">getLatestExport</span><span class="p">(</span><span class="nx">baseUrl</span><span class="p">,</span><span class="w"> </span><span class="nx">type</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="getspecificexportversionbaseurl-type-version"><code>getSpecificExportVersion(baseUrl, type, version)</code><a class="headerlink" href="#getspecificexportversionbaseurl-type-version" title="Permanent link">&para;</a></h3>
-<p><code>async</code> — <em>ligne 1491</em></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">getSpecificExportVersion</span><span class="p">(</span><span class="nx">baseUrl</span><span class="p">,</span><span class="w"> </span><span class="nx">type</span><span class="p">,</span><span class="w"> </span><span class="nx">version</span><span class="p">)</span>
+<p><code>async</code> — <em>ligne 1532</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">getSpecificExportVersion</span><span class="p">(</span><span class="nx">baseUrl</span><span class="p">,</span><span class="w"> </span><span class="nx">type</span><span class="p">,</span><span class="w"> </span><span class="nx">version</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="getexportversionsbaseurl"><code>getExportVersions(baseUrl)</code><a class="headerlink" href="#getexportversionsbaseurl" title="Permanent link">&para;</a></h3>
-<p><code>async</code> — <em>ligne 1508</em></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">getExportVersions</span><span class="p">(</span><span class="nx">baseUrl</span><span class="p">)</span>
+<p><code>async</code> — <em>ligne 1549</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">getExportVersions</span><span class="p">(</span><span class="nx">baseUrl</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="pollactiveserverexports"><code>pollActiveServerExports()</code><a class="headerlink" href="#pollactiveserverexports" title="Permanent link">&para;</a></h3>
-<p><code>async</code> — <em>ligne 1521</em></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">pollActiveServerExports</span><span class="p">()</span>
+<p><code>async</code> — <em>ligne 1562</em></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">pollActiveServerExports</span><span class="p">()</span>
 </code></pre></div>
 <h3 id="ensurealarms"><code>ensureAlarms()</code><a class="headerlink" href="#ensurealarms" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="nx">ensureAlarms</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="nx">ensureAlarms</span><span class="p">()</span>
 </code></pre></div>
 
 

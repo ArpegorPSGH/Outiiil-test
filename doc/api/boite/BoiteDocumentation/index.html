@@ -4426,10 +4426,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#rendermarkdownmd-doc" class="md-nav__link">
+  <a href="#rendermarkdownmd" class="md-nav__link">
     <span class="md-ellipsis">
       
-        #renderMarkdown(md, doc)
+        #renderMarkdown(md)
       
     </span>
   </a>
@@ -4463,6 +4463,61 @@
     <span class="md-ellipsis">
       
         #rewriteLinks($root, usedHeadings, doc)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resolvedoclinkfilepart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        #resolveDocLink(filePart)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docpagesbaseurl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        #docPagesBaseUrl()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#opendoclinkurl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        #openDocLink(url)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checkurlviabackgroundurl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        #checkUrlViaBackground(url)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#isdevmode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        #isDevMode()
       
     </span>
   </a>
@@ -8095,10 +8150,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#rendermarkdownmd-doc" class="md-nav__link">
+  <a href="#rendermarkdownmd" class="md-nav__link">
     <span class="md-ellipsis">
       
-        #renderMarkdown(md, doc)
+        #renderMarkdown(md)
       
     </span>
   </a>
@@ -8139,6 +8194,61 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#resolvedoclinkfilepart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        #resolveDocLink(filePart)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docpagesbaseurl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        #docPagesBaseUrl()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#opendoclinkurl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        #openDocLink(url)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checkurlviabackgroundurl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        #checkUrlViaBackground(url)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#isdevmode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        #isDevMode()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#switchtodocidx-frag" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8172,7 +8282,7 @@
 
 
 <h1 id="boitedocumentation">BoiteDocumentation<a class="headerlink" href="#boitedocumentation" title="Permanent link">&para;</a></h1>
-<p><strong>Fichier source :</strong> <code>js/class/boite/Documentation.js</code> (ligne 29)<br />
+<p><strong>Fichier source :</strong> <code>js/class/boite/Documentation.js</code> (ligne 44)<br />
 <strong>Catégorie :</strong> <code>boite</code><br />
 <strong>Hérite de :</strong> <a href="../../framework/Boite/">Boite</a>  </p>
 <p>Boîte du dock permettant de consulter la documentation intégrée au bundle
@@ -8235,7 +8345,7 @@ page et ne peut pas fetch() le markdown directement.</p>
 </code></pre></div>
 <h2 id="methodes-publiques-et-protegees">Méthodes publiques et protégées<a class="headerlink" href="#methodes-publiques-et-protegees" title="Permanent link">&para;</a></h2>
 <h3 id="afficher"><code>afficher()</code><a class="headerlink" href="#afficher" title="Permanent link">&para;</a></h3>
-<p><code>async</code> — <em>ligne 63</em></p>
+<p><code>async</code> — <em>ligne 78</em></p>
 <p>Affiche la boîte. À la première création, charge la liste des documents
 (version.json) et construit les onglets.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">async</span><span class="w"> </span><span class="nx">afficher</span><span class="p">()</span>
@@ -8253,19 +8363,19 @@ page et ne peut pas fetch() le markdown directement.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nx">onResize</span><span class="p">()</span>
 </code></pre></div>
 <h3 id="slugifystr"><code>slugify(str)</code><a class="headerlink" href="#slugifystr" title="Permanent link">&para;</a></h3>
-<p><code>static</code> — <em>ligne 622</em></p>
+<p><code>static</code> — <em>ligne 809</em></p>
 <p>Slugifie un texte en ancre (identique à l'algorithme appliqué aux fragments
 de liens), ce qui garantit la cohérence titre ↔ ancre dans la boîte.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">static</span><span class="w"> </span><span class="nx">slugify</span><span class="p">(</span><span class="nx">str</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="escapehtml"><code>escape(html)</code><a class="headerlink" href="#escapehtml" title="Permanent link">&para;</a></h3>
-<p><code>static</code> — <em>ligne 639</em></p>
+<p><code>static</code> — <em>ligne 826</em></p>
 <p>Échappe un texte pour l'insérer en tant que texte (et attribut) HTML.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">static</span><span class="w"> </span><span class="nx">escape</span><span class="p">(</span><span class="nx">html</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="methodes-privees">Méthodes privées (<code>#</code>)<a class="headerlink" href="#methodes-privees" title="Permanent link">&para;</a></h2>
 <h3 id="updatetocwidthpanel"><code>#updateTocWidth(panel)</code><a class="headerlink" href="#updatetocwidthpanel" title="Permanent link">&para;</a></h3>
-<p><code>private</code> — <em>ligne 171</em></p>
+<p><code>private</code> — <em>ligne 186</em></p>
 <p>Ajuste la largeur de la colonne du plan : conserve un pourcentage fixe de la
 largeur totale de la boîte, plafonné à la largeur de la plus longue ligne de titre visible.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">#updateTocWidth</span><span class="p">(</span><span class="nx">panel</span><span class="p">)</span>
@@ -8290,34 +8400,34 @@ largeur totale de la boîte, plafonné à la largeur de la plus longue ligne de 
 </tbody>
 </table>
 <h3 id="loadlist"><code>#loadList()</code><a class="headerlink" href="#loadlist" title="Permanent link">&para;</a></h3>
-<p><code>async</code> <code>private</code> — <em>ligne 207</em></p>
+<p><code>async</code> <code>private</code> — <em>ligne 222</em></p>
 <p>Récupère la liste des documents en mode dev (découverte dynamique background)
 ou en mode prod (manifeste bundle issu de version.json).</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">async</span><span class="w"> </span><span class="n">#loadList</span><span class="p">()</span>
 </code></pre></div>
 <h3 id="buildtabs"><code>#buildTabs()</code><a class="headerlink" href="#buildtabs" title="Permanent link">&para;</a></h3>
-<p><code>private</code> — <em>ligne 236</em></p>
+<p><code>private</code> — <em>ligne 251</em></p>
 <p>Construit les onglets jQuery UI (un par document) et ouvre le premier.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">#buildTabs</span><span class="p">()</span>
 </code></pre></div>
 <h3 id="ontabactivatedpanel"><code>#onTabActivated(panel)</code><a class="headerlink" href="#ontabactivatedpanel" title="Permanent link">&para;</a></h3>
-<p><code>async</code> <code>private</code> — <em>ligne 301</em></p>
+<p><code>async</code> <code>private</code> — <em>ligne 316</em></p>
 <p>Rendu différé d'un onglet au moment de sa sélection.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">async</span><span class="w"> </span><span class="n">#onTabActivated</span><span class="p">(</span><span class="nx">panel</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="renderdocdoc-panel"><code>#renderDoc(doc, panel)</code><a class="headerlink" href="#renderdocdoc-panel" title="Permanent link">&para;</a></h3>
-<p><code>async</code> <code>private</code> — <em>ligne 317</em></p>
+<p><code>async</code> <code>private</code> — <em>ligne 332</em></p>
 <p>Résout le texte du document (cache ou globale bundle) puis le rend.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">async</span><span class="w"> </span><span class="n">#renderDoc</span><span class="p">(</span><span class="nx">doc</span><span class="p">,</span><span class="w"> </span><span class="nx">panel</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="fetchdoclistfrombackground"><code>#fetchDocListFromBackground()</code><a class="headerlink" href="#fetchdoclistfrombackground" title="Permanent link">&para;</a></h3>
-<p><code>async</code> <code>private</code> — <em>ligne 346</em></p>
+<p><code>async</code> <code>private</code> — <em>ligne 365</em></p>
 <p>Récupère la liste des documents depuis le background (récupération dynamique).</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">async</span><span class="w"> </span><span class="n">#fetchDocListFromBackground</span><span class="p">()</span>
 </code></pre></div>
 <p><strong>Retour :</strong> <code>Promise&lt;Array&gt;</code> — Liste des documents {file, title}</p>
 <h3 id="fetchdocviabackgroundfile"><code>#fetchDocViaBackground(file)</code><a class="headerlink" href="#fetchdocviabackgroundfile" title="Permanent link">&para;</a></h3>
-<p><code>static</code> <code>async</code> <code>private</code> — <em>ligne 379</em></p>
+<p><code>static</code> <code>async</code> <code>private</code> — <em>ligne 398</em></p>
 <p>Récupère le texte brut d'un fichier de documentation auprès du background.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">static</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="n">#fetchDocViaBackground</span><span class="p">(</span><span class="nx">file</span><span class="p">)</span>
 </code></pre></div>
@@ -8341,10 +8451,13 @@ ou en mode prod (manifeste bundle issu de version.json).</p>
 </tbody>
 </table>
 <p><strong>Retour :</strong> <code>Promise&lt;string&gt;</code> — Contenu markdown du document</p>
-<h3 id="rendermarkdownmd-doc"><code>#renderMarkdown(md, doc)</code><a class="headerlink" href="#rendermarkdownmd-doc" title="Permanent link">&para;</a></h3>
-<p><code>private</code> — <em>ligne 416</em></p>
-<p>Rendu markdown vers HTML avec extraction du plan et réécriture des liens.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">#renderMarkdown</span><span class="p">(</span><span class="nx">md</span><span class="p">,</span><span class="w"> </span><span class="nx">doc</span><span class="p">)</span>
+<h3 id="rendermarkdownmd"><code>#renderMarkdown(md)</code><a class="headerlink" href="#rendermarkdownmd" title="Permanent link">&para;</a></h3>
+<p><code>private</code> — <em>ligne 437</em></p>
+<p>Rendu markdown vers HTML avec extraction du plan.
+La réécriture des liens est effectuée par l'appelant APRÈS insertion du HTML dans
+le DOM (voir #renderDoc), afin que les handlers de navigation inter-documents soient
+attachés aux éléments réels.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">#renderMarkdown</span><span class="p">(</span><span class="nx">md</span><span class="p">)</span>
 </code></pre></div>
 <p><strong>Paramètres :</strong></p>
 <table>
@@ -8363,17 +8476,11 @@ ou en mode prod (manifeste bundle issu de version.json).</p>
 <td>Non</td>
 <td>—</td>
 </tr>
-<tr>
-<td><code>doc</code></td>
-<td><code>Object</code></td>
-<td>Non</td>
-<td>—</td>
-</tr>
 </tbody>
 </table>
-<p><strong>Retour :</strong> <code>string</code> — HTML complet</p>
+<p><strong>Retour :</strong> <code>{html: string, usedHeadings: Set&lt;string&gt;}</code> — HTML complet et ancres utilisées.</p>
 <h3 id="buildtoctreeentries"><code>#buildTocTree(entries)</code><a class="headerlink" href="#buildtoctreeentries" title="Permanent link">&para;</a></h3>
-<p><code>private</code> — <em>ligne 472</em></p>
+<p><code>private</code> — <em>ligne 491</em></p>
 <p>Construit l'arbre hiérarchique du plan de lecture à partir de la liste
 plate des titres. Seuls les titres de niveau ≥ 2 (h2…) apparaissent dans
 le plan — le h1 est le titre du document (déjà utilisé comme titre d'onglet).
@@ -8402,7 +8509,7 @@ masqués par défaut et développables via un chevron à gauche de chaque titre.
 </table>
 <p><strong>Retour :</strong> <code>string</code> — HTML du plan</p>
 <h3 id="rendertocnodesnodes-isroot-false"><code>#renderTocNodes(nodes, isRoot = false)</code><a class="headerlink" href="#rendertocnodesnodes-isroot-false" title="Permanent link">&para;</a></h3>
-<p><code>private</code> — <em>ligne 503</em></p>
+<p><code>private</code> — <em>ligne 522</em></p>
 <p>Rendu récursif des nœuds du plan (arbre collapsable).</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">#renderTocNodes</span><span class="p">(</span><span class="nx">nodes</span><span class="p">,</span><span class="w"> </span><span class="nx">isRoot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span>
 </code></pre></div>
@@ -8433,17 +8540,150 @@ masqués par défaut et développables via un chevron à gauche de chaque titre.
 </table>
 <p><strong>Retour :</strong> <code>string</code> — HTML du <ul></p>
 <h3 id="rewritelinksroot-usedheadings-doc"><code>#rewriteLinks($root, usedHeadings, doc)</code><a class="headerlink" href="#rewritelinksroot-usedheadings-doc" title="Permanent link">&para;</a></h3>
-<p><code>private</code> — <em>ligne 534</em></p>
-<p>Réécrit les ancres/links markdown pour qu'ils fonctionnent dans la boîte.
- - ancre intra-fichier (#frag) → #mon-id-de-titre
- - lien vers un .md connu (autre document) → navigation interne (chargement de l'onglet)
- - lien vers un .md inconnu → GitHub blob (branche dev)</p>
+<p><code>private</code> — <em>ligne 560</em></p>
+<p>Réécrit les liens Markdown pour qu'ils se comportent correctement dans la boîte :
+ - ancre intra-fichier (#frag) → ancre interne (scroll dans la boîte) ;
+ - lien absolu externe (http/https) → nouvel onglet navigateur (après vérification
+   générique de joignabilité via le background) ;
+ - lien vers un autre guide du bundle (.md connu) → changement d'onglet dans la boîte ;
+ - tout autre cas (fichier/dossier du dépôt, ressource inconnue) → nouvel onglet
+   navigateur (après vérification de joignabilité) vers la page de la doc auto si elle
+   existe (API/globales), sinon le fichier sur la branche dev de GitHub.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">#rewriteLinks</span><span class="p">(</span><span class="nx">$root</span><span class="p">,</span><span class="w"> </span><span class="nx">usedHeadings</span><span class="p">,</span><span class="w"> </span><span class="nx">doc</span><span class="p">)</span>
 </code></pre></div>
+<p><strong>Paramètres :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Nom</th>
+<th>Type</th>
+<th>Optionnel</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$root</code></td>
+<td><code>jQuery</code></td>
+<td>Non</td>
+<td>Conteneur jQuery du contenu Markdown rendu.</td>
+</tr>
+<tr>
+<td><code>usedHeadings</code></td>
+<td><code>Set&lt;string&gt;</code></td>
+<td>Non</td>
+<td>Ancres de titres déjà attribuées dans le document.</td>
+</tr>
+<tr>
+<td><code>doc</code></td>
+<td><code>Object</code></td>
+<td>Non</td>
+<td>Document courant {file, title}.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="resolvedoclinkfilepart"><code>#resolveDocLink(filePart)</code><a class="headerlink" href="#resolvedoclinkfilepart" title="Permanent link">&para;</a></h3>
+<p><code>private</code> — <em>ligne 647</em></p>
+<p>Résout l'URL cible d'un lien de fichier du dépôt (ex. <code>../js/class/framework/ObjetForum.js</code>).
+ - <code>js/class/&lt;categorie&gt;/&lt;Nom&gt;.js</code> → page API de la doc auto <code>&lt;doc&gt;/api/&lt;categorie&gt;/&lt;Nom&gt;/</code> ;
+ - <code>js/&lt;fichier&gt;.js</code> (racine) → page globales <code>&lt;doc&gt;/api/globales/&lt;fichier&gt;/</code> ;
+ - tout autre fichier → fichier sur la branche dev de GitHub (<code>blob/dev/…</code>) ;
+ - dossier → arborescence sur la branche dev de GitHub (<code>tree/dev/…</code>).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">#resolveDocLink</span><span class="p">(</span><span class="nx">filePart</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>Paramètres :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Nom</th>
+<th>Type</th>
+<th>Optionnel</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>filePart</code></td>
+<td><code>string</code></td>
+<td>Non</td>
+<td>Chemin relatif du fichier cible (sans ancre).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Retour :</strong> <code>string</code> — URL absolue (doc auto en dev/prod, sinon GitHub branche dev).</p>
+<h3 id="docpagesbaseurl"><code>#docPagesBaseUrl()</code><a class="headerlink" href="#docpagesbaseurl" title="Permanent link">&para;</a></h3>
+<p><code>private</code> — <em>ligne 680</em></p>
+<p>URL de base de la documentation technique auto-générée (MkDocs), selon le mode :
+ - mode développement → doc locale <code>OUTIIIL_DOC_LOCAL_DEV_URL</code> (serve_doc.py) ;
+ - mode production → <code>window.OUTIIIL_DOC_BASE_URL</code> (injectée au build), repli
+   <code>OUTIIIL_DOC_PAGES_FALLBACK_URL</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">#docPagesBaseUrl</span><span class="p">()</span>
+</code></pre></div>
+<p><strong>Retour :</strong> <code>string</code> — URL de base terminant par <code>/</code>.</p>
+<h3 id="opendoclinkurl"><code>#openDocLink(url)</code><a class="headerlink" href="#opendoclinkurl" title="Permanent link">&para;</a></h3>
+<p><code>async</code> <code>private</code> — <em>ligne 702</em></p>
+<p>Ouvre un lien de documentation dans un nouvel onglet après vérification générique
+de joignabilité (via le background). Un onglet vierge est ouvert immédiatement
+(dans le geste utilisateur) pour éviter le blocage des pop-ups, puis navigué si
+l'URL répond ; sinon il est fermé et un toast d'avertissement est affiché.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">async</span><span class="w"> </span><span class="n">#openDocLink</span><span class="p">(</span><span class="nx">url</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>Paramètres :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Nom</th>
+<th>Type</th>
+<th>Optionnel</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>url</code></td>
+<td><code>string</code></td>
+<td>Non</td>
+<td>URL absolue à ouvrir.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="checkurlviabackgroundurl"><code>#checkUrlViaBackground(url)</code><a class="headerlink" href="#checkurlviabackgroundurl" title="Permanent link">&para;</a></h3>
+<p><code>static</code> <code>async</code> <code>private</code> — <em>ligne 734</em></p>
+<p>Vérifie via le background qu'une URL est joignable (sonde générique).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">static</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="n">#checkUrlViaBackground</span><span class="p">(</span><span class="nx">url</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>Paramètres :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Nom</th>
+<th>Type</th>
+<th>Optionnel</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>url</code></td>
+<td><code>string</code></td>
+<td>Non</td>
+<td>URL absolue à tester.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Retour :</strong> <code>Promise&lt;boolean&gt;</code> — <code>true</code> si joignable, <code>false</code> sinon.</p>
+<h3 id="isdevmode"><code>#isDevMode()</code><a class="headerlink" href="#isdevmode" title="Permanent link">&para;</a></h3>
+<p><code>private</code> — <em>ligne 767</em></p>
+<p>Indique si l'extension fonctionne en mode développement (<code>DEV_MODE = true</code>).
+S'appuie sur l'attribut <code>data-outiiil-dev-mode</code> posé sur la racine du document
+par le bridge / browserAPI, avec repli sur <code>window.browserAPI._isDevMode</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">#isDevMode</span><span class="p">()</span>
+</code></pre></div>
+<p><strong>Retour :</strong> <code>boolean</code> — <code>true</code> en mode développement, sinon <code>false</code>.</p>
 <h3 id="switchtodocidx-frag"><code>#switchToDoc(idx, frag)</code><a class="headerlink" href="#switchtodocidx-frag" title="Permanent link">&para;</a></h3>
-<p><code>async</code> <code>private</code> — <em>ligne 595</em></p>
+<p><code>async</code> <code>private</code> — <em>ligne 782</em></p>
 <p>Passe à l'onglet d'un autre document (et y rend le fragment ancré si possible).</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">async</span><span class="w"> </span><span class="n">#switchToDoc</span><span class="p">(</span><span class="nx">idx</span><span class="p">,</span><span class="w"> </span><span class="nx">frag</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">async</span><span class="w"> </span><span class="n">#switchToDoc</span><span class="p">(</span><span class="nx">idx</span><span class="p">,</span><span class="w"> </span><span class="nx">frag</span><span class="p">)</span>
 </code></pre></div>
 
 

@@ -8197,16 +8197,16 @@
 
 <h1 id="installation-et-mise-a-jour-du-socle">Installation et mise à jour du socle<a class="headerlink" href="#installation-et-mise-a-jour-du-socle" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p><strong>À quoi sert le socle ?</strong> Le <em>socle</em> (bootstrap statique) est l'extension installée une fois dans le navigateur. Il contient <code>manifest.json</code>, <code>js/background.js</code> (service worker), <code>js/bridge.js</code> (content script isolé) et les icônes. Le socle orchestre les mises à jour et injecte dynamiquement le <strong>runtime</strong> (logique du jeu) téléchargé depuis GitHub Pages.</p>
+<p><strong>À quoi sert le socle ?</strong> Le <em>socle</em> (bootstrap statique) est l'extension installée une fois dans le navigateur. Il contient <a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/manifest.json"><code>manifest.json</code></a>, <a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/js/background.js"><code>js/background.js</code></a> (service worker), <a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/js/bridge.js"><code>js/bridge.js</code></a> (content script isolé) et les icônes. Le socle orchestre les mises à jour et injecte dynamiquement le <strong>runtime</strong> (logique du jeu) téléchargé depuis GitHub Pages (<a href="https://arpegorpsgh.github.io/Outiiil/dist/"><code>https://arpegorpsgh.github.io/Outiiil/dist/</code></a>).</p>
 <p>Le runtime est mis à jour <strong>automatiquement</strong> par le socle — aucune action de votre part n'est nécessaire en temps normal.</p>
-<p>Le <strong>socle</strong> lui-même n'est mis à jour que rarement, lorsque ses propres fichiers évoluent. Quand cela arrive, le runtime est <strong>bloqué</strong> et un <strong>toast de mise à jour bloquée</strong> s'affiche sur fourmizzz.fr avec un bouton pour télécharger le nouveau socle. La procédure ci-dessous détaille alors la réinstallation du socle.</p>
+<p>Le <strong>socle</strong> lui-même n'est mis à jour que rarement, lorsque ses propres fichiers évoluent. Quand cela arrive, le runtime est <strong>bloqué</strong> et un <strong>toast de mise à jour bloquée</strong> s'affiche sur <a href="https://www.fourmizzz.fr/">fourmizzz.fr</a> avec un bouton pour télécharger le nouveau socle. La procédure ci-dessous détaille alors la réinstallation du socle.</p>
 </blockquote>
 <hr />
 <blockquote>
 <p><strong>Prérequis commun</strong> : Outiiil est une extension basée sur l'API <code>chrome.userScripts.register()</code> avec <code>world: "MAIN"</code>. Elle nécessite un navigateur supportant Manifest V3 et les <em>user scripts</em>.</p>
 <p>Navigateurs compatibles : <strong>Chrome 120+</strong>, <strong>Microsoft Edge 120+</strong>, <strong>Brave 120+</strong>, <strong>Firefox 121+</strong>, <strong>Firefox pour Android 121+</strong>, <strong>Orion (iOS 16+) en bêta</strong>.</p>
 <p>L'extension agit sur le site <strong><a href="https://www.fourmizzz.fr/">www.fourmizzz.fr</a></strong>.</p>
-<p>Outiiil utilise une architecture en deux couches : le <strong>socle</strong> (bootstrap statique, installé une fois) orchestre les mises à jour et télécharge dynamiquement le <strong>runtime</strong> (logique du jeu) depuis <code>https://arpegorpsgh.github.io/Outiiil/dist/</code>. Les mises à jour du jeu ne nécessitent donc pas de réinstaller l'extension.</p>
+<p>Outiiil utilise une architecture en deux couches : le <strong>socle</strong> (bootstrap statique, installé une fois) orchestre les mises à jour et télécharge dynamiquement le <strong>runtime</strong> (logique du jeu) depuis <a href="https://arpegorpsgh.github.io/Outiiil/dist/"><code>https://arpegorpsgh.github.io/Outiiil/dist/</code></a>. Les mises à jour du jeu ne nécessitent donc pas de réinstaller l'extension.</p>
 </blockquote>
 <hr />
 <h2 id="1-pour-les-utilisateurs-installation-sur-pc">1. Pour les utilisateurs — Installation sur PC<a class="headerlink" href="#1-pour-les-utilisateurs-installation-sur-pc" title="Permanent link">&para;</a></h2>
@@ -8215,7 +8215,7 @@
 <li>Ouvrez <a href="https://github.com/ArpegorPSGH/Outiiil/releases">https://github.com/ArpegorPSGH/Outiiil/releases</a> dans votre navigateur.</li>
 <li>Sous la <strong>dernière version stable</strong>, téléchargez le fichier <strong><code>Outiiil-v&lt;version&gt;.zip</code></strong> (ex. <code>Outiiil-v3.22.2.zip</code>) en cliquant sur <strong>Assets</strong>.</li>
 <li>Extrayez l'archive dans un dossier dédié, par exemple <code>Outiiil</code>.<blockquote>
-<p>Le dossier extrait contient <code>manifest.json</code>, <code>js/</code>, <code>css/</code>, <code>images/</code>, etc.</p>
+<p>Le dossier extrait contient <a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/manifest.json"><code>manifest.json</code></a>, <a href="https://github.com/ArpegorPSGH/Outiiil/tree/dev/js/"><code>js/</code></a>, <a href="https://github.com/ArpegorPSGH/Outiiil/tree/dev/css/"><code>css/</code></a>, <a href="https://github.com/ArpegorPSGH/Outiiil/tree/dev/images/"><code>images/</code></a>, etc.</p>
 </blockquote>
 </li>
 </ol>
@@ -8265,7 +8265,7 @@
 <li><strong>Brave</strong> : <code>brave://extensions/</code></li>
 <li>Activez le <strong>Mode développeur</strong>.</li>
 <li>Cliquez sur <strong>Charger l'extension non empaquetée</strong> (<em>Load unpacked</em>).</li>
-<li>Sélectionnez le dossier extrait à l'<a href="#étape-1--télécharger-le-socle-depuis-github">Étape 1</a>.</li>
+<li>Sélectionnez le dossier extrait à l'<a href="#etape-1-telecharger-le-socle-depuis-github">Étape 1</a>.</li>
 <li>L'extension <strong>Outiiil</strong> apparaît dans la liste. Cliquez sur <strong>Détails</strong> et activez le bouton <strong>Scripts utilisateurs</strong> dans la section Permissions.<blockquote>
 <p>⚠️ Sans cette option, <code>chrome.userScripts</code> n'est pas disponible et le runtime ne peut pas s'injecter sur fourmizzz.fr.</p>
 </blockquote>
@@ -8277,7 +8277,7 @@
 <li>Cliquez sur <strong>Ce Firefox</strong> (<em>This Firefox</em>).</li>
 <li>Activez <strong>Mode développeur</strong>.</li>
 <li>Cliquez sur <strong>Charger un module permanent</strong> (<em>Load Permanent Add-on</em>).</li>
-<li>Dans le dossier extrait, sélectionnez <strong>n'importe quel fichier</strong> (ex. <code>manifest.json</code>).</li>
+<li>Dans le dossier extrait, sélectionnez <strong>n'importe quel fichier</strong> (ex. <a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/manifest.json"><code>manifest.json</code></a>).</li>
 <li>L'extension est installée.</li>
 </ol>
 <blockquote>
@@ -8291,19 +8291,19 @@
 </blockquote>
 <p>Suivez cette procédure :</p>
 <ol>
-<li><strong>Téléchargez le nouveau socle</strong> → référez-vous à <a href="#étape-1--télécharger-le-socle-depuis-github">l'Étape 1 — Télécharger le socle depuis GitHub</a>.</li>
-<li><strong>Supprimez l'ancien socle</strong> → référez-vous à <a href="#étape-2--accéder-à-la-page-des-extensions">l'Étape 2 — Accéder à la page des extensions</a> pour l'accès aux extensions.
+<li><strong>Téléchargez le nouveau socle</strong> → référez-vous à <a href="#etape-1-telecharger-le-socle-depuis-github">l'Étape 1 — Télécharger le socle depuis GitHub</a>.</li>
+<li><strong>Supprimez l'ancien socle</strong> → référez-vous à <a href="#etape-2-acceder-a-la-page-des-extensions">l'Étape 2 — Accéder à la page des extensions</a> pour l'accès aux extensions.
 Sur cette  page, repérez Outiiil dans la liste, cliquez sur <strong>Supprimer</strong> (ou <strong>Remove</strong>) puis confirmez. Vous pouvez également simplement désactiver l'extension en cliquant sur le slider, l'important étant que deux versions de l'extension ne soient pas simultanément actives.</li>
-<li><strong>Chargez le nouveau socle</strong> → référez-vous à <a href="#étape-3--installer-le-socle-selon-votre-navigateur">l'Étape 3 — Installer le socle selon votre navigateur</a>.</li>
-<li>Voir <a href="#étape-4--désactiver-puis-réactiver-les-scripts-utilisateurs">Étape 4 — Désactiver puis réactiver les scripts utilisateurs</a>.</li>
-<li>Voir <a href="#étape-5--vérifier-la-réussite">Étape 5 — Vérifier la réussite</a>.</li>
+<li><strong>Chargez le nouveau socle</strong> → référez-vous à <a href="#etape-3-installer-le-socle-selon-votre-navigateur">l'Étape 3 — Installer le socle selon votre navigateur</a>.</li>
+<li>Voir <a href="#etape-4-desactiver-puis-reactiver-les-scripts-utilisateurs">Étape 4 — Désactiver puis réactiver les scripts utilisateurs</a>.</li>
+<li>Voir <a href="#etape-5-verifier-la-reussite">Étape 5 — Vérifier la réussite</a>.</li>
 </ol>
 <h3 id="etape-4-desactiver-puis-reactiver-les-scripts-utilisateurs">Étape 4 — Désactiver puis réactiver les scripts utilisateurs<a class="headerlink" href="#etape-4-desactiver-puis-reactiver-les-scripts-utilisateurs" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>⚠️ <strong>Cette étape est obligatoire après le chargement du nouveau socle.</strong> Même si les scripts utilisateurs apparaissent activés, ils doivent être <strong>désactivés puis réactivés</strong> pour forcer le navigateur à réinitialiser l'état interne des scripts enregistrés par l'ancien socle.</p>
 </blockquote>
 <ol>
-<li>Sur la page des extensions (cf. <a href="#étape-2--accéder-à-la-page-des-extensions">Étape 2</a>), cliquez sur <strong>Détails</strong> de l'extension Outiiil.</li>
+<li>Sur la page des extensions (cf. <a href="#etape-2-acceder-a-la-page-des-extensions">Étape 2</a>), cliquez sur <strong>Détails</strong> de l'extension Outiiil.</li>
 <li>Désactivez le bouton <strong>Scripts utilisateurs</strong>, puis <strong>réactivez-le</strong> immédiatement.</li>
 <li><strong>Chrome / Edge / Brave</strong> : la permission <em>Scripts utilisateurs</em> figure dans la section Permissions de la fiche de l'extension.</li>
 <li><strong>Firefox</strong> : la permission <code>userScripts</code> est demandée à la volée sur fourmizzz.fr ; il n'y a donc pas à effectuer de désactivation.</li>
@@ -8325,7 +8325,7 @@ Sur cette  page, repérez Outiiil dans la liste, cliquez sur <strong>Supprimer</
 <li>Ouvrez Firefox et allez sur <strong><code>about:debugging</code></strong>.</li>
 <li>Activez <strong>Mode développeur</strong>.</li>
 <li>Cliquez sur <strong>Charger un module permanent</strong> (<em>Load Permanent Add-on</em>).</li>
-<li>Dans le dossier extrait, sélectionnez <code>manifest.json</code>.</li>
+<li>Dans le dossier extrait, sélectionnez <a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/manifest.json"><code>manifest.json</code></a>.</li>
 <li>L'extension est installée.</li>
 </ol>
 <h3 id="iphone-ipad-ios-orion">iPhone / iPad (iOS) — Orion<a class="headerlink" href="#iphone-ipad-ios-orion" title="Permanent link">&para;</a></h3>
@@ -8346,12 +8346,12 @@ Sur cette  page, repérez Outiiil dans la liste, cliquez sur <strong>Supprimer</
 <h2 id="3-pour-les-developpeurs-installation-depuis-les-sources">3. Pour les développeurs — Installation depuis les sources<a class="headerlink" href="#3-pour-les-developpeurs-installation-depuis-les-sources" title="Permanent link">&para;</a></h2>
 <p>Cette procédure convient aux <strong>contributeurs</strong> et <strong>développeurs</strong>. Elle part du code source et génère le bundle localement en mode développement (<code>DEV_MODE = true</code>).</p>
 <blockquote>
-<p>En mode développement, le runtime est injecté directement depuis les fichiers sources via <code>bundle_sources.json</code>, <strong>sans</strong> être téléchargé depuis GitHub Pages.</p>
+<p>En mode développement, le runtime est injecté directement depuis les fichiers sources via <a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/bundle_sources.json"><code>bundle_sources.json</code></a>, <strong>sans</strong> être téléchargé depuis GitHub Pages.</p>
 </blockquote>
 <h3 id="prerequis">Prérequis<a class="headerlink" href="#prerequis" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Git</li>
-<li>Python 3 (pour générer le bundle)</li>
+<li>Python 3 (pour générer le bundle via <a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/scripts/lib/build_bundle.py"><code>scripts/lib/build_bundle.py</code></a>)</li>
 <li>Un navigateur compatible (voir tableau ci-dessous)</li>
 </ul>
 <h3 id="procedure">Procédure<a class="headerlink" href="#procedure" title="Permanent link">&para;</a></h3>
@@ -8360,7 +8360,7 @@ Sur cette  page, repérez Outiiil dans la liste, cliquez sur <strong>Supprimer</
    <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/ArpegorPSGH/Outiiil.git
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>Outiiil
 </code></pre></div></li>
-<li><strong>Chargez l'extension non empaquetée</strong> dans votre navigateur en suivant les <a href="#étape-2--accéder-à-la-page-des-extensions-navigation-gui">Étapes 2 et 3</a> de la section utilisateur, en sélectionnant la <strong>racine du dépôt cloné</strong> comme dossier.</li>
+<li><strong>Chargez l'extension non empaquetée</strong> dans votre navigateur en suivant les <a href="#etape-2-acceder-a-la-page-des-extensions">Étapes 2 et 3</a> de la section utilisateur, en sélectionnant la <strong>racine du dépôt cloné</strong> comme dossier.</li>
 </ol>
 <hr />
 <h2 id="4-tableaux-recapitulatifs">4. Tableaux récapitulatifs<a class="headerlink" href="#4-tableaux-recapitulatifs" title="Permanent link">&para;</a></h2>
@@ -8490,7 +8490,7 @@ Sur cette  page, repérez Outiiil dans la liste, cliquez sur <strong>Supprimer</
 </ul>
 <h3 id="le-toast-mise-a-jour-bloquee-persiste-apres-la-procedure">Le toast <em>Mise à jour bloquée</em> persiste après la procédure<a class="headerlink" href="#le-toast-mise-a-jour-bloquee-persiste-apres-la-procedure" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Vérifiez que vous avez bien <strong>désactivé puis réactivé</strong> le bouton <strong>Scripts utilisateurs</strong> (cf. <a href="#étape-4--désactiver-puis-réactiver-les-scripts-utilisateurs">Étape 4</a>).</li>
+<li>Vérifiez que vous avez bien <strong>désactivé puis réactivé</strong> le bouton <strong>Scripts utilisateurs</strong> (cf. <a href="#etape-4-desactiver-puis-reactiver-les-scripts-utilisateurs">Étape 4</a>).</li>
 <li>Actualisez la page (<code>F5</code>) ou redémarrez le navigateur.</li>
 <li>Si le toast réapparaît, la version téléchargée ne correspond peut-être pas à une release contenant un socle compatible : téléchargez la <strong>dernière</strong> release depuis <a href="https://github.com/ArpegorPSGH/Outiiil/releases">GitHub Releases</a>.</li>
 </ul>

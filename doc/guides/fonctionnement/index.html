@@ -518,10 +518,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#21-demarrage-mainjs" class="md-nav__link">
+  <a href="#21-demarrage-jsmainjs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.1 Démarrage (main.js)
+        2.1 Démarrage (js/main.js)
       
     </span>
   </a>
@@ -668,10 +668,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#62-transactions-globales-collisions-et-rollback-transactionjs" class="md-nav__link">
+  <a href="#62-transactions-globales-collisions-et-rollback-jsclassframeworktransactionjs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6.2 Transactions globales, collisions et rollback (Transaction.js)
+        6.2 Transactions globales, collisions et rollback (js/class/framework/Transaction.js)
       
     </span>
   </a>
@@ -7945,10 +7945,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#21-demarrage-mainjs" class="md-nav__link">
+  <a href="#21-demarrage-jsmainjs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.1 Démarrage (main.js)
+        2.1 Démarrage (js/main.js)
       
     </span>
   </a>
@@ -8095,10 +8095,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#62-transactions-globales-collisions-et-rollback-transactionjs" class="md-nav__link">
+  <a href="#62-transactions-globales-collisions-et-rollback-jsclassframeworktransactionjs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6.2 Transactions globales, collisions et rollback (Transaction.js)
+        6.2 Transactions globales, collisions et rollback (js/class/framework/Transaction.js)
       
     </span>
   </a>
@@ -8165,26 +8165,26 @@
 </thead>
 <tbody>
 <tr>
-<td><code>manifest.json</code></td>
-<td>Manifeste MV3. Déclare le point d'entrée unique <code>js/bridge.js</code> et la version officielle du socle.</td>
+<td><a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/manifest.json"><code>manifest.json</code></a></td>
+<td>Manifeste MV3. Déclare le point d'entrée unique <a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/js/bridge.js"><code>js/bridge.js</code></a> et la version officielle du socle.</td>
 </tr>
 <tr>
-<td><code>js/background.js</code></td>
+<td><a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/js/background.js"><code>js/background.js</code></a></td>
 <td>Service worker (MV3). Contient la bascule <code>DEV_MODE</code>, le <code>SOCLE_HASH</code> (patché au build), le dispatcher RPC générique et le coordinateur de mise à jour.</td>
 </tr>
 <tr>
-<td><code>js/bridge.js</code></td>
+<td><a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/js/bridge.js"><code>js/bridge.js</code></a></td>
 <td>Content script (monde isolé). Relaie les appels RPC entre le monde <code>MAIN</code> et le background, et gère l'affichage des toasts de mise à jour.</td>
 </tr>
 <tr>
-<td><code>images/</code></td>
+<td><a href="https://github.com/ArpegorPSGH/Outiiil/tree/dev/images/"><code>images/</code></a></td>
 <td>Icônes statiques de l'extension.</td>
 </tr>
 </tbody>
 </table>
-<p>Le <strong><code>SOCLE_HASH</code></strong> est calculé au build (<code>scripts/lib/build_bundle.py</code>) à partir de <code>manifest.json</code>, <code>js/background.js</code> et <code>js/bridge.js</code> (après normalisation des versions, URLs, commentaires et espaces). Il permet de détecter une incompatibilité entre le socle installé chez l'utilisateur et un runtime distant.</p>
+<p>Le <strong><code>SOCLE_HASH</code></strong> est calculé au build (<a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/scripts/lib/build_bundle.py"><code>scripts/lib/build_bundle.py</code></a>) à partir de <a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/manifest.json"><code>manifest.json</code></a>, <a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/js/background.js"><code>js/background.js</code></a> et <a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/js/bridge.js"><code>js/bridge.js</code></a> (après normalisation des versions, URLs, commentaires et espaces). Il permet de détecter une incompatibilité entre le socle installé chez l'utilisateur et un runtime distant.</p>
 <h3 id="12-le-runtime-dynamique">1.2 Le runtime dynamique<a class="headerlink" href="#12-le-runtime-dynamique" title="Permanent link">&para;</a></h3>
-<p>Généré par <code>scripts/lib/build_bundle.py</code> et déployé sur la branche <code>release</code> (GitHub Pages) :</p>
+<p>Généré par <a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/scripts/lib/build_bundle.py"><code>scripts/lib/build_bundle.py</code></a> et déployé sur la branche <code>release</code> (<a href="https://arpegorpsgh.github.io/Outiiil/dist/">GitHub Pages</a>) :</p>
 <table>
 <thead>
 <tr>
@@ -8195,7 +8195,7 @@
 <tbody>
 <tr>
 <td><code>dist/runtime.js</code></td>
-<td>Bundle JS (<code>browserAPI.js</code>, <code>runtime_init.js</code>, bibliothèques tierces et classes du jeu listées dans <code>bundle_sources.json</code>). Expose <code>window.__OUTIIIL_RUNTIME_VERSION</code> et la table de mapping <code>window.__OUTIIIL_SOURCES</code> pour le <code>Logger</code>.</td>
+<td>Bundle JS (<a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/js/browserAPI.js"><code>js/browserAPI.js</code></a>, <a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/js/runtime_init.js"><code>js/runtime_init.js</code></a>, bibliothèques tierces et classes du jeu listées dans <a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/bundle_sources.json"><code>bundle_sources.json</code></a>). Expose <code>window.__OUTIIIL_RUNTIME_VERSION</code> et la table de mapping <code>window.__OUTIIIL_SOURCES</code> pour le <a href="../../api/framework/Logger/"><code>Logger</code></a>.</td>
 </tr>
 <tr>
 <td><code>dist/runtime.css</code></td>
@@ -8218,14 +8218,14 @@
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>postMessage(OUTIIIL_RPC_REQUEST) → chrome.runtime.sendMessage() → dispatchChromeApiCall()
 </code></pre></div>
 <ul>
-<li><code>browserAPI.js</code> expose un proxy générique qui transforme tout appel <code>chrome.*</code> en requête RPC via <code>window.postMessage</code> (y compris les écouteurs d'événements <code>*.on*</code> corrélés par <code>cbId</code>, avec filtrage de sécurité côté background).</li>
-<li><code>bridge.js</code> relaie ces requêtes vers <code>background.js</code> et renvoie les réponses et événements au monde <code>MAIN</code>.</li>
+<li><a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/js/browserAPI.js"><code>js/browserAPI.js</code></a> expose un proxy générique qui transforme tout appel <code>chrome.*</code> en requête RPC via <code>window.postMessage</code> (y compris les écouteurs d'événements <code>*.on*</code> corrélés par <code>cbId</code>, avec filtrage de sécurité côté background).</li>
+<li><a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/js/bridge.js"><code>js/bridge.js</code></a> relaie ces requêtes vers <a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/js/background.js"><code>js/background.js</code></a> et renvoie les réponses et événements au monde <code>MAIN</code>.</li>
 </ul>
 <h3 id="14-modes-de-fonctionnement-et-mise-a-jour">1.4 Modes de fonctionnement et mise à jour<a class="headerlink" href="#14-modes-de-fonctionnement-et-mise-a-jour" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Mode Développement (<code>DEV_MODE = true</code> dans <code>background.js</code>) :</strong></li>
-<li><code>background.js</code> lit <code>bundle_sources.json</code> et enregistre chaque fichier source individuellement via <code>chrome.userScripts.register()</code>, et se ré-enregistre à chaque navigation vers <code>fourmizzz.fr</code> (<code>tabs.onUpdated</code>).</li>
-<li>Le CSS est concaténé à la volée depuis les fichiers locaux.</li>
+<li><strong>Mode Développement (<code>DEV_MODE = true</code> dans <a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/js/background.js"><code>js/background.js</code></a>) :</strong></li>
+<li><a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/js/background.js"><code>js/background.js</code></a> lit <a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/bundle_sources.json"><code>bundle_sources.json</code></a> et enregistre chaque fichier source individuellement via <code>chrome.userScripts.register()</code>, et se ré-enregistre à chaque navigation vers <code>fourmizzz.fr</code> (<code>tabs.onUpdated</code>).</li>
+<li>Le CSS est concaténé à la volée depuis les fichiers locaux (<a href="https://github.com/ArpegorPSGH/Outiiil/tree/dev/css/"><code>css/</code></a>).</li>
 <li>
 <p>Aucun cache réseau : un simple rechargement (F5) recharge les sources locales.</p>
 </li>
@@ -8233,56 +8233,56 @@
 <p><strong>Mode Production (<code>DEV_MODE = false</code>) :</strong></p>
 </li>
 <li>Stratégie <em>Stale-While-Revalidate</em> : le runtime déjà en cache (<code>chrome.storage.local</code>) est enregistré immédiatement au démarrage sans attendre le réseau.</li>
-<li>En tâche de fond (au démarrage, à l'installation et toutes les 60 secondes), <code>background.js</code> exécute le flux suivant :<ol>
+<li>En tâche de fond (au démarrage, à l'installation et toutes les 60 secondes), <a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/js/background.js"><code>js/background.js</code></a> exécute le flux suivant :<ol>
 <li><strong>Récupération de <code>version.json</code></strong> (avec cache-busting <code>?_t=...</code>). En cas d'échec réseau, le runtime en cache est conservé.</li>
-<li><strong>Vérification préalable de compatibilité (<code>socle_hash</code>) :</strong> Si <code>remoteInfo.socle_hash</code> diffère du <code>SOCLE_HASH</code> local, <code>background.js</code> recherche d'abord le dernier commit compatible dans l'historique de la branche <code>release</code> (<code>findCompatibleCommit()</code>).</li>
+<li><strong>Vérification préalable de compatibilité (<code>socle_hash</code>) :</strong> Si <code>remoteInfo.socle_hash</code> diffère du <code>SOCLE_HASH</code> local, <a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/js/background.js"><code>js/background.js</code></a> recherche d'abord le dernier commit compatible dans l'historique de la branche <code>release</code> (<code>findCompatibleCommit()</code>).</li>
 <li>Si un commit compatible existe, la cible de téléchargement est basculée vers ce commit (<code>raw.githubusercontent.com/...</code>) et <code>socleOutdated</code> est activé.</li>
 <li>Si aucun commit compatible n'est trouvé, le user script est désenregistré, les onglets reçoivent une notification <code>blocked</code> et <strong>aucun téléchargement n'est effectué</strong>.</li>
 <li><strong>Comparaison de version et SHA-256 :</strong> Si la version et le <code>sha256</code> distants correspondent déjà au cache local, aucun téléchargement n'a lieu (si <code>socleOutdated</code> est vrai, un toast <code>blocked</code> invite toutefois à mettre à jour le socle).</li>
 <li><strong>Téléchargement et vérification d'intégrité :</strong> Dans le cas contraire (mise à jour ou rollback serveur), <code>runtime.js</code>, <code>runtime.css</code> et les images sont téléchargés en parallèle, puis le hash <strong>SHA-256</strong> combiné est vérifié avant mise en cache dans <code>chrome.storage.local</code> et mise à jour du user script (<code>chrome.userScripts.update()</code>). En cas d'échec de vérification SHA-256, un fallback sur le runtime déjà en cache est tenté.</li>
-<li><strong>Rechargement sûr (<code>Transaction-safe reload</code>) :</strong> <code>runtime_init.js</code> surveille l'état des transactions (<code>window.__outiiilTransactionActive</code> / événement <code>outiiil:transaction:end</code>) et ne déclenche <code>location.reload()</code> via <code>bridge.js</code> qu'une fois toutes les transactions terminées.</li>
+<li><strong>Rechargement sûr (<code>Transaction-safe reload</code>) :</strong> <a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/js/runtime_init.js"><code>js/runtime_init.js</code></a> surveille l'état des transactions (<a href="../../api/framework/Transaction/"><code>js/class/framework/Transaction.js</code></a>, <code>window.__outiiilTransactionActive</code> / événement <code>outiiil:transaction:end</code>) et ne déclenche <code>location.reload()</code> via <a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/js/bridge.js"><code>js/bridge.js</code></a> qu'une fois toutes les transactions terminées.</li>
 </ol>
 </li>
 </ul>
 <hr />
 <h2 id="2-initialisation-routage-et-modele-page">2. Initialisation, routage et modèle page<a class="headerlink" href="#2-initialisation-routage-et-modele-page" title="Permanent link">&para;</a></h2>
-<h3 id="21-demarrage-mainjs">2.1 Démarrage (<code>main.js</code>)<a class="headerlink" href="#21-demarrage-mainjs" title="Permanent link">&para;</a></h3>
-<p>Au chargement d'une page Fourmizzz, <code>js/main.js</code> attend la disponibilité du DOM et du runtime, vérifie que le joueur est connecté, initialise le framework global (<code>registreClasses</code>, <code>sectionsRequises</code>, caches) ainsi que les gestionnaires (<code>Logger</code>, <code>GestionnaireSections</code>, <code>GestionnaireVersions</code>, <code>GestionnaireDroits</code>), charge le profil utilisateur et les données du joueur courant, affiche les outils globaux (<code>Dock</code>, <code>BoiteComptePlus</code>, <code>BoiteRadar</code>, traceurs), puis lance le routage vers la page active via <code>new Page()</code> et <code>await page.init()</code>.</p>
-<h3 id="22-routage-polymorphe-et-execution-des-fonctionnalites-page">2.2 Routage polymorphe et exécution des fonctionnalités (<code>Page</code>)<a class="headerlink" href="#22-routage-polymorphe-et-execution-des-fonctionnalites-page" title="Permanent link">&para;</a></h3>
-<p>La classe <code>Page</code> agit comme une <strong>fabrique polymorphe</strong> :
-- Chaque sous-classe de <code>Page</code> (dans <code>js/class/page/</code>) déclare ses critères d'URL dans <code>static URIs</code> (chaîne contenue dans <code>href</code>, objet <code>{ href, search }</code>, ou tableau de critères).
+<h3 id="21-demarrage-jsmainjs">2.1 Démarrage (<a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/js/main.js"><code>js/main.js</code></a>)<a class="headerlink" href="#21-demarrage-jsmainjs" title="Permanent link">&para;</a></h3>
+<p>Au chargement d'une page Fourmizzz, <a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/js/main.js"><code>js/main.js</code></a> attend la disponibilité du DOM et du runtime, vérifie que le joueur est connecté, initialise le framework global (<code>registreClasses</code>, <code>sectionsRequises</code>, caches) ainsi que les gestionnaires (<a href="../../api/framework/Logger/"><code>Logger</code></a>, <a href="../../api/framework/GestionnaireSections/"><code>GestionnaireSections</code></a>, <a href="../../api/framework/GestionnaireVersions/"><code>GestionnaireVersions</code></a>, <a href="../../api/framework/GestionnaireDroits/"><code>GestionnaireDroits</code></a>), charge le profil utilisateur et les données du joueur courant, affiche les outils globaux (<a href="../../api/framework/Dock/"><code>Dock</code></a>, <a href="../../api/boite/BoiteComptePlus/"><code>BoiteComptePlus</code></a>, <a href="../../api/boite/BoiteRadar/"><code>BoiteRadar</code></a>, traceurs), puis lance le routage vers la page active via <code>new Page()</code> et <code>await page.init()</code>.</p>
+<h3 id="22-routage-polymorphe-et-execution-des-fonctionnalites-page">2.2 Routage polymorphe et exécution des fonctionnalités (<a href="../../api/framework/Page/"><code>Page</code></a>)<a class="headerlink" href="#22-routage-polymorphe-et-execution-des-fonctionnalites-page" title="Permanent link">&para;</a></h3>
+<p>La classe <a href="../../api/framework/Page/"><code>Page</code></a> agit comme une <strong>fabrique polymorphe</strong> :
+- Chaque sous-classe de <a href="../../api/framework/Page/"><code>Page</code></a> (dans <a href="https://github.com/ArpegorPSGH/Outiiil/tree/dev/js/class/page/"><code>js/class/page/</code></a>) déclare ses critères d'URL dans <code>static URIs</code> (chaîne contenue dans <code>href</code>, objet <code>{ href, search }</code>, ou tableau de critères).
 - L'appel à <code>new Page()</code> invoque <code>Page.detecterClassePage()</code>, qui parcourt <code>registreClasses.Page</code> et teste <code>Classe.estSurPage()</code> pour retourner directement une instance de la sous-classe correspondant à l'URL active.
-- Chaque <code>Page</code> déclare une liste unifiée <code>static FONCTIONNALITES = [...]</code> contenant, dans l'ordre d'exécution souhaité :
+- Chaque <a href="../../api/framework/Page/"><code>Page</code></a> déclare une liste unifiée <code>static FONCTIONNALITES = [...]</code> contenant, dans l'ordre d'exécution souhaité :
   - des références de méthodes locales (fonctionnalités ne persistant pas de données sur le forum) ;
-  - des classes héritant de <code>FonctionnaliteAlliance</code> (fonctionnalités utilisant des données du forum).
-- <code>page.init()</code> exécute séquentiellement chaque élément de <code>FONCTIONNALITES</code> (instanciation + <code>init()</code> pour les <code>FonctionnaliteAlliance</code>, appel direct pour les méthodes locales).</p>
+  - des classes héritant de <a href="../../api/framework/FonctionnaliteAlliance/"><code>FonctionnaliteAlliance</code></a> (fonctionnalités utilisant des données du forum).
+- <code>page.init()</code> exécute séquentiellement chaque élément de <code>FONCTIONNALITES</code> (instanciation + <code>init()</code> pour les <a href="../../api/framework/FonctionnaliteAlliance/"><code>FonctionnaliteAlliance</code></a>, appel direct pour les méthodes locales).</p>
 <hr />
 <h2 id="3-persistance-sur-le-forum-fourmizzz">3. Persistance sur le forum Fourmizzz<a class="headerlink" href="#3-persistance-sur-le-forum-fourmizzz" title="Permanent link">&para;</a></h2>
-<p>L'extension utilise le forum interne de l'alliance sur Fourmizzz comme système de stockage partagé entre membres.</p>
-<h3 id="31-objetforum">3.1 <code>ObjetForum</code><a class="headerlink" href="#31-objetforum" title="Permanent link">&para;</a></h3>
-<p>Un <code>ObjetForum</code> (dans <code>js/class/objet/</code>) représente une entité persistée sous forme de sujet ou de message sur le forum :
+<p>L'extension utilise le forum interne de l'alliance sur <a href="https://www.fourmizzz.fr/">Fourmizzz</a> comme système de stockage partagé entre membres.</p>
+<h3 id="31-objetforum">3.1 <a href="../../api/framework/ObjetForum/"><code>ObjetForum</code></a><a class="headerlink" href="#31-objetforum" title="Permanent link">&para;</a></h3>
+<p>Un <a href="../../api/framework/ObjetForum/"><code>ObjetForum</code></a> (dans <a href="https://github.com/ArpegorPSGH/Outiiil/tree/dev/js/class/objet/"><code>js/class/objet/</code></a>) représente une entité persistée sous forme de sujet ou de message sur le forum :
 - <code>VERSION_LOGIQUE</code> : Version de la logique métier de l'objet.
 - <code>LOCATION_HISTORY</code> : Historique des sections du forum et emplacements (<code>'titre'</code> ou <code>'message'</code>) où l'objet est stocké (le premier élément sert d'ancre unique).
-- <code>PARAMETRES_OBJET</code> : Liste des jeux de classes <code>ParametreObjetForum</code> par version (le premier set sert d'ancre unique).
-- <code>ATTRIBUTS_OBJET</code> : Liste des classes <code>AttributObjet</code> associées.
+- <code>PARAMETRES_OBJET</code> : Liste des jeux de classes <a href="../../api/framework/ParametreObjetForum/"><code>ParametreObjetForum</code></a> par version (le premier set sert d'ancre unique).
+- <code>ATTRIBUTS_OBJET</code> : Liste des classes d'<a href="../../api/framework/AttributObjet/"><code>AttributObjet</code></a> associées.
 - <code>classeObjetsForumContenus</code> : Classe des sous-objets contenus, chargés paresseusement via <code>objetsForumContenus</code> uniquement lorsque nécessaire.
 - <code>SEPARATEUR_PARAMETRES</code> : Chaîne séparant les paramètres lors de la sérialisation (<code>' '</code> par défaut).
-- <strong>Priorité des <code>donneesInitiales</code> :</strong> Les valeurs de paramètres et d'attributs passées à la création de l'instance via <code>options.donneesInitiales</code> sont mémorisées par <code>ObjetForum</code> et ne sont pas écrasées par les chargements automatiques (<code>chargerDepuisString()</code>, <code>rafraichir()</code>, <code>completerRafraichissement()</code>).</p>
-<h3 id="33-recuperation-des-donnees-joueur-exports-publics-vs-page">3.3 Récupération des données <code>Joueur</code> (Exports publics vs Page)<a class="headerlink" href="#33-recuperation-des-donnees-joueur-exports-publics-vs-page" title="Permanent link">&para;</a></h3>
+- <strong>Priorité des <code>donneesInitiales</code> :</strong> Les valeurs de paramètres et d'attributs passées à la création de l'instance via <code>options.donneesInitiales</code> sont mémorisées par <a href="../../api/framework/ObjetForum/"><code>ObjetForum</code></a> et ne sont pas écrasées par les chargements automatiques (<code>chargerDepuisString()</code>, <code>rafraichir()</code>, <code>completerRafraichissement()</code>).</p>
+<h3 id="33-recuperation-des-donnees-joueur-exports-publics-vs-page">3.3 Récupération des données <a href="../../api/objet/Joueur/"><code>Joueur</code></a> (Exports publics vs Page)<a class="headerlink" href="#33-recuperation-des-donnees-joueur-exports-publics-vs-page" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Mode par défaut (<code>utiliserExport = true</code>) :</strong> Pour les joueurs autres que le joueur courant, <code>Joueur.chargerDonneesMembre()</code> interroge l'API des exports publics Fourmizzz (<code>/api/exports/players/</code>, en respectant le protocole HTTPS du serveur). L'export est mis en cache en mémoire pendant 1 heure (avec vérification de version via <code>/api/exports/</code> au-delà et déduplication des requêtes concurrentes).</li>
+<li><strong>Mode par défaut (<code>utiliserExport = true</code>) :</strong> Pour les joueurs autres que le joueur courant, <a href="../../api/objet/Joueur/"><code>Joueur</code></a><code>.chargerDonneesMembre()</code> interroge l'API des exports publics Fourmizzz (<code>/api/exports/players/</code>, en respectant le protocole HTTPS du serveur). L'export est mis en cache en mémoire pendant 1 heure (avec vérification de version via <code>/api/exports/</code> au-delà et déduplication des requêtes concurrentes).</li>
 <li><strong>Mode requête page (<code>utiliserExport = false</code>) :</strong> Utilisé systématiquement pour le joueur courant, ainsi que lorsque <code>{ utiliserExport: false }</code> est passé à la création. Les données sont récupérées par scraping de la page du joueur cible.</li>
 </ul>
-<h3 id="32-parametreobjetforum-et-attributobjet">3.2 <code>ParametreObjetForum</code> et <code>AttributObjet</code><a class="headerlink" href="#32-parametreobjetforum-et-attributobjet" title="Permanent link">&para;</a></h3>
+<h3 id="32-parametreobjetforum-et-attributobjet">3.2 <a href="../../api/framework/ParametreObjetForum/"><code>ParametreObjetForum</code></a> et <a href="../../api/framework/AttributObjet/"><code>AttributObjet</code></a><a class="headerlink" href="#32-parametreobjetforum-et-attributobjet" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong><code>ParametreObjetForum</code> :</strong> Donnée persistée sur le forum (<code>VERSION_LOGIQUE</code>, <code>FORMAT_HISTORY</code>, <code>STRING_RESTRICTION</code>, <code>FORMAT_AFFICHAGE</code>). Les lectures/écritures passent par <code>ObjetForum.lire()</code> et <code>ObjetForum.ecrire()</code> qui assurent le verrouillage et la validation de type. Si la valeur est un tableau, <code>ObjetForum.afficher()</code> génère automatiquement un affichage multi-colonnes (<code>colspan</code> + une <code>&lt;td&gt;</code> par élément).</li>
-<li><strong><code>AttributObjet</code> :</strong> Donnée non persistée directement sur le forum (statique temporaire ou calculée via <code>calculerValeur(peutVoirDonneesRestreintes)</code>). Le framework intercepte les <code>ErreurRestriction</code> (retourne <code>'Restreint'</code>) et les résultats invalides (<code>NaN</code>, <code>null</code>, <code>undefined</code> → <code>'&lt;i&gt;Incalculable&lt;/i&gt;'</code>).</li>
+<li><strong><a href="../../api/framework/ParametreObjetForum/"><code>ParametreObjetForum</code></a> :</strong> Donnée persistée sur le forum (<code>VERSION_LOGIQUE</code>, <code>FORMAT_HISTORY</code>, <code>STRING_RESTRICTION</code>, <code>FORMAT_AFFICHAGE</code>). Les lectures/écritures passent par <a href="../../api/framework/ObjetForum/"><code>ObjetForum</code></a><code>.lire()</code> et <code>.ecrire()</code> qui assurent le verrouillage et la validation de type. Si la valeur est un tableau, <a href="../../api/framework/ObjetForum/"><code>ObjetForum</code></a><code>.afficher()</code> génère automatiquement un affichage multi-colonnes (<code>colspan</code> + une <code>&lt;td&gt;</code> par élément).</li>
+<li><strong><a href="../../api/framework/AttributObjet/"><code>AttributObjet</code></a> :</strong> Donnée non persistée directement sur le forum (statique temporaire ou calculée via <code>calculerValeur(peutVoirDonneesRestreintes)</code>). Le framework intercepte les <a href="../../api/framework/ErreurRestriction/"><code>ErreurRestriction</code></a> (retourne <code>'Restreint'</code>) et les résultats invalides (<code>NaN</code>, <code>null</code>, <code>undefined</code> → <code>'&lt;i&gt;Incalculable&lt;/i&gt;'</code>).</li>
 </ul>
 <hr />
-<h2 id="4-gestion-des-versions-et-retro-compatibilite-gestionnaireversions">4. Gestion des versions et rétro-compatibilité (<code>GestionnaireVersions</code>)<a class="headerlink" href="#4-gestion-des-versions-et-retro-compatibilite-gestionnaireversions" title="Permanent link">&para;</a></h2>
-<p>Pour permettre à des membres d'alliance utilisant différentes versions de l'extension de coexister sans corrompre les données du forum, <code>GestionnaireVersions</code> maintient un registre centralisé dans la section cachée <code>"Versions Outiiil"</code> :</p>
+<h2 id="4-gestion-des-versions-et-retro-compatibilite-gestionnaireversions">4. Gestion des versions et rétro-compatibilité (<a href="../../api/framework/GestionnaireVersions/"><code>GestionnaireVersions</code></a>)<a class="headerlink" href="#4-gestion-des-versions-et-retro-compatibilite-gestionnaireversions" title="Permanent link">&para;</a></h2>
+<p>Pour permettre à des membres d'alliance utilisant différentes versions de l'extension de coexister sans corrompre les données du forum, <a href="../../api/framework/GestionnaireVersions/"><code>GestionnaireVersions</code></a> maintient un registre centralisé dans la section cachée <code>"Versions Outiiil"</code> :</p>
 <ul>
-<li>Chaque <code>ObjetForum</code> (<code>objet: &lt;NomClasse&gt;</code>) et chaque <code>ParametreObjetForum</code> (<code>parametre: &lt;NomClasse&gt;</code>) y possède un sujet contenant sa <code>VERSION_LOGIQUE</code> et ses historiques (<code>PARAMETRES_OBJET</code> / <code>FORMAT_HISTORY</code>, <code>LOCATION_HISTORY</code>).</li>
+<li>Chaque <a href="../../api/framework/ObjetForum/"><code>ObjetForum</code></a> (<code>objet: &lt;NomClasse&gt;</code>) et chaque <a href="../../api/framework/ParametreObjetForum/"><code>ParametreObjetForum</code></a> (<code>parametre: &lt;NomClasse&gt;</code>) y possède un sujet contenant sa <code>VERSION_LOGIQUE</code> et ses historiques (<code>PARAMETRES_OBJET</code> / <code>FORMAT_HISTORY</code>, <code>LOCATION_HISTORY</code>).</li>
 <li>L'identification entre le code local et le sujet forum se fait via une <strong>ancre immuable</strong> (<code>FORMAT_HISTORY[0]</code> pour un paramètre ; <code>LOCATION_HISTORY[0]</code> et <code>PARAMETRES_OBJET[0]</code> pour un objet).</li>
 <li>Lors de <code>verifierCompatibiliteObjetForum()</code> / <code>verifierCompatibiliteParametre()</code>, quatre scénarios sont gérés :</li>
 <li><strong>Nouvel objet/paramètre :</strong> Le sujet de version est créé automatiquement sur le forum.</li>
@@ -8290,32 +8290,32 @@
 <li><strong>Forum obsolète (extension plus récente) :</strong> Le sujet de version sur le forum est mis à jour avec les nouveaux schémas locaux.</li>
 <li><strong>Extension obsolète (forum plus récent) :</strong> L'exécution est bloquée et un toast avertit l'utilisateur qu'une mise à jour (F5) est requise.</li>
 </ul>
-<p><strong>Migration des données anciennes :</strong> Lors du chargement d'anciens sujets/messages, <code>_migrerValeur(valeurChargee)</code> (sur <code>ParametreObjetForum</code>) convertit les anciens formats de valeurs, et <code>completerChargementPourVersionsAnterieures()</code> (sur <code>ObjetForum</code>) migre les données d'une version d'objet à la suivante via <code>determinerVersionChargee()</code>.</p>
+<p><strong>Migration des données anciennes :</strong> Lors du chargement d'anciens sujets/messages, <code>_migrerValeur(valeurChargee)</code> (sur <a href="../../api/framework/ParametreObjetForum/"><code>ParametreObjetForum</code></a>) convertit les anciens formats de valeurs, et <code>completerChargementPourVersionsAnterieures()</code> (sur <a href="../../api/framework/ObjetForum/"><code>ObjetForum</code></a>) migre les données d'une version d'objet à la suivante via <code>determinerVersionChargee()</code> (voir <a href="../developpement/#21-modification-dun-format-de-donnees"><code>documentation/developpement.md</code></a>).</p>
 <hr />
 <h2 id="5-gestion-des-droits-et-des-sections">5. Gestion des droits et des sections<a class="headerlink" href="#5-gestion-des-droits-et-des-sections" title="Permanent link">&para;</a></h2>
-<h3 id="51-droits-outiiil-et-permissions-fourmizzz-gestionnairedroits">5.1 Droits Outiiil et permissions Fourmizzz (<code>GestionnaireDroits</code>)<a class="headerlink" href="#51-droits-outiiil-et-permissions-fourmizzz-gestionnairedroits" title="Permanent link">&para;</a></h3>
+<h3 id="51-droits-outiiil-et-permissions-fourmizzz-gestionnairedroits">5.1 Droits Outiiil et permissions Fourmizzz (<a href="../../api/framework/GestionnaireDroits/"><code>GestionnaireDroits</code></a>)<a class="headerlink" href="#51-droits-outiiil-et-permissions-fourmizzz-gestionnairedroits" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Les permissions Fourmizzz du joueur courant sont extraites dans l'attribut <code>Droits Fourmizzz</code> de <code>Joueur</code> (8 clés standard, ex: <code>"Administrer l'alliance"</code>, <code>"Administrer le forum"</code>, <code>"Voir les forums cachés"</code>).</li>
-<li>Chaque <code>FonctionnaliteAlliance</code> déclare <code>ABREVIATIONS_HISTORY</code> (pour l'identifier de façon unique), <code>NIVEAU_DROIT_OUTIIIL_REQUIS</code> (ex: <code>'R'</code>) et <code>NIVEAU_DROIT_FOURMIZZZ_REQUIS</code>. <code>verifierDroits()</code> valide que l'utilisateur possède au moins l'un des deux.</li>
-<li><strong>Métaprogrammation :</strong> Au démarrage, <code>GestionnaireDroits</code> parcourt <code>registreClasses.FonctionnaliteAlliance</code> et génère dynamiquement les classes <code>ParametreDroit_&lt;Nom&gt;</code> et <code>ObjetForumDroits</code> afin de gérer les droits de toutes les fonctionnalités sans configuration manuelle.</li>
+<li>Les permissions Fourmizzz du joueur courant sont extraites dans l'attribut <code>Droits Fourmizzz</code> (<a href="../../api/attribut/DroitsFourmizzz/"><code>js/class/attribut/joueur/DroitsFourmizzz.js</code></a>) de <a href="../../api/objet/Joueur/"><code>Joueur</code></a> (8 clés standard, ex: <code>"Administrer l'alliance"</code>, <code>"Administrer le forum"</code>, <code>"Voir les forums cachés"</code>).</li>
+<li>Chaque <a href="../../api/framework/FonctionnaliteAlliance/"><code>FonctionnaliteAlliance</code></a> déclare <code>ABREVIATIONS_HISTORY</code> (pour l'identifier de façon unique), <code>NIVEAU_DROIT_OUTIIIL_REQUIS</code> (ex: <code>'R'</code>) et <code>NIVEAU_DROIT_FOURMIZZZ_REQUIS</code>. <code>verifierDroits()</code> valide que l'utilisateur possède au moins l'un des deux.</li>
+<li><strong>Métaprogrammation :</strong> Au démarrage, <a href="../../api/framework/GestionnaireDroits/"><code>GestionnaireDroits</code></a> parcourt <code>registreClasses.FonctionnaliteAlliance</code> et génère dynamiquement les classes <code>ParametreDroit_&lt;Nom&gt;</code> et <code>ObjetForumDroits</code> afin de gérer les droits de toutes les fonctionnalités sans configuration manuelle.</li>
 </ul>
-<h3 id="52-synchronisation-des-ids-de-section-gestionnairesections">5.2 Synchronisation des IDs de section (<code>GestionnaireSections</code>)<a class="headerlink" href="#52-synchronisation-des-ids-de-section-gestionnairesections" title="Permanent link">&para;</a></h3>
+<h3 id="52-synchronisation-des-ids-de-section-gestionnairesections">5.2 Synchronisation des IDs de section (<a href="../../api/framework/GestionnaireSections/"><code>GestionnaireSections</code></a>)<a class="headerlink" href="#52-synchronisation-des-ids-de-section-gestionnairesections" title="Permanent link">&para;</a></h3>
 <p>Pour que tous les membres (même sans droits d'administration) connaissent les IDs des sections :
-1. <code>GestionnaireSections</code> collecte les sections depuis <code>window.sectionsRequises</code> (avec leur visibilité théorique : <code>'caché'</code>, <code>'restreint'</code>, <code>'visible'</code>).
+1. <a href="../../api/framework/GestionnaireSections/"><code>GestionnaireSections</code></a> collecte les sections depuis <code>window.sectionsRequises</code> (avec leur visibilité théorique : <code>'caché'</code>, <code>'restreint'</code>, <code>'visible'</code>).
 2. Sur la page Forum, les IDs visibles dans le DOM sont extraits. Une section absente alors que le joueur possède les droits requis est marquée <code>'inexistant'</code>. Pour les administrateurs (<code>'Administrer le forum'</code>), la visibilité réelle sur Fourmizzz est vérifiée et corrigée si nécessaire.
 3. <code>synchroniser()</code> confronte l'état local à un index JSON stocké dans la section <code>"Sections Outiiil"</code> : elle met à jour l'index si un ID local diffère, nettoie les sections <code>'inexistant'</code>, et distribue les IDs connus aux joueurs n'ayant pas accès à certaines sections.</p>
 <hr />
 <h2 id="6-robustesse-concurrence-et-transactions">6. Robustesse, concurrence et transactions<a class="headerlink" href="#6-robustesse-concurrence-et-transactions" title="Permanent link">&para;</a></h2>
 <h3 id="61-verrous-asynchrones">6.1 Verrous asynchrones<a class="headerlink" href="#61-verrous-asynchrones" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Verrous globaux de gestionnaires :</strong> <code>GestionnaireVersions</code>, <code>GestionnaireSections</code> et <code>Logger</code> utilisent chacun un verrou asynchrone (<code>#acquireLock</code> / <code>#releaseLock</code>) sérialisant les opérations critiques sur leurs sections/sujets respectifs.</li>
-<li><strong>Verrous par <code>ObjetForum</code> :</strong> Chaque instance dispose d'un verrou lecture/écriture (<code>#acquireReadLock</code> / <code>#acquireWriteLock</code>) permettant les lectures parallèles tout en rendant les écritures exclusives et prioritaires (<code>#writerWaiting</code>) lors des opérations de chargement, rafraîchissement, enregistrement, transfert ou suppression.</li>
-<li><strong>Verrous par <code>ParametreObjetForum</code> :</strong> Gèrent la concurrence fine : lectures parallèles entre elles, chargements parallèles entre eux mais exclusifs face aux lectures/écritures, et écritures exclusives prioritaires dans la file d'attente pour éviter la famine (<em>starvation</em>).</li>
+<li><strong>Verrous globaux de gestionnaires :</strong> <a href="../../api/framework/GestionnaireVersions/"><code>GestionnaireVersions</code></a>, <a href="../../api/framework/GestionnaireSections/"><code>GestionnaireSections</code></a> et <a href="../../api/framework/Logger/"><code>Logger</code></a> utilisent chacun un verrou asynchrone (<code>#acquireLock</code> / <code>#releaseLock</code>) sérialisant les opérations critiques sur leurs sections/sujets respectifs.</li>
+<li><strong>Verrous par <a href="../../api/framework/ObjetForum/"><code>ObjetForum</code></a> :</strong> Chaque instance dispose d'un verrou lecture/écriture (<code>#acquireReadLock</code> / <code>#acquireWriteLock</code>) permettant les lectures parallèles tout en rendant les écritures exclusives et prioritaires (<code>#writerWaiting</code>) lors des opérations de chargement, rafraîchissement, enregistrement, transfert ou suppression.</li>
+<li><strong>Verrous par <a href="../../api/framework/ParametreObjetForum/"><code>ParametreObjetForum</code></a> :</strong> Gèrent la concurrence fine : lectures parallèles entre elles, chargements parallèles entre eux mais exclusifs face aux lectures/écritures, et écritures exclusives prioritaires dans la file d'attente pour éviter la famine (<em>starvation</em>).</li>
 </ul>
-<h3 id="62-transactions-globales-collisions-et-rollback-transactionjs">6.2 Transactions globales, collisions et rollback (<code>Transaction.js</code>)<a class="headerlink" href="#62-transactions-globales-collisions-et-rollback-transactionjs" title="Permanent link">&para;</a></h3>
-<p><code>FonctionnaliteAlliance.executerTransaction(callback)</code> exécute les écritures forum dans une transaction globale (<code>window.transaction</code>) :
+<h3 id="62-transactions-globales-collisions-et-rollback-jsclassframeworktransactionjs">6.2 Transactions globales, collisions et rollback (<a href="../../api/framework/Transaction/"><code>js/class/framework/Transaction.js</code></a>)<a class="headerlink" href="#62-transactions-globales-collisions-et-rollback-jsclassframeworktransactionjs" title="Permanent link">&para;</a></h3>
+<p><a href="../../api/framework/FonctionnaliteAlliance/"><code>FonctionnaliteAlliance</code></a><code>.executerTransaction(callback)</code> exécute les écritures forum dans une transaction globale (<code>window.transaction</code>) :
 - <strong>Protection pendant l'exécution :</strong> Incrémente <code>Transaction.#nbEnCours</code> (publiant <code>window.__outiiilTransactionActive = true</code> pour différer tout rechargement de mise à jour) et bloque les clics de navigation, soumissions de formulaires et fermetures/rechargements d'onglet (<code>beforeunload</code>).
-- <strong>Enregistrement des opérations :</strong> Les <code>ObjetForum</code> enregistrent leurs <code>creations</code>, <code>modifications</code> (avec <code>stringInitial</code>), <code>transferts</code> (avec <code>idSectionSource</code>) et <code>suppressions</code>.
+- <strong>Enregistrement des opérations :</strong> Les <a href="../../api/framework/ObjetForum/"><code>ObjetForum</code></a> enregistrent leurs <code>creations</code>, <code>modifications</code> (avec <code>stringInitial</code>), <code>transferts</code> (avec <code>idSectionSource</code>) et <code>suppressions</code>.
 - <strong>Détection post-transaction des collisions (<code>verifierEtatForum()</code>) :</strong>
   1. Si la transaction contient des créations, modifications ou transferts actifs, le framework attend <code>TRANSACTION_COLLISION_WAIT_MS</code> puis ré-interroge le forum pour chaque objet actif (hors objets supprimés ou dont le parent a été supprimé).
   2. Deux tests unitaires sont exécutés selon le type d'opération : <strong><code>valeur</code></strong> (la chaîne sérialisée sur le forum correspond-elle toujours à celle écrite ?) et <strong><code>section</code></strong> (le sujet est-il toujours dans <code>objet.idSection</code> ?).
@@ -8325,18 +8325,18 @@
      - <strong><code>COLLISION_TOTAL</code></strong> (0 % de réussite) : toutes les opérations ont déjà été altérées/supprimées par un tiers. Aucun rollback n'est exécuté ; un toast d'erreur s'affiche et la page recharge après 5 secondes (après envoi des logs).
      - <strong><code>COLLISION_INCOHERENT</code></strong> (réussite partielle) : l'état du forum est incohérent. <code>annuler()</code> est exécuté uniquement sur les opérations restantes non-collisionnées (recréation des suppressions en ordre inverse, annulation des transferts, restauration de <code>stringInitial</code> sur les modifications, suppression des créations en ordre inverse), suivi de <code>executerActionsApresAnnuler()</code> (ex. annulation en jeu des convois créés durant la transaction), puis rechargement après 5 secondes.
 - <strong>En cas d'exception durant <code>callback()</code> :</strong> <code>annuler()</code> et <code>executerActionsApresAnnuler()</code> sont déclenchés immédiatement, suivis d'un toast d'erreur et d'un rechargement après 3 secondes.</p>
-<h3 id="63-securisation-des-actions-fnonactionsecurisee">6.3 Sécurisation des actions (<code>$.fn.onActionSecurisee</code>)<a class="headerlink" href="#63-securisation-des-actions-fnonactionsecurisee" title="Permanent link">&para;</a></h3>
-<p>Pour les déclencheurs d'actions modifiant le forum, <code>ActionSecurisee.js</code> fournit le plugin <code>onActionSecurisee(evenement, fonctionnalite, callback)</code> :
-1. Intercepte l'événement et identifie automatiquement les <code>ObjetForum</code> utilisés par la fonctionnalité via une analyse AST (<code>acorn</code>) des appels à <code>chargerObjetsForum</code>.
+<h3 id="63-securisation-des-actions-fnonactionsecurisee">6.3 Sécurisation des actions (<a href="../../api/framework/ActionSecurisee/"><code>$.fn.onActionSecurisee</code></a>)<a class="headerlink" href="#63-securisation-des-actions-fnonactionsecurisee" title="Permanent link">&para;</a></h3>
+<p>Pour les déclencheurs d'actions modifiant le forum, <a href="../../api/framework/ActionSecurisee/"><code>js/class/framework/ActionSecurisee.js</code></a> fournit le plugin <code>onActionSecurisee(evenement, fonctionnalite, callback)</code> :
+1. Intercepte l'événement et identifie automatiquement les <a href="../../api/framework/ObjetForum/"><code>ObjetForum</code></a> utilisés par la fonctionnalité via une analyse AST (<code>acorn</code>) des appels à <code>chargerObjetsForum</code>.
 2. Force le rafraîchissement des conditions initiales (<code>verifierConditionsInitiales(true)</code>).
 3. Compare l'empreinte des objets en cache avec une version fraîchement rechargée depuis le forum.
 4. En cas de divergence (données périmées, droits révoqués, version obsolète), annule l'action et recharge la page ; sinon, exécute le callback à l'intérieur d'une transaction.</p>
 <hr />
 <h2 id="7-outils-transverses-journalisation-traceurs-et-documentation">7. Outils transverses : journalisation, traceurs et documentation<a class="headerlink" href="#7-outils-transverses-journalisation-traceurs-et-documentation" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Journalisation (<code>Logger.js</code>) :</strong> Enregistre et publie les journaux d'exécution sur le forum en cas d'erreur ou de signalement de bug (avec sérialisation incrémentale par références et suivi des promesses). En production, utilise <code>window.__OUTIIIL_SOURCES</code> pour remapper les stack traces du bundle <code>runtime.js</code> vers les fichiers source d'origine.</li>
-<li><strong>Traceurs (<code>TraceurJoueur</code>, <code>TraceurAlliance</code>) :</strong> S'exécutent en tâche de fond selon les paramètres de <code>ProfilUtilisateur</code> pour relever périodiquement l'évolution des joueurs et alliances.</li>
-<li><strong>Documentation dynamique (<code>BoiteDocumentation</code>) :</strong> Contourne les restrictions CSP/CORS du monde <code>MAIN</code> en s'appuyant sur l'attribut <code>data-outiiil-dev-mode</code> pour charger la documentation Markdown depuis <code>window.OUTIIIL_DOC_MANIFEST</code> / <code>window.OUTIIIL_DOC_TEXTS</code> (embarqués dans <code>runtime.js</code> en production) ou via RPC vers <code>background.js</code> (<code>GET_DOC_LIST</code> / <code>GET_DOC</code> via <code>chrome.runtime.getURL()</code>) en développement.</li>
+<li><strong>Journalisation (<a href="../../api/framework/Logger/"><code>js/class/framework/Logger.js</code></a>) :</strong> Enregistre et publie les journaux d'exécution sur le forum en cas d'erreur ou de signalement de bug (avec sérialisation incrémentale par références et suivi des promesses). En production, utilise <code>window.__OUTIIIL_SOURCES</code> pour remapper les stack traces du bundle <code>runtime.js</code> vers les fichiers source d'origine.</li>
+<li><strong>Traceurs (<a href="../../api/autre/TraceurJoueur/"><code>js/class/autre/TraceurJoueur.js</code></a>, <a href="../../api/autre/TraceurAlliance/"><code>js/class/autre/TraceurAlliance.js</code></a>) :</strong> S'exécutent en tâche de fond selon les paramètres de <a href="../../api/autre/ProfilUtilisateur/"><code>ProfilUtilisateur</code></a> pour relever périodiquement l'évolution des joueurs et alliances.</li>
+<li><strong>Documentation dynamique (<a href="../../api/boite/BoiteDocumentation/"><code>js/class/boite/Documentation.js</code></a>) :</strong> Contourne les restrictions CSP/CORS du monde <code>MAIN</code> en s'appuyant sur l'attribut <code>data-outiiil-dev-mode</code> pour charger la documentation Markdown depuis <code>window.OUTIIIL_DOC_MANIFEST</code> / <code>window.OUTIIIL_DOC_TEXTS</code> (embarqués dans <code>runtime.js</code> en production) ou via RPC vers <a href="https://github.com/ArpegorPSGH/Outiiil/blob/dev/js/background.js"><code>js/background.js</code></a> (<code>GET_DOC_LIST</code> / <code>GET_DOC</code> via <code>chrome.runtime.getURL()</code>) en développement. Les liens des guides sont réécrits : lien vers un autre guide du bundle → changement d'onglet dans la boîte ; page de la doc technique auto-générée (API <code>api/&lt;cat&gt;/&lt;Nom&gt;/</code> ou <code>api/globales/&lt;fichier&gt;/</code>) → nouvel onglet (serveur local <code>serve_doc.py</code> en mode dev, GitHub Pages en production) ; tout autre fichier/dossier → fichier correspondant sur la branche <code>dev</code> de GitHub. Toute ouverture d'onglet est précédée d'une <strong>sonde générique de joignabilité</strong> (<code>CHECK_URL</code> via le background : <code>fetch</code> HEAD <code>no-cors</code> avec timeout) afin de ne pas ouvrir un onglet si l'hôte ne répond pas (ex. serveur doc local arrêté).</li>
 </ul>
 
 
