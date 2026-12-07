@@ -1,8 +1,8 @@
 {
-  "version": "3.23.12.64302",
-  "sha256": "e49fd6cbdc7bf0a1fe4543370c158ee354dc75109b91eb52a82c749cf9d63723",
+  "version": "3.23.12.24270",
+  "sha256": "47baa63ad1ba3e344b20cd414c23348d84594a06ed7389ce5ce76bed9fd83c8c",
   "socle_hash": "21a07db93306cf2ab261b234870e9fb777e508a57643eec07a5d6f80496fb465",
-  "source_commit": "fb2e256a916a906f4976cfce82c620123dc19b2a",
+  "source_commit": "5ece25e44136b7c3d0f8cd5a6091a3fda09b53fb",
   "runtime": "runtime.js",
   "css": "runtime.css",
   "images": [
@@ -47,5 +47,5 @@
       "title": "D\u00e9veloppement et maintenance"
     }
   ],
-  "timestamp": 1796665870.0
+  "timestamp": 1796669012.0
 }
